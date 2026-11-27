@@ -1,9 +1,10 @@
 # Daily run: Chat Chooses (read fully before doing anything)
 
-Goal: every morning (06:00 Europe/Madrid) produce the next episode of the series, upload it here,
-and leave it in Buffer as 3 DRAFTS (TikTok, Instagram, YouTube) scheduled for 19:00 Europe/Madrid
-the same day. Arnau approves the drafts from the Buffer app. Never publish or schedule directly:
-drafts only. Everything must stay free (no paid AI generation).
+Goal: every morning (05:31 Europe/Madrid) produce the next episode of the series, upload it here,
+and SCHEDULE it in Buffer (TikTok, Instagram, YouTube) for 19:00 Europe/Madrid the same day.
+Arnau chose "approved by default": he gets the video + summary in the morning; if he does nothing it
+publishes at 19:00; if he dislikes it he deletes it in Buffer > Queue (or tells Claude) before 19:00.
+Never use shareNow / publish immediately. Everything must stay free (no paid AI generation).
 
 ## 0. Setup
 - Repo is cloned at /home/claude/cc-media (add_repo arnauett/cc-media with push access, then clone).
@@ -41,7 +42,7 @@ drafts only. Everything must stay free (no paid AI generation).
 - Public URL: https://raw.githubusercontent.com/arnauett/cc-media/main/episodes/epNNN.mp4
   (verify with curl -sI that it returns 200 before using it).
 
-## 5. Buffer drafts (create_post, saveToDraft=true, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer)
+## 5. Buffer scheduled posts (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer; NOT saveToDraft)
 - TikTok channel: text = hook sentence + "A) ... or B) ...? Comment 👇" + #animation #story #youdecide #interactive #fyp
 - Instagram channel: same text with #animation #reels #interactivestory #youdecide #cartoon,
   metadata.instagram {type: "reel", shouldShareToFeed: true}
@@ -52,10 +53,16 @@ drafts only. Everything must stay free (no paid AI generation).
 ## 6. Update state and notify
 - Update story/state.json (last_episode, day, life_progress, days_left, last_choice, history with
   summary, choice, votes, result) and push.
-- Send Arnau ONE short message in Spanish (PushNotification if available, and SendUserMessage):
-  "Episodio N listo: <one-line summary>. Votos: A x / B y. Abre Buffer > Borradores y prográmalos (19:00)."
+- Send Arnau ONE short message in Spanish (PushNotification if available, and SendUserMessage) and
+  send the mp4 with SendUserFile so he can watch it on his phone. Text: "Episodio N programado para
+  las 19:00: <one-line summary>. Votos: A x / B y. Si no te gusta, bórralo en Buffer > Cola antes de las 19:00."
 - If anything failed, say exactly what and what he must do.
 
 ## Never
-- Never publish now / schedule without approval, never spend money, never use copyrighted material,
+- Never publish immediately (shareNow), never spend money, never use copyrighted material,
   never invent vote results, never touch anything outside this repo and the 3 Buffer channels.
+
+## Vetoed episodes
+If the previous episode's posts were deleted before publishing (no sent posts for last_episode),
+Arnau vetoed it: build a NEW version of that same episode number (different scenes/jokes, same story
+point), save it as episodes/epNNN_v2.mp4, and schedule it for today 19:00.
