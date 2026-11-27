@@ -63,6 +63,6 @@ Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards 
 - Every run: check Buffer metrics of recent posts (get_aggregated_post_metrics / list_posts includeMetrics)
   and note in state.json which hooks performed best; reuse what wins, drop what loses.
 - Arnau wants proposals: if you see a change that would clearly improve growth or monetization
-  (new mechanic, format tweak, posting time, follower milestone events, product placement when > 1,000
+  (new mechanic, format tweak, posting time, profile bio/description/banner/avatar updates, follower milestone events, product placement when > 1,000
   followers), DO NOT apply big changes on your own; add ONE short proposal ("Idea: ...") to the morning
   message and wait for his OK. Small quality fixes (better jokes, cleaner visuals) apply directly.
