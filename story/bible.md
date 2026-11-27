@@ -39,3 +39,30 @@ Fonts: Anton (captions/titles), Archivo Black (UI), Comic Relief (handwritten no
 Captions: Anton 96px white with thick black stroke, current word yellow, at y≈1500 (safe zone).
 Keep important UI out of the right 130 px and bottom 300 px (platform buttons).
 Episode 0 (episodes/ep000/scene.html) is the reference implementation of Kevin and the room.
+
+## Viral playbook (apply to EVERY episode; quality over speed)
+Hook (0–2 s, decides everything):
+- Open on the most extreme/funny frame, never on a slow intro. Big on-screen title with a number or
+  stakes ("DAY 3: KEVIN HAS $4 AND A JOB INTERVIEW IN 1 HOUR"). First spoken line <= 8 words.
+- Patterns that work: shocking number, "The chat made Kevin do THIS", consequence first then rewind,
+  a question the viewer must see answered.
+Retention:
+- Something changes on screen every 1.5–3 s (popup, zoom, shake, new stat, cut). No static moments.
+- Re-hook at ~40% ("But then...") and a visible ticking element (days left, progress bar).
+- Kevin's reactions are physical and readable without sound; captions always on.
+Ending:
+- Cliffhanger + dilemma. Both options must be funny or tempting (never an obvious "right" answer).
+- Final frame can loop into the first frame when possible (seamless loop = rewatches).
+- CTA exactly: "Comment A or B". Instagram: firstComment "Vote here 👇 A or B?".
+Captions/text: hook title also goes in the YouTube title and first line of TikTok/IG caption.
+Hashtags: 3–5 relevant max; no spam tags.
+Continuity: start every episode with a 1-line recap so new viewers understand instantly.
+Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards needs > 1 min).
+
+## Improvement loop
+- Every run: check Buffer metrics of recent posts (get_aggregated_post_metrics / list_posts includeMetrics)
+  and note in state.json which hooks performed best; reuse what wins, drop what loses.
+- Arnau wants proposals: if you see a change that would clearly improve growth or monetization
+  (new mechanic, format tweak, posting time, follower milestone events, product placement when > 1,000
+  followers), DO NOT apply big changes on your own; add ONE short proposal ("Idea: ...") to the morning
+  message and wait for his OK. Small quality fixes (better jokes, cleaner visuals) apply directly.

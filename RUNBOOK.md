@@ -26,7 +26,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - Try Buffer get_channel / vidIQ profile tools for follower counts of the 3 accounts. Sum them.
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
 
-## 3. Write and build the episode
+## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
 - Write episodes/epNNN/script.json (same format as ep000: lines with key/text, sfx events, choice A/B).
   30–45 s of narration at speed 1.12 is about 75–110 words. Hook in the first line.
 - Write episodes/epNNN/scene.html by adapting ep000/scene.html: keep Kevin and the style, change
@@ -45,7 +45,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 ## 5. Buffer scheduled posts (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer; NOT saveToDraft)
 - TikTok channel: text = hook sentence + "A) ... or B) ...? Comment 👇" + #animation #story #youdecide #interactive #fyp
 - Instagram channel: same text with #animation #reels #interactivestory #youdecide #cartoon,
-  metadata.instagram {type: "reel", shouldShareToFeed: true}
+  metadata.instagram {type: "reel", shouldShareToFeed: true, firstComment: "Vote here 👇 A or B?"}
 - YouTube channel: metadata.youtube {type: "short", title: "<hook> (Day N) #shorts" (<100 chars),
   categoryId "1", madeForKids false, privacy "public"}; text = 2–3 line description + hashtags.
 - Video asset url = the raw GitHub URL, thumbnailOffset ~1800 ms.
