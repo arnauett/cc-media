@@ -43,6 +43,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
   (verify with curl -sI that it returns 200 before using it).
 
 ## 5. Buffer scheduled posts (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer; NOT saveToDraft)
+- Every caption starts with "Day N/30:" and the video always shows the DAY N badge (series numbering).
 - TikTok channel: text = hook sentence + "A) ... or B) ...? Comment 👇" + #animation #story #youdecide #interactive #fyp
 - Instagram channel: same text with #animation #reels #interactivestory #youdecide #cartoon,
   metadata.instagram {type: "reel", shouldShareToFeed: true}  (firstComment needs a paid Buffer plan: do not use)
