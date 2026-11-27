@@ -45,7 +45,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 ## 5. Buffer scheduled posts (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer; NOT saveToDraft)
 - TikTok channel: text = hook sentence + "A) ... or B) ...? Comment 👇" + #animation #story #youdecide #interactive #fyp
 - Instagram channel: same text with #animation #reels #interactivestory #youdecide #cartoon,
-  metadata.instagram {type: "reel", shouldShareToFeed: true, firstComment: "Vote here 👇 A or B?"}
+  metadata.instagram {type: "reel", shouldShareToFeed: true}  (firstComment needs a paid Buffer plan: do not use)
 - YouTube channel: metadata.youtube {type: "short", title: "<hook> (Day N) #shorts" (<100 chars),
   categoryId "1", madeForKids false, privacy "public"}; text = 2–3 line description + hashtags.
 - Video asset url = the raw GitHub URL, thumbnailOffset ~1800 ms.

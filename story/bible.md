@@ -53,7 +53,7 @@ Retention:
 Ending:
 - Cliffhanger + dilemma. Both options must be funny or tempting (never an obvious "right" answer).
 - Final frame can loop into the first frame when possible (seamless loop = rewatches).
-- CTA exactly: "Comment A or B". Instagram: firstComment "Vote here 👇 A or B?".
+- CTA exactly: "Comment A or B". (Buffer first comments are paid-only: do not use.)
 Captions/text: hook title also goes in the YouTube title and first line of TikTok/IG caption.
 Hashtags: 3–5 relevant max; no spam tags.
 Continuity: start every episode with a 1-line recap so new viewers understand instantly.
