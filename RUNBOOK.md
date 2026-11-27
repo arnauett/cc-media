@@ -66,3 +66,8 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 If the previous episode's posts were deleted before publishing (no sent posts for last_episode),
 Arnau vetoed it: build a NEW version of that same episode number (different scenes/jokes, same story
 point), save it as episodes/epNNN_v2.mp4, and schedule it for today 19:00.
+
+## Optional manual help from Arnau
+Arnau offered to do small manual actions from his phone. When one clearly helps (e.g. after 19:00 post
+and pin a comment "Vote here 👇 A or B?" on Instagram/TikTok, reply to top comments), add ONE line
+"Tarea para ti: ..." to the morning message. Never more than one small task per day.
