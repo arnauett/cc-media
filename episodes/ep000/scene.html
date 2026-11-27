@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+svg{display:block}
+.cap{font-family:'Anton';font-size:96px;letter-spacing:1px;paint-order:stroke;stroke:#000;stroke-width:16px;stroke-linejoin:round}
+.ui{font-family:'Archivo Black'}
+.hand{font-family:'Comic Relief'}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f45"/><stop offset="1" stop-color="#3a3555"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b36"/><stop offset="1" stop-color="#2e2422"/></linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#46e0ff" stop-opacity="0.32"/><stop offset="1" stop-color="#46e0ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity="0.35"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b3e"/><stop offset="1" stop-color="#d81f26"/></linearGradient>
+  <linearGradient id="blueB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa2ff"/><stop offset="1" stop-color="#1c6fe0"/></linearGradient>
+  <linearGradient id="greenB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee07a"/><stop offset="1" stop-color="#17a84d"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.55"/></filter>
+</defs>
+
+<g id="world">
+  <!-- room -->
+  <rect x="-200" y="-200" width="1480" height="1460" fill="url(#wall)"/>
+  <rect x="-200" y="1250" width="1480" height="900" fill="url(#floor)"/>
+  <g opacity="0.25" stroke="#1a1626" stroke-width="4">
+    <line x1="-200" y1="1330" x2="1280" y2="1330"/><line x1="-200" y1="1450" x2="1280" y2="1450"/><line x1="-200" y1="1600" x2="1280" y2="1600"/><line x1="-200" y1="1790" x2="1280" y2="1790"/>
+  </g>
+  <rect x="-200" y="1236" width="1480" height="22" fill="#1d1a2a"/>
+  <!-- window -->
+  <rect x="760" y="300" width="230" height="140" rx="8" fill="#0f1730" stroke="#14111d" stroke-width="12"/>
+  <rect x="770" y="310" width="210" height="120" fill="#6d8fd6" opacity="0.55"/>
+  <line x1="875" y1="300" x2="875" y2="440" stroke="#14111d" stroke-width="10"/>
+  <polygon points="770,440 980,440 1120,1250 640,1250" fill="url(#beam)" opacity="0.5"/>
+  <!-- posters -->
+  <g transform="rotate(-5 170 420)"><rect x="80" y="300" width="190" height="260" fill="#ff3d7f"/><rect x="95" y="315" width="160" height="150" fill="#2a0b33"/><circle cx="175" cy="390" r="45" fill="#ffd23f"/><rect x="100" y="480" width="150" height="20" fill="#fff" opacity="0.8"/><rect x="100" y="510" width="100" height="14" fill="#fff" opacity="0.6"/></g>
+  <g transform="rotate(3 330 300)"><rect x="285" y="230" width="120" height="150" fill="#45e0c8"/><polygon points="345,255 385,350 305,350" fill="#123"/></g>
+  <!-- shelf with trophies(empty) and cans -->
+  <rect x="40" y="760" width="230" height="16" fill="#1a1426"/>
+  <rect x="60" y="705" width="34" height="55" rx="5" fill="#9cff3b"/><rect x="104" y="705" width="34" height="55" rx="5" fill="#ff4fb3"/><rect x="148" y="705" width="34" height="55" rx="5" fill="#9cff3b"/><rect x="192" y="705" width="34" height="55" rx="5" fill="#3be7ff"/>
+  <!-- monitor glow behind -->
+  <ellipse cx="540" cy="900" rx="560" ry="560" fill="url(#glow)"/>
+
+  <!-- pizza boxes left -->
+  <g id="pizza" filter="url(#sh)">
+    <rect x="30" y="1440" width="300" height="60" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5"/>
+    <rect x="45" y="1385" width="290" height="58" rx="6" fill="#e6b47a" stroke="#7a5230" stroke-width="5" transform="rotate(-3 190 1415)"/>
+    <rect x="25" y="1330" width="300" height="58" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5" transform="rotate(4 175 1360)"/>
+    <text x="175" y="1372" text-anchor="middle" class="ui" font-size="26" fill="#a8322a" transform="rotate(4 175 1360)">PIZZA</text>
+    <path d="M60 1600 l90 -30 l-10 70z" fill="#f2c14e" stroke="#a8691f" stroke-width="5"/><circle cx="105" cy="1600" r="8" fill="#c63b2b"/>
+  </g>
+  <!-- cans right -->
+  <g filter="url(#sh)">
+    <rect x="860" y="1560" width="50" height="80" rx="8" fill="#9cff3b" transform="rotate(80 885 1600)"/>
+    <rect x="940" y="1500" width="50" height="80" rx="8" fill="#ff4fb3"/>
+    <rect x="800" y="1480" width="50" height="80" rx="8" fill="#9cff3b"/>
+    <rect x="975" y="1610" width="50" height="80" rx="8" fill="#3be7ff" transform="rotate(-70 1000 1650)"/>
+    <!-- laundry -->
+    <path d="M730 1780 q60 -90 160 -60 q90 -40 140 40 q20 60 -60 70 l-220 0 q-50 -10 -20 -50z" fill="#5b6b8c"/>
+    <path d="M780 1760 q40 -40 100 -20" stroke="#3f4b66" stroke-width="10" fill="none"/>
+  </g>
+
+  <!-- chair -->
+  <g id="chair">
+    <rect x="320" y="560" width="440" height="760" rx="90" fill="#1b1b22"/>
+    <rect x="380" y="600" width="320" height="640" rx="60" fill="#c8202c"/>
+    <rect x="490" y="600" width="100" height="640" fill="#1b1b22"/>
+    <rect x="510" y="1320" width="60" height="230" fill="#111"/>
+    <path d="M380 1560 h320" stroke="#111" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="390" cy="1585" r="22" fill="#111"/><circle cx="690" cy="1585" r="22" fill="#111"/>
+  </g>
+
+  <!-- Kevin -->
+  <g id="kevin">
+    <!-- legs -->
+    <rect x="395" y="1360" width="120" height="250" rx="40" fill="#e8b48f"/>
+    <rect x="565" y="1360" width="120" height="250" rx="40" fill="#e8b48f"/>
+    <rect x="380" y="1330" width="320" height="140" rx="50" fill="#33406b"/>
+    <rect x="385" y="1585" width="140" height="70" rx="30" fill="#f4f4f4"/><rect x="555" y="1585" width="140" height="70" rx="30" fill="#f4f4f4"/>
+    <rect x="390" y="1600" width="130" height="10" fill="#d33"/><rect x="560" y="1600" width="130" height="10" fill="#d33"/>
+    <!-- body hoodie -->
+    <path d="M330 1360 q-20 -330 210 -370 q230 40 210 370 q-210 70 -420 0z" fill="#6e7d4f"/>
+    <path d="M540 1000 v120" stroke="#55623c" stroke-width="8"/>
+    <circle cx="510" cy="1040" r="9" fill="#ddd"/><circle cx="570" cy="1040" r="9" fill="#ddd"/>
+    <ellipse cx="610" cy="1180" rx="22" ry="14" fill="#8a3b22" opacity="0.6"/>
+    <ellipse cx="455" cy="1260" rx="28" ry="16" fill="#c99a3a" opacity="0.55"/>
+    <!-- arms + controller -->
+    <path d="M360 1100 q-40 140 80 190" stroke="#6e7d4f" stroke-width="80" stroke-linecap="round" fill="none"/>
+    <path d="M720 1100 q40 140 -80 190" stroke="#6e7d4f" stroke-width="80" stroke-linecap="round" fill="none"/>
+    <g id="controller">
+      <path d="M440 1250 q100 -40 200 0 q40 20 30 60 q-10 40 -50 30 l-40 -30 h-80 l-40 30 q-40 10 -50 -30 q-10 -40 30 -60z" fill="#222"/>
+      <circle cx="600" cy="1268" r="9" fill="#3be7ff"/><circle cx="620" cy="1285" r="9" fill="#ff4fb3"/>
+      <rect x="465" y="1270" width="40" height="12" rx="4" fill="#555"/><rect x="479" y="1256" width="12" height="40" rx="4" fill="#555"/>
+    </g>
+    <circle cx="455" cy="1290" r="34" fill="#e8b48f"/><circle cx="625" cy="1290" r="34" fill="#e8b48f"/>
+    <!-- head -->
+    <g id="head">
+      <rect x="495" y="940" width="90" height="70" fill="#d9a07a"/>
+      <circle cx="540" cy="820" r="175" fill="#efbd97"/>
+      <ellipse cx="540" cy="960" rx="110" ry="30" fill="#d9a07a" opacity="0.6"/>
+      <!-- hair greasy -->
+      <path d="M365 800 q-10 -190 175 -200 q190 0 180 200 q-30 -60 -60 -70 q-10 50 -40 30 q-20 -60 -60 -50 q-20 50 -60 20 q-30 -50 -70 -20 q-20 50 -65 90z" fill="#3a2a1e"/>
+      <path d="M430 650 q20 -40 70 -40" stroke="#6b5640" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M600 640 q40 -10 60 30" stroke="#6b5640" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M470 600 q-10 -40 10 -60 M545 595 q5 -50 30 -60 M610 605 q20 -30 45 -30" stroke="#3a2a1e" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <!-- headset -->
+      <path d="M360 800 q0 -260 180 -260 q180 0 180 260" stroke="#111" stroke-width="26" fill="none"/>
+      <rect x="335" y="770" width="60" height="120" rx="25" fill="#1b1b22"/><rect x="685" y="770" width="60" height="120" rx="25" fill="#1b1b22"/>
+      <rect x="345" y="800" width="12" height="60" rx="5" fill="#3be7ff"/><rect x="723" y="800" width="12" height="60" rx="5" fill="#3be7ff"/>
+      <path d="M375 880 q20 80 110 80" stroke="#111" stroke-width="10" fill="none"/><circle cx="490" cy="960" r="13" fill="#111"/>
+      <!-- eyes -->
+      <ellipse cx="475" cy="830" rx="58" ry="22" fill="#7d4f8f" opacity="0.55"/>
+      <ellipse cx="605" cy="830" rx="58" ry="22" fill="#7d4f8f" opacity="0.55"/>
+      <g id="eyes">
+        <ellipse cx="475" cy="805" rx="42" ry="34" fill="#fff"/><ellipse cx="605" cy="805" rx="42" ry="34" fill="#fff"/>
+        <circle cx="478" cy="812" r="16" fill="#2a2a2a"/><circle cx="602" cy="812" r="16" fill="#2a2a2a"/>
+        <circle cx="483" cy="806" r="5" fill="#fff"/><circle cx="607" cy="806" r="5" fill="#fff"/>
+        <rect id="lidL" x="430" y="768" width="90" height="34" fill="#efbd97"/><rect id="lidR" x="560" y="768" width="90" height="34" fill="#efbd97"/>
+        <path d="M432 802 h86 M562 802 h86" stroke="#9a6a4c" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M440 750 q35 -12 70 4 M570 754 q35 -16 70 -4" stroke="#3a2a1e" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <!-- nose mouth -->
+      <path d="M540 830 q-14 40 6 52" stroke="#c98a66" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path id="mouth" d="M500 918 q40 -8 80 0" stroke="#7a3b2e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- pimples & stubble -->
+      <g fill="#e0524d"><circle cx="420" cy="880" r="8"/><circle cx="440" cy="905" r="6"/><circle cx="650" cy="880" r="8"/><circle cx="630" cy="725" r="7"/><circle cx="560" cy="700" r="6"/><circle cx="670" cy="910" r="6"/><circle cx="505" cy="870" r="5"/></g>
+      <g fill="#6b5640" opacity="0.45"><circle cx="470" cy="940" r="3"/><circle cx="500" cy="955" r="3"/><circle cx="530" cy="962" r="3"/><circle cx="560" cy="960" r="3"/><circle cx="590" cy="952" r="3"/><circle cx="615" cy="940" r="3"/><circle cx="485" cy="930" r="3"/><circle cx="600" cy="928" r="3"/></g>
+      <!-- sweat -->
+      <path id="sweat" d="M705 720 q12 22 0 34 q-12 -12 0 -34z" fill="#7fd3ff" opacity="0"/>
+    </g>
+    <!-- stink lines -->
+    <g id="stink" stroke="#9cbf3b" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.7">
+      <path d="M300 1000 q-20 -30 0 -60 q20 -30 0 -60"/><path d="M780 1000 q20 -30 0 -60 q-20 -30 0 -60"/><path d="M260 1150 q-20 -30 0 -60 q20 -30 0 -60"/>
+    </g>
+    <!-- fly -->
+    <g id="fly"><ellipse cx="0" cy="0" rx="9" ry="7" fill="#111"/><ellipse cx="-6" cy="-9" rx="8" ry="5" fill="#cde" opacity="0.8"/><ellipse cx="6" cy="-9" rx="8" ry="5" fill="#cde" opacity="0.8"/></g>
+  </g>
+</g>
+
+<!-- dim overlay -->
+<rect id="dim" x="0" y="0" width="1080" height="1920" fill="#000" opacity="0"/>
+
+<!-- HOOK title -->
+<g id="hook">
+  <g filter="url(#sh)">
+    <rect x="110" y="170" width="860" height="210" rx="30" fill="url(#red)" stroke="#fff" stroke-width="8"/>
+    <text id="days" x="540" y="300" text-anchor="middle" font-family="Anton" font-size="128" fill="#fff">712 DAYS</text>
+    <text x="540" y="356" text-anchor="middle" class="ui" font-size="40" fill="#ffe14a">WITHOUT GOING OUTSIDE</text>
+  </g>
+</g>
+<!-- DAY badge -->
+<g id="badge" filter="url(#sh)">
+  <rect x="40" y="60" width="200" height="74" rx="37" fill="#111" stroke="#ff3b3b" stroke-width="5"/>
+  <circle cx="82" cy="97" r="13" fill="#ff3b3b"/>
+  <text x="155" y="114" text-anchor="middle" class="ui" font-size="40" fill="#fff">DAY 0</text>
+</g>
+
+<!-- info chips -->
+<g id="chipAge" filter="url(#sh)"><rect x="-130" y="-45" width="260" height="90" rx="22" fill="#fff"/><text x="0" y="18" text-anchor="middle" class="ui" font-size="44" fill="#111">AGE: 24</text></g>
+<g id="chipBase" filter="url(#sh)"><rect x="-225" y="-45" width="450" height="90" rx="22" fill="#ffe14a"/><text x="0" y="17" text-anchor="middle" class="ui" font-size="38" fill="#111">MOM'S BASEMENT</text></g>
+<g id="chipOhio" filter="url(#sh)"><rect x="-120" y="-45" width="240" height="90" rx="22" fill="#fff"/><circle cx="-75" cy="0" r="16" fill="#e33"/><text x="20" y="18" text-anchor="middle" class="ui" font-size="44" fill="#111">OHIO</text></g>
+
+<!-- diet cards -->
+<g id="cardPizza" filter="url(#sh)"><rect x="-170" y="-110" width="340" height="220" rx="28" fill="#fff"/><path d="M-70 -70 l140 0 l-70 110z" fill="#f2c14e" stroke="#a8691f" stroke-width="6"/><circle cx="-20" cy="-45" r="10" fill="#c63b2b"/><circle cx="20" cy="-40" r="10" fill="#c63b2b"/><circle cx="0" cy="-10" r="9" fill="#c63b2b"/><text x="0" y="85" text-anchor="middle" class="ui" font-size="33" fill="#111">COLD PIZZA x3</text></g>
+<g id="cardCan" filter="url(#sh)"><rect x="-170" y="-110" width="340" height="220" rx="28" fill="#fff"/><rect x="-30" y="-85" width="60" height="110" rx="12" fill="#9cff3b" stroke="#2c4a0b" stroke-width="6"/><path d="M-10 -55 l-8 30 h16 l-8 30" stroke="#2c4a0b" stroke-width="6" fill="none"/><text x="0" y="85" text-anchor="middle" class="ui" font-size="30" fill="#111">ENERGY DRINK x6</text></g>
+<g id="rage" filter="url(#sh)"><path d="M-230 -90 h460 q30 0 30 30 v120 q0 30 -30 30 h-300 l-60 60 l0 -60 h-100 q-30 0 -30 -30 v-120 q0 -30 30 -30z" fill="#ff3b3b" stroke="#fff" stroke-width="6"/><text x="0" y="20" text-anchor="middle" font-family="Anton" font-size="84" fill="#fff">THAT WAS LAG!!</text></g>
+
+<!-- note -->
+<g id="note" filter="url(#sh)">
+  <rect x="-330" y="-260" width="660" height="520" fill="#fffbe6"/>
+  <g stroke="#a9c7e8" stroke-width="3"><line x1="-330" y1="-150" x2="330" y2="-150"/><line x1="-330" y1="-70" x2="330" y2="-70"/><line x1="-330" y1="10" x2="330" y2="10"/><line x1="-330" y1="90" x2="330" y2="90"/><line x1="-330" y1="170" x2="330" y2="170"/></g>
+  <line x1="-260" y1="-260" x2="-260" y2="260" stroke="#f2a1a1" stroke-width="4"/>
+  <text x="-230" y="-170" class="hand" font-size="64" font-weight="700" fill="#1f3a8a">Kevin,</text>
+  <text x="-230" y="-90" class="hand" font-size="58" font-weight="700" fill="#1f3a8a">The house is SOLD.</text>
+  <text x="-230" y="-10" class="hand" font-size="58" font-weight="700" fill="#1f3a8a">You have 30 days.</text>
+  <text x="-230" y="150" class="hand" font-size="58" font-weight="700" fill="#1f3a8a">Love, Mom</text>
+  <path d="M110 125 q20 -30 40 0 q20 -30 40 0 q0 30 -40 55 q-40 -25 -40 -55z" fill="#e0524d"/>
+  <g id="stamp" transform="rotate(-14)"><rect x="40" y="-60" width="300" height="120" rx="12" fill="none" stroke="#e02424" stroke-width="12"/><text x="190" y="38" text-anchor="middle" font-family="Anton" font-size="96" fill="#e02424">SOLD</text></g>
+</g>
+<!-- checklist -->
+<g id="check" filter="url(#sh)" transform="translate(0 -170)">
+  <rect x="140" y="1230" width="800" height="300" rx="34" fill="#111" stroke="#fff" stroke-width="6"/>
+  <text x="540" y="1300" text-anchor="middle" class="ui" font-size="40" fill="#ffe14a">IN 30 DAYS HE NEEDS:</text>
+  <g id="ck1"><rect x="180" y="1335" width="52" height="52" rx="8" fill="none" stroke="#fff" stroke-width="6"/><text x="252" y="1378" class="ui" font-size="42" fill="#fff">A JOB</text></g>
+  <g id="ck2"><rect x="440" y="1335" width="52" height="52" rx="8" fill="none" stroke="#fff" stroke-width="6"/><text x="512" y="1378" class="ui" font-size="42" fill="#fff">AN APARTMENT</text></g>
+  <g id="ck3"><rect x="380" y="1420" width="52" height="52" rx="8" fill="none" stroke="#fff" stroke-width="6"/><text x="460" y="1463" class="ui" font-size="46" fill="#fff">A LIFE</text></g>
+</g>
+
+<!-- stats callouts -->
+<g id="st1"><line x1="300" y1="380" x2="430" y2="560" stroke="#fff" stroke-width="7"/><g filter="url(#sh)"><rect x="40" y="290" width="440" height="96" rx="20" fill="#ff3b3b"/><text x="260" y="356" text-anchor="middle" class="ui" font-size="40" fill="#fff">HAIR: 100% GREASE</text></g></g>
+<g id="st2"><line x1="830" y1="470" x2="690" y2="700" stroke="#fff" stroke-width="7"/><g filter="url(#sh)"><rect x="620" y="380" width="420" height="96" rx="20" fill="#7d4f8f"/><text x="830" y="446" text-anchor="middle" class="ui" font-size="40" fill="#fff">SLEEP: 3 HOURS</text></g></g>
+<g id="st3"><line x1="230" y1="1250" x2="330" y2="1100" stroke="#fff" stroke-width="7"/><g filter="url(#sh)"><rect x="30" y="1240" width="460" height="96" rx="20" fill="#5f8a1e"/><text x="260" y="1306" text-anchor="middle" class="ui" font-size="40" fill="#fff">SMELL: BIOHAZARD</text></g></g>
+<g id="st4"><g filter="url(#sh)"><rect x="590" y="1240" width="450" height="96" rx="20" fill="#111" stroke="#ffe14a" stroke-width="5"/><text x="815" y="1306" text-anchor="middle" class="ui" font-size="40" fill="#ffe14a">BANK: $4.12</text></g></g>
+
+<!-- CTA -->
+<g id="prog" filter="url(#sh)">
+  <rect x="90" y="170" width="900" height="200" rx="30" fill="#111" stroke="#fff" stroke-width="6"/>
+  <text x="140" y="245" class="ui" font-size="42" fill="#fff">LIFE PROGRESS</text>
+  <text x="940" y="245" text-anchor="end" class="ui" font-size="42" fill="#ffe14a">30 DAYS LEFT</text>
+  <rect x="140" y="280" width="800" height="54" rx="27" fill="#333"/>
+  <rect x="140" y="280" width="34" height="54" rx="27" fill="#ff3b3b"/>
+  <text x="540" y="321" text-anchor="middle" class="ui" font-size="36" fill="#fff">0%</text>
+</g>
+<g id="btnA" filter="url(#sh)"><rect x="-210" y="-95" width="420" height="190" rx="36" fill="url(#blueB)" stroke="#fff" stroke-width="8"/><text x="0" y="-20" text-anchor="middle" font-family="Anton" font-size="60" fill="#fff">A</text><text x="0" y="55" text-anchor="middle" class="ui" font-size="50" fill="#fff">SHOWER</text></g>
+<g id="btnB" filter="url(#sh)"><rect x="-210" y="-95" width="420" height="190" rx="36" fill="url(#greenB)" stroke="#fff" stroke-width="8"/><text x="0" y="-20" text-anchor="middle" font-family="Anton" font-size="60" fill="#fff">B</text><text x="0" y="55" text-anchor="middle" class="ui" font-size="40" fill="#fff">APPLY FOR A JOB</text></g>
+<g id="cmt"><text x="540" y="1640" text-anchor="middle" font-family="Anton" font-size="78" fill="#ffe14a" stroke="#000" stroke-width="12" paint-order="stroke">COMMENT A OR B</text></g>
+
+<!-- captions -->
+<text id="cap" class="cap" x="540" y="1520" text-anchor="middle" fill="#fff"></text>
+</svg>
+
+<script>
+const TL = __TIMELINE__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const L={};TL.lines.forEach(l=>L[l.key]=l);
+const st=k=>L[k].start, en=k=>L[k].start+L[k].dur;
+// word timings
+const words=[];
+TL.lines.forEach(l=>{const ws=l.text.split(/\s+/);let w=ws.map(x=>x.replace(/[^A-Za-z0-9$']/g,'').length+2+(/[.?!]$/.test(x)?4:0)+(/\.\.\.$/.test(x)?6:0)+(/,$/.test(x)?2:0));const tot=w.reduce((a,b)=>a+b,0);let t=l.start;ws.forEach((x,i)=>{const d=l.dur*w[i]/tot;words.push({w:x,t0:t,t1:t+d,line:l.key});t+=d;});});
+// groups of up to 3 words, break at punctuation
+const groups=[];let cur=[];words.forEach((w,i)=>{cur.push(w);const nx=words[i+1];if(cur.length>=3||/[.?!,]$/.test(w.w)||!nx||nx.line!==w.line){groups.push(cur);cur=[];}});
+function wordAt(t){for(const w of words)if(t>=w.t0&&t<w.t1)return w;return null}
+// pop helper: scale in with overshoot from t0, out at t1
+function pop(el,t,t0,t1,x,y,extra=''){
+  let s=0,o=0;
+  if(t>=t0&&t<t1+0.2){s=back((t-t0)/0.28);o=cl((t-t0)/0.1);if(t>t1){const k=cl((t-t1)/0.2);s*=1-k;o*=1-k;}}
+  el.setAttribute('transform',`translate(${x} ${y}) scale(${s}) ${extra}`);el.style.opacity=o;
+}
+function show(el,t,t0,t1){let o=0;if(t>=t0&&t<t1+0.2){o=cl((t-t0)/0.15);if(t>t1)o*=1-cl((t-t1)/0.2);}el.style.opacity=o;return o;}
+function grpAnim(el,t,t0,t1){let o=0,s=0;if(t>=t0&&t<t1+0.2){o=cl((t-t0)/0.12);s=back((t-t0)/0.3);if(t>t1){const k=cl((t-t1)/0.2);o*=1-k;}}el.style.opacity=o;el.setAttribute('transform',`translate(540 0) scale(${0.6+0.4*s}) translate(-540 0)`);el.style.transformOrigin='540px 960px';}
+
+window.render=function(t){
+  // camera
+  let zoom=1,cx=540,cy=960,shx=0,shy=0;
+  zoom=1.04+0.03*Math.sin(t*0.3);
+  const sz0=st('stats')-0.1, sz1=st('cta')-0.1;
+  if(t>sz0){const k=easeOut((t-sz0)/0.6)*(1-easeOut((t-sz1)/0.6));zoom+=0.42*k;cy=960-90*k;}
+  // rage shake
+  const rageT=st('diet')+L.diet.dur*0.62;
+  if(t>rageT&&t<rageT+0.6){const a=(1-(t-rageT)/0.6)*14;shx=Math.sin(t*90)*a;shy=Math.cos(t*77)*a;}
+  // stamp thud
+  const stampT=st('sold')+0.25;
+  if(t>stampT&&t<stampT+0.35){const a=(1-(t-stampT)/0.35)*12;shx+=Math.sin(t*80)*a;shy+=Math.cos(t*60)*a;}
+  $('world').setAttribute('transform',`translate(${540+shx} ${cy+shy}) scale(${zoom}) translate(${-540} ${-cy})`);
+
+  // idle anim
+  const bob=Math.sin(t*2.2)*6;
+  $('head').setAttribute('transform',`translate(0 ${bob}) rotate(${Math.sin(t*1.3)*2} 540 900)`);
+  $('controller').setAttribute('transform',`translate(${Math.sin(t*13)*2} ${Math.cos(t*11)*2})`);
+  const blinkP=(t%3.7);const bl=blinkP<0.13?1:0;
+  const lidH=34+bl*40; $('lidL').setAttribute('height',lidH);$('lidR').setAttribute('height',lidH);
+  // mouth talks when? Kevin doesn't talk; rage = open mouth
+  const raging=t>rageT-0.1&&t<rageT+1.6;
+  $('mouth').setAttribute('d',raging?'M495 905 q45 60 90 0 q-45 -10 -90 0z':'M500 918 q40 -8 80 0');
+  $('mouth').setAttribute('fill',raging?'#5a1d17':'none');
+  $('sweat').style.opacity=(t>st('sold')&&t<st('cta'))?0.9:0;
+  $('stink').setAttribute('transform',`translate(0 ${-((t*40)%60)})`);
+  $('stink').style.opacity=0.35+0.35*Math.sin(t*3);
+  const fx=540+260*Math.sin(t*1.7)+60*Math.sin(t*5.3), fy=760+140*Math.sin(t*2.3)+40*Math.cos(t*7);
+  $('fly').setAttribute('transform',`translate(${fx} ${fy})`);
+
+  // hook
+  const hookEnd=st('diet')-0.05;
+  let ho=t<hookEnd?1:1-cl((t-hookEnd)/0.25);
+  const hs=back(t/0.35);
+  $('hook').style.opacity=ho;$('hook').setAttribute('transform',`translate(540 275) scale(${hs}) translate(-540 -275)`);
+  const n=Math.round(712*easeOut(cl((t-0.1)/1.6)));$('days').textContent=n+' DAYS';
+  $('badge').style.opacity=t<st('note')?1:(t<st('cta')?0:1);
+
+  // chips (timed to words)
+  const wt=w=>{const x=words.find(q=>q.w.toLowerCase().startsWith(w));return x?x.t0:0};
+  pop($('chipAge'),t,wt('twenty'),hookEnd,220,620);
+  pop($('chipBase'),t,wt('basement'),hookEnd,800,620);
+  pop($('chipOhio'),t,wt('ohio'),hookEnd,200,760);
+  // diet
+  pop($('cardPizza'),t,wt('cold'),st('note')-0.1,215,640);
+  pop($('cardCan'),t,wt('energy'),st('note')-0.1,865,640);
+  pop($('rage'),t,rageT,rageT+1.7,540,360);
+
+  // note scene
+  const n0=st('note')+0.5, n1=st('stats')-0.15;
+  const dim=t>st('note')&&t<n1+0.2? 0.6*cl((t-st('note'))/0.3)*(t>n1?1-cl((t-n1)/0.2):1):0;
+  $('dim').style.opacity=dim;
+  let ny=2400,nr=-8,ns=1,no=0;
+  if(t>n0&&t<n1+0.2){const k=easeOut((t-n0)/0.55);ny=2400-(2400-760)*k;nr=-8+4*k;no=1;
+    if(t>st('sold')+0.9){const k2=easeOut((t-st('sold')-0.9)/0.5);ny=760-170*k2;ns=1-0.25*k2;}
+    if(t>n1){no=1-cl((t-n1)/0.2)}}
+  $('note').setAttribute('transform',`translate(540 ${ny}) rotate(${nr}) scale(${ns})`);$('note').style.opacity=no;
+  let so=0,ss=3;if(t>stampT){so=1;ss=1+2*(1-easeOut((t-stampT)/0.2));}
+  $('stamp').style.opacity=so;$('stamp').setAttribute('transform',`translate(0 95) translate(190 0) scale(${ss}) translate(-190 0) rotate(-12)`);
+  const c0=st('sold')+0.9;
+  show($('check'),t,c0,n1);
+  ['ck1','ck2','ck3'].forEach((id,i)=>{const t0=[wt('job'),wt('apartment'),wt('life.')||wt('life')][i];let o=t>t0?cl((t-t0)/0.15):0;$(id).style.opacity=o;});
+  if(t>n1+0.2) $('check').style.opacity=0;
+
+  // stats
+  const s0=st('stats')+0.35;
+  pop($('st1'),t,s0,sz1-0.1,0,0);pop($('st2'),t,s0+0.35,sz1-0.1,0,0);pop($('st3'),t,s0+0.7,sz1-0.1,0,0);pop($('st4'),t,s0+1.05,sz1-0.1,0,0);
+  ['st1','st2','st3','st4'].forEach(id=>{const e=$(id);const tr=e.getAttribute('transform');const m=/scale\(([\d.e-]+)\)/.exec(tr);const s=m?+m[1]:0;const c={st1:[260,338],st2:[830,428],st3:[260,1288],st4:[815,1288]}[id];e.setAttribute('transform',`translate(${c[0]} ${c[1]}) scale(${s}) translate(${-c[0]} ${-c[1]})`);});
+
+  // CTA
+  const ct=st('cta');
+  pop($('prog'),t,ct,99,0,0);{const e=$('prog');const m=/scale\(([\d.e-]+)\)/.exec(e.getAttribute('transform'));e.setAttribute('transform',`translate(540 270) scale(${m?+m[1]:0}) translate(-540 -270)`);}
+  const aT=wt('shower'), bT=wt('apply');
+  pop($('btnA'),t,ct+0.4,99,300,1180);pop($('btnB'),t,ct+0.55,99,780,1180);
+  if(t>aT&&t<aT+0.9){const p=1+0.12*Math.sin(cl((t-aT)/0.9)*Math.PI);$('btnA').setAttribute('transform',`translate(300 1180) scale(${p})`);}
+  if(t>bT&&t<bT+0.9){const p=1+0.12*Math.sin(cl((t-bT)/0.9)*Math.PI);$('btnB').setAttribute('transform',`translate(780 1180) scale(${p})`);}
+  const cm=wt('comment');let co=t>cm?cl((t-cm)/0.15):0;$('cmt').style.opacity=co;
+  $('cmt').setAttribute('transform',`translate(540 1610) scale(${1+0.06*Math.sin(t*8)*(t>cm?1:0)}) translate(-540 -1610)`);
+
+  // captions
+  const cap=$('cap');
+  let g=null;for(const gr of groups){if(t>=gr[0].t0-0.05&&t<gr[gr.length-1].t1+0.15)g=gr;}
+  const ctaMode=t>=ct;
+  cap.setAttribute('y',ctaMode?1470:1520);
+  if(!g||(t>=cm)){cap.textContent='';}
+  else{
+    cap.innerHTML='';
+    g.forEach((w,i)=>{const sp=document.createElementNS('http://www.w3.org/2000/svg','tspan');sp.textContent=(i?' ':'')+w.w.toUpperCase();const act=t>=w.t0&&t<w.t1+0.05;sp.setAttribute('fill',act?'#ffe14a':'#fff');cap.appendChild(sp);});
+    const k=back((t-g[0].t0+0.05)/0.18);cap.setAttribute('transform',`translate(540 ${cap.getAttribute('y')}) scale(${0.75+0.25*k}) translate(-540 ${-cap.getAttribute('y')})`);
+  }
+};
+window.render(0);
+</script>
+</body></html>

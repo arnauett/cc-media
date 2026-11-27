@@ -1,0 +1,61 @@
+# Daily run: Chat Chooses (read fully before doing anything)
+
+Goal: every morning (06:00 Europe/Madrid) produce the next episode of the series, upload it here,
+and leave it in Buffer as 3 DRAFTS (TikTok, Instagram, YouTube) scheduled for 19:00 Europe/Madrid
+the same day. Arnau approves the drafts from the Buffer app. Never publish or schedule directly:
+drafts only. Everything must stay free (no paid AI generation).
+
+## 0. Setup
+- Repo is cloned at /home/claude/cc-media (add_repo arnauett/cc-media with push access, then clone).
+- Read story/bible.md and story/state.json. Next episode number N = last_episode + 1, folder
+  episodes/epNNN (3 digits).
+- If episodes/epNNN.mp4 already exists for today, do not build again: go to step 5.
+
+## 1. Count votes for the previous episode
+- Buffer MCP: list_posts (organizationId in state.json, status ["sent"], newest first) to find the
+  previous episode's 3 posts and their public links / post ids.
+- Read comments where possible (vidIQ: vidiq_video_comments for YouTube, vidiq_tiktok_comment_list,
+  vidiq_instagram_comment_list; or the built-in browser if the desktop app is online).
+- Count comments that clearly vote A or B (e.g. "A", "a!!", "option B", "shower" = the option's text).
+  One vote per user per platform. Write the totals into state.json history.
+- Zero votes or no access -> apply the honesty rule in the bible (do NOT claim the chat chose).
+- Tie -> pick the option that is better for the story; you may say "it was a tie, Kevin flipped a coin".
+
+## 2. Follower count (bank rule)
+- Try Buffer get_channel / vidIQ profile tools for follower counts of the 3 accounts. Sum them.
+  If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
+
+## 3. Write and build the episode
+- Write episodes/epNNN/script.json (same format as ep000: lines with key/text, sfx events, choice A/B).
+  30–45 s of narration at speed 1.12 is about 75–110 words. Hook in the first line.
+- Write episodes/epNNN/scene.html by adapting ep000/scene.html: keep Kevin and the style, change
+  locations, props, popups, stats and the A/B buttons. window.render(t) must be deterministic.
+- Preview: `python3 pipeline/build.py episodes/epNNN --test 1,6,12,18,24,30` then LOOK at the
+  test_*.jpg frames (Read tool). Fix overlaps, clipped text, captions over UI, anything outside 1080 px.
+- Full build: `python3 pipeline/build.py episodes/epNNN --reuse-voice` -> episodes/epNNN.mp4.
+  Check duration with ffprobe and look at 3 frames extracted from the final mp4.
+
+## 4. Upload
+- git add episodes/epNNN.mp4 episodes/epNNN/{script.json,scene.html,timeline.json} story/state.json
+- commit as "Chat Chooses Bot <thecommentsdecide@gmail.com>" and `git -c push.negotiate=true push origin HEAD`.
+- Public URL: https://raw.githubusercontent.com/arnauett/cc-media/main/episodes/epNNN.mp4
+  (verify with curl -sI that it returns 200 before using it).
+
+## 5. Buffer drafts (create_post, saveToDraft=true, mode customScheduled, dueAt today 19:00 +01:00 / +02:00 in summer)
+- TikTok channel: text = hook sentence + "A) ... or B) ...? Comment 👇" + #animation #story #youdecide #interactive #fyp
+- Instagram channel: same text with #animation #reels #interactivestory #youdecide #cartoon,
+  metadata.instagram {type: "reel", shouldShareToFeed: true}
+- YouTube channel: metadata.youtube {type: "short", title: "<hook> (Day N) #shorts" (<100 chars),
+  categoryId "1", madeForKids false, privacy "public"}; text = 2–3 line description + hashtags.
+- Video asset url = the raw GitHub URL, thumbnailOffset ~1800 ms.
+
+## 6. Update state and notify
+- Update story/state.json (last_episode, day, life_progress, days_left, last_choice, history with
+  summary, choice, votes, result) and push.
+- Send Arnau ONE short message in Spanish (PushNotification if available, and SendUserMessage):
+  "Episodio N listo: <one-line summary>. Votos: A x / B y. Abre Buffer > Borradores y prográmalos (19:00)."
+- If anything failed, say exactly what and what he must do.
+
+## Never
+- Never publish now / schedule without approval, never spend money, never use copyrighted material,
+  never invent vote results, never touch anything outside this repo and the 3 Buffer channels.

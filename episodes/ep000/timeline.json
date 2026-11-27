@@ -1,0 +1,41 @@
+{
+ "lines": [
+  {
+   "key": "intro",
+   "text": "This is Kevin. Twenty-four. Lives in his mom's basement in Ohio... and hasn't gone outside in seven hundred and twelve days.",
+   "start": 0.25,
+   "dur": 8.107
+  },
+  {
+   "key": "diet",
+   "text": "His diet? Cold pizza and energy drinks. His career? Screaming at online games.",
+   "start": 8.657,
+   "dur": 5.269
+  },
+  {
+   "key": "note",
+   "text": "But this morning, his mom slid a note under the door.",
+   "start": 14.226,
+   "dur": 3.136
+  },
+  {
+   "key": "sold",
+   "text": "The house is sold. Thirty days to find a job, an apartment... and a life.",
+   "start": 17.812,
+   "dur": 4.544
+  },
+  {
+   "key": "stats",
+   "text": "And right now, Kevin looks like this.",
+   "start": 22.656,
+   "dur": 1.984
+  },
+  {
+   "key": "cta",
+   "text": "You decide every move. Does he take a shower... or apply for a job? Comment below.",
+   "start": 25.09,
+   "dur": 5.035
+  }
+ ],
+ "total": 31.625
+}

@@ -1,0 +1,20 @@
+{
+  "series": "Kevin - 30 days",
+  "last_episode": 0,
+  "day": 0,
+  "life_progress": 0,
+  "days_left": 30,
+  "last_choice": {"A": "Take a shower", "B": "Apply for a job"},
+  "publish_time_local": "19:00 Europe/Madrid",
+  "buffer": {
+    "organizationId": "6b09c7a9b321ca00430542ea",
+    "channels": {
+      "tiktok": "6b09d0ab8541f09ecbc5f47f",
+      "instagram": "6b09c8748541f09ecbc554cf",
+      "youtube": "6b09c8338541f09ecbc55128"
+    }
+  },
+  "history": [
+    {"episode": 0, "day": 0, "summary": "Intro: Kevin, 712 days inside. Mom sold the house, 30 days to get a job, an apartment and a life. Stats: greasy hair, 3h sleep, smell biohazard, bank $4.12.", "choice": {"A": "Take a shower", "B": "Apply for a job"}, "result": null, "votes": null}
+  ]
+}

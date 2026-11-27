@@ -1,0 +1,151 @@
+{
+ "episode": 0,
+ "day": 0,
+ "voice": "am_michael",
+ "speed": 1.12,
+ "lines": [
+  {
+   "key": "intro",
+   "text": "This is Kevin. Twenty-four. Lives in his mom's basement in Ohio... and hasn't gone outside in seven hundred and twelve days."
+  },
+  {
+   "key": "diet",
+   "text": "His diet? Cold pizza and energy drinks. His career? Screaming at online games."
+  },
+  {
+   "key": "note",
+   "text": "But this morning, his mom slid a note under the door.",
+   "gap": 0.45
+  },
+  {
+   "key": "sold",
+   "text": "The house is sold. Thirty days to find a job, an apartment... and a life."
+  },
+  {
+   "key": "stats",
+   "text": "And right now, Kevin looks like this.",
+   "gap": 0.45
+  },
+  {
+   "key": "cta",
+   "text": "You decide every move. Does he take a shower... or apply for a job? Comment below."
+  }
+ ],
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0,
+   "gain": 0.5
+  },
+  {
+   "type": "ding",
+   "at": 1.75,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "word": "twenty"
+  },
+  {
+   "type": "pop",
+   "word": "basement"
+  },
+  {
+   "type": "pop",
+   "word": "ohio"
+  },
+  {
+   "type": "pop",
+   "word": "cold"
+  },
+  {
+   "type": "pop",
+   "word": "energy"
+  },
+  {
+   "type": "buzz",
+   "line": "diet",
+   "frac": 0.62,
+   "gain": 0.8
+  },
+  {
+   "type": "whoosh",
+   "line": "note",
+   "offset": 0.5,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "line": "sold",
+   "offset": 0.25
+  },
+  {
+   "type": "pop",
+   "word": "job"
+  },
+  {
+   "type": "pop",
+   "word": "apartment"
+  },
+  {
+   "type": "pop",
+   "word": "life."
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 0.35
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 0.7
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 1.05
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 1.4
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "line": "cta",
+   "offset": 0.4
+  },
+  {
+   "type": "pop",
+   "line": "cta",
+   "offset": 0.55
+  },
+  {
+   "type": "ding",
+   "word": "shower",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "apply",
+   "freq": 1568
+  },
+  {
+   "type": "ding",
+   "word": "comment",
+   "freq": 1760
+  }
+ ],
+ "music": true,
+ "choice": {
+  "A": "Shower",
+  "B": "Apply for a job"
+ }
+}

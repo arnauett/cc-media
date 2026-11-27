@@ -1,0 +1,41 @@
+# Chat Chooses: series bible
+
+## Concept
+Interactive animated series for TikTok, Instagram Reels and YouTube Shorts (English, US audience).
+Kevin, 24, has not left his mom's basement in Ohio for 712 days. His mom sold the house: he has
+30 days to get a job, an apartment and a life. Every episode ends with a choice (A or B). Viewers
+vote in the comments; the most-voted option happens in the next episode.
+
+## Characters
+- **Kevin**: lazy, sarcastic, secretly good-hearted gamer. Messy greasy hair, cyan-lit headset,
+  olive hoodie with stains, dark circles, pimples. Never cruel; the humor comes from his habits.
+- **Mom**: never shown fully, communicates by notes/texts. Loving but done with him.
+- Recurring side characters may be introduced (neighbor, recruiter, landlord, old school friend).
+  All characters are ORIGINAL. Never use real people, brands, games, songs or copyrighted characters.
+
+## Fixed format of every episode (30–45 s now; move to 61–75 s when TikTok followers > 7,000,
+because TikTok Creator Rewards only pays for videos longer than 1 minute)
+1. 0–2 s HOOK: bold title box with a number or a shocking line + "DAY N" badge.
+2. Recap in one line of what the chat chose last episode (or what Kevin chose, see honesty rule).
+3. The consequence: funny, visual, with UI popups (stats, chat bubbles, phone texts, notes).
+4. Status: LIFE PROGRESS bar (0–100%), DAYS LEFT, BANK (see bank rule).
+5. New dilemma with two buttons: A (blue) and B (green). Both options must be fun and keep the story going.
+6. CTA: "Comment A or B". Last frame shows the buttons and COMMENT A OR B.
+
+## Rules
+- **Honesty rule**: only say "you chose"/"the chat chose" when votes really exist (>= 1 vote counted).
+  With zero votes, say "Kevin made a choice..." and pick the option that is best for the story.
+- **Bank rule**: Kevin's in-story bank shows the real total follower count across the 3 accounts
+  in dollars (e.g. 1,450 followers -> $1,450). Never write "follow to give Kevin money"; just show it.
+- Keep it PG-13, no mean jokes about real groups, no self-harm, no drugs.
+- Variety: each episode must look different (new location/props/popups), never a copy-paste template.
+- Mark the arc: Day 1–10 hygiene/job hunt, Day 11–20 work and money, Day 21–30 apartment and social life.
+  Day 30 finale; then a new character arc can start in the same channel.
+
+## Visual style
+Flat 2D vector, 1080x1920, 30 fps. Palette: basement navy #2b2f45, purple #3a3555, accent yellow #FFD23F,
+red #ff3b3b, A blue #3fa2ff, B green #3ee07a, neon cyan #3be7ff, pink #ff4fb3.
+Fonts: Anton (captions/titles), Archivo Black (UI), Comic Relief (handwritten notes).
+Captions: Anton 96px white with thick black stroke, current word yellow, at y≈1500 (safe zone).
+Keep important UI out of the right 130 px and bottom 300 px (platform buttons).
+Episode 0 (episodes/ep000/scene.html) is the reference implementation of Kevin and the room.

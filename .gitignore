@@ -1,0 +1,5 @@
+episodes/*/frames/
+episodes/*/*.wav
+episodes/*/test_*.jpg
+episodes/*/_built.html
+__pycache__/
