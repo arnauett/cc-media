@@ -27,7 +27,10 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
 
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
-ENGINE v2 IS MANDATORY. Reference implementation: episodes/samples/day1_shower/ (script.json + scene.html).
+ENGINE v2 IS MANDATORY.
+Day 1 shortcut: if the Day 0 result is A (shower), start from episodes/samples/day1_shower and only replace the
+vote overlay with the REAL percentages (or the no-votes version), the recap wording if needed, and add a real
+featured comment if there is a good one. If B (job) won, write a new Day 1 with the same quality level. Reference implementation: episodes/samples/day1_shower/ (script.json + scene.html).
 Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "../../../lib/engine.js" to
 "../../lib/engine.js" in scene.html (one level less deep).
 - script.json: lines with speaker "narrator" | "kevin" | "mom" (others: add to "voices", Kokoro voices like
