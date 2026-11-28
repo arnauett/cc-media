@@ -22,6 +22,15 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - Zero votes or no access -> apply the honesty rule in the bible (do NOT claim the chat chose).
 - Tie -> pick the option that is better for the story; you may say "it was a tie, Kevin flipped a coin".
 
+## 1b. Trend scan (every day, 5 minutes max)
+- WebSearch for what is viral THIS week on TikTok/Reels/Shorts (memes, phrases, gestures, challenges, formats),
+  e.g. queries "viral tiktok meme this week", "trending tiktok trend <month year>". Optionally vidIQ trend tools
+  only if they cost 0 credits.
+- If one fits Kevin naturally, add ONE short reference (a line, a gesture, a sticker, a background gag) and its
+  hashtag. Rules: family-friendly, still current (last ~2 weeks), no copyrighted music/characters/brands, no real
+  people's likeness, never mock real tragedies. If nothing fits, skip it: a forced meme is worse than none.
+- Log it in state.json "trends_used" (date, trend, how it was used) and never repeat the same one within 10 days.
+
 ## 2. Follower count (bank rule)
 - Try Buffer get_channel / vidIQ profile tools for follower counts of the 3 accounts. Sum them.
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
@@ -40,7 +49,8 @@ Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "..
 - scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Kevin
   expressions that change with the story (tired, shock, happy, angry, determined, gross, smug, sad), talk:'kevin'
   on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
-  a number), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
+  a number), choice with follow:'DAY N+1' and followAt on the word 'follow' (FOLLOW CTA is mandatory: the last narration
+  line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
   before->after, phone/note/bubble/comment cards, hud (life/days/bank), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
 - Featured comment: if a real comment is funny, show it with the 'comment' overlay (real @username, real text,

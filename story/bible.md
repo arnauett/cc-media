@@ -20,13 +20,16 @@ because TikTok Creator Rewards only pays for videos longer than 1 minute)
 3. The consequence: funny, visual, with UI popups (stats, chat bubbles, phone texts, notes).
 4. Status: LIFE PROGRESS bar (0–100%), DAYS LEFT, BANK (see bank rule).
 5. New dilemma with two buttons: A (blue) and B (green). Both options must be fun and keep the story going.
-6. CTA: "Comment A or B". Last frame shows the buttons and COMMENT A OR B.
+6. CTA: "Comment A or B" + follow for tomorrow. Last frame shows the buttons, COMMENT A OR B and the FOLLOW button.
 
 ## Rules
 - **Honesty rule**: only say "you chose"/"the chat chose" when votes really exist (>= 1 vote counted).
   With zero votes, say "Kevin made a choice..." and pick the option that is best for the story.
 - **Bank rule**: Kevin's in-story bank shows the real total follower count across the 3 accounts
   in dollars (e.g. 1,450 followers -> $1,450). Never write "follow to give Kevin money"; just show it.
+- **Follow CTA (growth priority)**: every episode ends with the animated FOLLOW button and the line
+  "Comment A or B, and follow so you don't miss day N+1". Story goals can be tied to follower milestones
+  shown as STORY events (e.g. "1,000 followers: Kevin moves out"), never as prizes for the viewer.
 - Keep it PG-13, no mean jokes about real groups, no self-harm, no drugs.
 - Variety: each episode must look different (new location/props/popups), never a copy-paste template.
 - Mark the arc: Day 1–10 hygiene/job hunt, Day 11–20 work and money, Day 21–30 apartment and social life.

@@ -1,38 +1,165 @@
 {
  "sample": true,
- "voices": {"narrator": "am_michael", "kevin": "am_puck", "mom": "af_heart"},
+ "voices": {
+  "narrator": "am_michael",
+  "kevin": "am_puck",
+  "mom": "af_heart"
+ },
  "lines": [
-  {"key": "hook", "text": "Day one. Kevin hasn't showered in forty-seven days."},
-  {"key": "recap", "text": "Yesterday you had to choose: shower, or job. And the chat chose...", "gap": 0.35},
-  {"key": "reveal", "text": "the shower.", "gap": 0.4},
-  {"key": "k1", "speaker": "kevin", "text": "Fine. How bad can it be?"},
-  {"key": "cold", "text": "Bad. The water is ice cold.", "gap": 0.15},
-  {"key": "k2", "speaker": "kevin", "text": "Why is it so cold?!", "gap": 0.35},
-  {"key": "later", "text": "Twenty minutes, one bar of soap and a clogged drain later..."},
-  {"key": "clean", "text": "Kevin is... clean?", "gap": 0.4},
-  {"key": "mom", "speaker": "mom", "text": "Did you just shower? I'm calling the news."},
-  {"key": "status", "text": "Life progress: eight percent. But his bank account still says four dollars."},
-  {"key": "k3", "speaker": "kevin", "text": "Do I sell my gaming PC for rent money... or apply at the burger place?"},
-  {"key": "cta", "text": "You decide. Comment A or B. Best comment gets featured tomorrow."}
+  {
+   "key": "hook",
+   "text": "Day one. Kevin hasn't showered in forty-seven days."
+  },
+  {
+   "key": "recap",
+   "text": "Yesterday you had to choose: shower, or job. And the chat chose...",
+   "gap": 0.35
+  },
+  {
+   "key": "reveal",
+   "text": "the shower.",
+   "gap": 0.4
+  },
+  {
+   "key": "k1",
+   "speaker": "kevin",
+   "text": "Fine. How bad can it be?"
+  },
+  {
+   "key": "cold",
+   "text": "Bad. The water is ice cold.",
+   "gap": 0.15
+  },
+  {
+   "key": "k2",
+   "speaker": "kevin",
+   "text": "Why is it so cold?!",
+   "gap": 0.35
+  },
+  {
+   "key": "later",
+   "text": "Twenty minutes, one bar of soap and a clogged drain later..."
+  },
+  {
+   "key": "clean",
+   "text": "Kevin is... clean?",
+   "gap": 0.4
+  },
+  {
+   "key": "mom",
+   "speaker": "mom",
+   "text": "Did you just shower? I'm calling the news."
+  },
+  {
+   "key": "status",
+   "text": "Life progress: eight percent. But his bank account still says four dollars."
+  },
+  {
+   "key": "k3",
+   "speaker": "kevin",
+   "text": "Do I sell my gaming PC for rent money... or apply at the burger place?"
+  },
+  {
+   "key": "cta",
+   "text": "You decide. Comment A or B, and follow so you don't miss day two."
+  }
  ],
- "music": {"style": "bounce", "stops": []},
+ "music": {
+  "style": "bounce",
+  "stops": []
+ },
  "sfx": [
-  {"type": "riser", "at": 0.0, "dur": 0.9, "gain": 0.35},
-  {"type": "thud", "line": "hook", "offset": 0.05},
-  {"type": "whoosh", "line": "recap", "offset": -0.1, "gain": 0.5},
-  {"type": "ding", "word": "shower", "nth": 1, "freq": 1568},
-  {"type": "splash", "line": "cold", "offset": 0.0, "dur": 2.6, "gain": 0.6},
-  {"type": "boing", "line": "k2", "offset": 0.0, "gain": 0.6},
-  {"type": "scratch", "line": "later", "offset": -0.15, "gain": 0.5},
-  {"type": "pop", "line": "later", "frac": 0.5},
-  {"type": "pop", "line": "later", "frac": 0.8},
-  {"type": "ding", "line": "clean", "offset": 0.6, "freq": 1760},
-  {"type": "pop", "line": "mom", "offset": -0.1, "freq": 700},
-  {"type": "cash", "word": "four", "offset": 0.1},
-  {"type": "whoosh", "line": "k3", "offset": -0.1, "gain": 0.5},
-  {"type": "pop", "word": "sell"},
-  {"type": "pop", "word": "apply"},
-  {"type": "ding", "word": "comment", "freq": 1320}
+  {
+   "type": "riser",
+   "at": 0.0,
+   "dur": 0.9,
+   "gain": 0.35
+  },
+  {
+   "type": "thud",
+   "line": "hook",
+   "offset": 0.05
+  },
+  {
+   "type": "whoosh",
+   "line": "recap",
+   "offset": -0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "ding",
+   "word": "shower",
+   "nth": 1,
+   "freq": 1568
+  },
+  {
+   "type": "splash",
+   "line": "cold",
+   "offset": 0.0,
+   "dur": 2.6,
+   "gain": 0.6
+  },
+  {
+   "type": "boing",
+   "line": "k2",
+   "offset": 0.0,
+   "gain": 0.6
+  },
+  {
+   "type": "scratch",
+   "line": "later",
+   "offset": -0.15,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "line": "later",
+   "frac": 0.5
+  },
+  {
+   "type": "pop",
+   "line": "later",
+   "frac": 0.8
+  },
+  {
+   "type": "ding",
+   "line": "clean",
+   "offset": 0.6,
+   "freq": 1760
+  },
+  {
+   "type": "pop",
+   "line": "mom",
+   "offset": -0.1,
+   "freq": 700
+  },
+  {
+   "type": "cash",
+   "word": "four",
+   "offset": 0.1
+  },
+  {
+   "type": "whoosh",
+   "line": "k3",
+   "offset": -0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "word": "sell"
+  },
+  {
+   "type": "pop",
+   "word": "apply"
+  },
+  {
+   "type": "ding",
+   "word": "comment",
+   "freq": 1320
+  }
  ],
- "choice": {"A": "Sell his gaming PC", "B": "Apply at FryKing"}
+ "choice": {
+  "A": "Sell his gaming PC",
+  "B": "Apply at FryKing"
+ }
 }

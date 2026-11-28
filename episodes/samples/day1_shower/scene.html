@@ -56,7 +56,7 @@ window.EP = {
     { type: 'sticker', from: tClean + 0.5, to: tMom - 0.1, x: 540, y: 330, text: 'GLOW UP?!', size: 130, rot: -5 },
     { type: 'phone', from: tMom - 0.1, to: tStatus - 0.1, from_: 'MOM', text: "Did you just shower?? I'm calling the news", y: 380 },
     { type: 'hud', from: tStatus, to: tK3 - 0.1, life: [0, 8, tStatus + 0.3], daysLeft: 29, bank: '4.12' },
-    { type: 'choice', from: tK3 + 0.2, to: T + 5, a: 'Sell his gaming PC', b: 'Apply at FryKing', hiA: W('sell'), hiB: W('apply'), cta: tCta, feature: true },
+    { type: 'choice', from: tK3 + 0.2, to: T + 5, a: 'Sell his gaming PC', b: 'Apply at FryKing', hiA: W('sell'), hiB: W('apply'), cta: tCta, feature: true, follow: 'DAY 2', followAt: W('follow') },
   ],
   shakes: [{ t: tCold + 0.1, d: 0.6, a: 16 }, { t: tK2, d: 0.6, a: 20 }, { t: tClean + 0.6, d: 0.3, a: 8 }],
   fx: [
