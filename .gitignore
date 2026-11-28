@@ -8,3 +8,4 @@ episodes/samples/*/*.jpg
 episodes/samples/*.jpg
 episodes/samples/*/_built.html
 episodes/samples/*/*.wav
+episodes/*/*.jpg

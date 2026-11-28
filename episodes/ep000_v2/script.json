@@ -1,0 +1,166 @@
+{
+ "episode": 0,
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.13
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "This is Kevin. In thirty days, his mom sells the house... and he still lives in the basement.",
+   "gap": 0.3
+  },
+  {
+   "key": "intro",
+   "text": "Seven hundred and twelve days without going outside. His best friends? A headset and cold pizza."
+  },
+  {
+   "key": "deal",
+   "text": "So Mom made him a deal.",
+   "gap": 0.35
+  },
+  {
+   "key": "goals",
+   "text": "By day thirty: a job, an apartment, and three thousand dollars saved."
+  },
+  {
+   "key": "fail",
+   "text": "If he fails... he moves in with Aunt Linda. Eleven cats. No Wi-Fi.",
+   "gap": 0.35
+  },
+  {
+   "key": "twist",
+   "text": "And here's the twist. Kevin's savings are our follower count. Every follower is one dollar. Right now he has... nothing.",
+   "gap": 0.35
+  },
+  {
+   "key": "stats",
+   "text": "Oh, and he looks like this.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "Day one starts tomorrow. What should he do first? A, take a shower... or B, apply for a job? Comment A or B, and follow so you don't miss day one."
+  }
+ ],
+ "music": {
+  "style": "bounce"
+ },
+ "sfx": [
+  {
+   "type": "riser",
+   "at": 0.0,
+   "dur": 0.8,
+   "gain": 0.35
+  },
+  {
+   "type": "thud",
+   "line": "hook",
+   "offset": 0.1
+  },
+  {
+   "type": "pop",
+   "word": "seven"
+  },
+  {
+   "type": "pop",
+   "word": "headset"
+  },
+  {
+   "type": "pop",
+   "word": "pizza"
+  },
+  {
+   "type": "whoosh",
+   "line": "deal",
+   "offset": 0.3,
+   "gain": 0.6
+  },
+  {
+   "type": "pop",
+   "word": "job"
+  },
+  {
+   "type": "pop",
+   "word": "apartment"
+  },
+  {
+   "type": "cash",
+   "word": "three"
+  },
+  {
+   "type": "scratch",
+   "line": "fail",
+   "offset": -0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "boing",
+   "word": "eleven",
+   "gain": 0.4
+  },
+  {
+   "type": "buzz",
+   "word": "wi-fi",
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "line": "twist",
+   "offset": -0.2,
+   "dur": 1.2,
+   "gain": 0.3
+  },
+  {
+   "type": "cash",
+   "word": "every"
+  },
+  {
+   "type": "thud",
+   "word": "nothing"
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 0.4
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 0.75
+  },
+  {
+   "type": "pop",
+   "line": "stats",
+   "offset": 1.1
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.1,
+   "gain": 0.5
+  },
+  {
+   "type": "ding",
+   "word": "shower",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "apply",
+   "freq": 1568
+  },
+  {
+   "type": "ding",
+   "word": "follow",
+   "freq": 1760,
+   "nth": 2
+  }
+ ],
+ "choice": {
+  "A": "Take a shower",
+  "B": "Apply for a job"
+ }
+}

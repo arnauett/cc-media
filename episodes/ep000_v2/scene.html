@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, End = E.lineEnd, W = E.wordTime;
+const T = TL.total;
+const tIntro = S('intro'), tDeal = S('deal'), tGoals = S('goals'), tFail = S('fail'), tTwist = S('twist'), tStats = S('stats'), tCta = S('cta');
+const greasy = { greasy: 1 };
+const seated = (expr, extra = {}) => Object.assign({ expr, pose: 'sit', arms: 'controller', outfit: greasy }, extra);
+
+function auntLinda(t, lt) {
+  const cats = [...Array(11)].map((_, i) => {
+    const x = 250 + (i % 6) * 116 + (i >= 6 ? 58 : 0), y = 1070 + Math.floor(i / 6) * 95 + Math.sin(t * 5 + i) * 4;
+    const c = ['#f2a65a', '#555', '#eee', '#c9874f', '#222', '#999'][i % 6];
+    return `<g transform="translate(${x} ${y})"><circle r="38" fill="${c}" stroke="#111" stroke-width="4"/><polygon points="-34,-14 -26,-52 -6,-30" fill="${c}" stroke="#111" stroke-width="4"/><polygon points="34,-14 26,-52 6,-30" fill="${c}" stroke="#111" stroke-width="4"/><circle cx="-13" cy="-4" r="5" fill="#111"/><circle cx="13" cy="-4" r="5" fill="#111"/><path d="M-6 10 q6 6 12 0" stroke="#111" stroke-width="3" fill="none"/></g>`;
+  }).join('');
+  const k = E.easeOut(E.cl(lt / 0.4));
+  return `<g transform="translate(540 820) scale(${E.back(lt / 0.35)}) rotate(${-4 + 2 * k}) translate(-540 -820)" filter="url(#sh)">
+    <rect x="180" y="420" width="720" height="830" rx="18" fill="#fff"/><rect x="215" y="455" width="650" height="470" fill="#f6c7d8"/>
+    <circle cx="540" cy="660" r="140" fill="#efbd97"/><path d="M380 640 q0 -210 160 -210 q160 0 160 210 q-40 -110 -160 -110 q-120 0 -160 110z" fill="#b5651d"/>
+    <circle cx="490" cy="650" r="34" fill="#fff" stroke="#111" stroke-width="6"/><circle cx="590" cy="650" r="34" fill="#fff" stroke="#111" stroke-width="6"/><path d="M524 650 h32" stroke="#111" stroke-width="6"/><circle cx="490" cy="655" r="10" fill="#111"/><circle cx="590" cy="655" r="10" fill="#111"/>
+    <path d="M500 730 q40 20 80 0" stroke="#c0392b" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <text x="540" y="985" text-anchor="middle" font-family="Anton" font-size="64" fill="#111">AUNT LINDA</text>${cats}
+  </g>
+  ${t > W('wi-fi') ? `<g transform="translate(760 520) rotate(12) scale(${E.back((t - W('wi-fi')) / 0.25)})"><rect x="-190" y="-60" width="380" height="120" rx="14" fill="none" stroke="#e02424" stroke-width="12"/><text x="0" y="28" text-anchor="middle" font-family="Anton" font-size="76" fill="#e02424">NO WI-FI</text></g>` : ''}`;
+}
+
+window.EP = {
+  day: 0,
+  shots: [
+    { from: 0, to: tIntro, bg: 'basement', cam: { zoom: [1.12, 1.2], cy: 1000 }, kevin: seated('tired') },
+    { from: tIntro, to: tDeal, bg: 'basement', trans: 'whip', cam: { zoom: [1.0, 1.06] }, kevin: seated((t) => t > W('pizza') ? 'smug' : 'tired') },
+    { from: tDeal, to: tFail, bg: 'basement', trans: 'zoom', dim: 0.6, cam: { zoom: [1.05, 1.1] }, kevin: seated('shock', { arms: 'down' }) },
+    { from: tFail, to: tTwist, bg: 'basement', trans: 'whip', dim: 0.55, cam: { zoom: [1.0, 1.04] }, kevin: seated('shock', { arms: 'up', x: 540 }) },
+    { from: tTwist, to: tStats, bg: 'basement', trans: 'zoom', dim: 0.5, cam: { zoom: [1.0, 1.05] }, kevin: seated((t) => t > W('nothing') ? 'sad' : 'shock', { arms: 'down' }) },
+    { from: tStats, to: tCta, bg: 'basement', trans: 'zoom', cam: { zoom: [1.55, 1.62], cy: 860 }, kevin: seated('gross') },
+    // last shot = same framing as first shot (seamless loop)
+    { from: tCta, to: T + 1, bg: 'basement', trans: 'whip', cam: { zoom: [1.06, 1.12], cy: 1000 }, kevin: seated((t) => t > W('follow') ? 'smug' : 'tired') },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 0/30' },
+    { type: 'hook', from: 0.05, to: tIntro - 0.1, title: '30 DAYS TO GET OUT', sub: 'MOM SOLD THE HOUSE' },
+    { type: 'sticker', from: tIntro + 0.1, to: tDeal - 0.1, x: 540, y: 300, text: '712 DAYS INSIDE', size: 104, rot: -5 },
+    { type: 'chip', from: W('headset'), to: tDeal - 0.1, x: 260, y: 560, text: 'HEADSET', bg: '#3be7ff' },
+    { type: 'chip', from: W('pizza'), to: tDeal - 0.1, x: 800, y: 560, text: 'COLD PIZZA', bg: '#ffd23f' },
+    { type: 'note', from: tDeal + 0.1, to: tGoals - 0.15, y: 760, lines: ['Kevin,', 'House is SOLD.', 'We need a deal.', '- Mom'] },
+    { type: 'goals', from: tGoals, to: tFail - 0.1, y: 520, items: [{ label: 'A JOB', at: tGoals + 0.2 }, { label: 'AN APARTMENT', at: W('apartment') - 0.3 }, { label: '$3,000 SAVED', at: W('three') - 0.3 }] },
+    { type: 'custom', from: tFail, to: tTwist - 0.1, draw: auntLinda },
+    { type: 'bubble', from: W('eleven') + 0.2, to: tTwist - 0.1, x: 540, y: 1330, text: 'NOT AUNT LINDA!!', tail: 'right' },
+    { type: 'goals', from: tTwist, to: tStats - 0.1, y: 360, title: 'KEVIN\'S SAVINGS = OUR FOLLOWERS', items: [], goal: 3000, bank: 0, bankAt: tTwist + 0.2, bankNote: '1 FOLLOWER = $1' },
+    { type: 'bubble', from: W('nothing') + 0.3, to: tStats - 0.1, x: 540, y: 820, text: 'CHAT... PLEASE.', tail: 'right' },
+    { type: 'stat', from: tStats + 0.35, to: tCta - 0.1, x: 300, y: 330, w: 480, label: 'HAIR', value: '100% GREASE', bg: '#ff3b3b' },
+    { type: 'stat', from: tStats + 0.7, to: tCta - 0.1, x: 780, y: 450, w: 480, label: 'SLEEP', value: '3 HOURS', bg: '#7d4f8f' },
+    { type: 'stat', from: tStats + 1.05, to: tCta - 0.1, x: 300, y: 1330, w: 480, label: 'SMELL', value: 'BIOHAZARD', bg: '#5f8a1e' },
+    { type: 'choice', from: W('shower') - 0.6, to: T + 5, a: 'Take a shower', b: 'Apply for a job', hiA: W('shower'), hiB: W('apply'), cta: W('comment'), feature: true, follow: 'DAY 1', followAt: W('follow', 2) },
+  ],
+  shakes: [{ t: S('hook') + 0.1, d: 0.35, a: 10 }, { t: tFail, d: 0.4, a: 14 }, { t: W('nothing'), d: 0.4, a: 12 }],
+  fx: [
+    (t) => E.fx.burst(540, 1000, t, W('three'), '#3ee07a', 12),
+    (t) => E.fx.burst(540, 600, t, W('every'), '#3ee07a', 12),
+  ],
+  captions: { y: 1560, hideAfter: W('comment') },
+};
+window.render(0);
+</script>
+</body></html>

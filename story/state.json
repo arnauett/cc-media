@@ -21,7 +21,8 @@
     {
       "episode": 0,
       "day": 0,
-      "summary": "Intro: Kevin, 712 days inside. Mom sold the house, 30 days to get a job, an apartment and a life. Stats: greasy hair, 3h sleep, smell biohazard, bank $4.12.",
+      "file": "episodes/ep000_v2.mp4",
+      "summary": "Kevin, 712 days in mom's basement in Ohio. Mom sold the house: deal = by Day 30 a job, an apartment and $3,000 saved (savings = our follower count, $1 each) or he moves in with Aunt Linda (11 cats, no Wi-Fi). Stats: greasy hair, 3h sleep, smell biohazard.",
       "choice": {
         "A": "Take a shower",
         "B": "Apply for a job"
@@ -30,5 +31,15 @@
       "votes": null
     }
   ],
-  "trends_used": []
+  "trends_used": [],
+  "goal_day30": {
+    "items": [
+      "A job",
+      "An apartment",
+      "$3,000 saved"
+    ],
+    "savings_rule": "savings = real total followers across the 3 accounts, $1 each",
+    "fail": "moves in with Aunt Linda (11 cats, no Wi-Fi)"
+  },
+  "bank_followers": 0
 }
