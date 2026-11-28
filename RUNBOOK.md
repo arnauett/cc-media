@@ -13,8 +13,8 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - If episodes/epNNN.mp4 already exists for today, do not build again: go to step 5.
 
 ## 1. Count votes for the previous episode
-- FIRST use state.json vote_counts["<previous episode>"] written at 05:10 by the comments task (likes on the A/B
-  seed comments + typed A/B comments on YouTube and Instagram). Add TikTok counts if you can read them.
+- FIRST use state.json vote_counts["<previous episode>"] written at 05:10 by the vote-count task (typed A/B
+  comments on YouTube and Instagram, plus top_comments to feature). Add TikTok counts if you can read them.
 - Buffer MCP: list_posts (organizationId in state.json, status ["sent"], newest first) to find the
   previous episode's 3 posts and their public links / post ids.
 - Read comments where possible (vidIQ: vidiq_video_comments for YouTube, vidiq_tiktok_comment_list,
@@ -39,9 +39,16 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - Try Buffer get_channel / vidIQ profile tools for follower counts of the 3 accounts. Sum them.
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
 
+## 2b. PREBUILT EPISODE? (check state.json "prebuilt")
+If state.json has "prebuilt" for the episode you are about to make: do NOT write a new one. Use the folder of the
+winning option (honesty rule if no votes: say "Chad chose" and pick the funnier one), edit ONLY the constants at the
+top of its scene.html (VOTES {ca, cb} = totals of all platforms, FOLLOWERS = real total, TOP_COMMENT = one short clean
+real comment or null), preview 2 frames, rebuild with `python3 pipeline/build.py episodes/ep001_X --reuse-voice`,
+copy the result to episodes/ep001.mp4, then continue with step 4. Delete "prebuilt" from state.json when done.
+
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
 ENGINE v2 IS MANDATORY.
-References: episodes/ep000_v4 (CURRENT, Chad), episodes/ep000_v3 ( story/format/pacing, narrator only; copy its structure), episodes/ep000_v2 and episodes/samples/day1_shower (visual
+CONCEPT v4 (NPC + aura + chaos wheel) in story/bible.md is mandatory. Include lib/game.js after lib/engine.js. References: episodes/ep001_A and ep001_B (CURRENT format, copy their structure), episodes/ep000_v4 (old concept), episodes/ep000_v3 ( story/format/pacing, narrator only; copy its structure), episodes/ep000_v2 and episodes/samples/day1_shower (visual
 quality reference; it uses the old premise and Chad's voice: do NOT reuse its Chad voice lines, turn them into
 bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' with items and savings).
 - script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Chad's lines go in
@@ -53,7 +60,7 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
   on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
   a number), choice with follow:'DAY N+1' and followAt on the word 'follow' (FOLLOW CTA is mandatory: the last narration
   line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'CHAD CHOSE…' if there were no votes), stats with
-  before->after, phone/note/bubble/comment cards, goal67 HUD (overlay 'goal67': followers / 67,000 + wallet at $10 per follower minus wallet_spent), choice with cta + feature:true.
+  before->after, phone/note/bubble/comment cards, gameHud (level, hp, aura = aura_story + 100*followers, animate the change with auraFrom/auraTo/auraAt), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
 - End card: overlay 'unlock' with the next milestone from state.json unlocks, and the narrator says it.
 - Say it AND show it: every stat/number/price/result on screen is also spoken by the narrator at that moment.
@@ -84,10 +91,10 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
 - Video asset url = the raw GitHub URL, thumbnailOffset ~1800 ms.
 
 ## 6. Update state and notify
-- Update story/state.json (last_episode, day, life_progress, days_left, last_choice, history with
+- Update story/state.json (last_episode, day, days_left, last_choice, aura_story, level, hp, events_used, history with
   summary, choice, votes, result) and push.
-- Send Arnau ONE short message in Spanish. Always include the TikTok task: "Tarea para ti (TikTok, después
-  de las 19:00): comenta '👍 Like to vote A: <A>' y '👍 Like to vote B: <B>'" (PushNotification if available, and SendUserMessage) and
+- Send Arnau ONE short message in Spanish (NO seed-comment task any more; optional tip: reply to a few comments in the
+  first hour after 19:00) (PushNotification if available, and SendUserMessage) and
   send the mp4 with SendUserFile so he can watch it on his phone. Text: "Episodio N programado para
   las 19:00: <one-line summary>. Votos: A x / B y. Si no te gusta, bórralo en Buffer > Cola antes de las 19:00."
 - If anything failed, say exactly what and what he must do.

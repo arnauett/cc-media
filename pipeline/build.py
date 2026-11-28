@@ -121,10 +121,12 @@ def synth_music(total, style, bpm, stops, voice_env, rng):
         t = tt(d)
         if kind == "pluck": return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.15 * np.sin(6 * np.pi * f * t)) * np.exp(-t * 9)
         if kind == "bass": return (np.sin(2 * np.pi * f * t) + 0.25 * np.sign(np.sin(2 * np.pi * f * t))) * np.exp(-t * 4) * 0.8
+        if kind == "square": return np.sign(np.sin(2 * np.pi * f * t)) * 0.5 * np.exp(-t * 6)
         if kind == "pad": return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.005 * t)) * np.minimum(1, t * 6) * np.exp(-t * 1.2)
     S = {
         "bounce": dict(prog=[0, 5, 7, 5], scale=[0, 2, 4, 7, 9], root=196, mel=[4, 2, 0, 2, 4, 4, 7, -1, 2, 2, 4, 7, 9, 7, 4, -1], swing=0.1),
         "tension": dict(prog=[0, 0, 3, 1], scale=[0, 3, 5, 7, 10], root=146.8, mel=[0, -1, 3, -1, 5, 3, -1, 0, 7, -1, 5, 3, 0, -1, -1, -1], swing=0),
+        "chip": dict(prog=[0, 8, 3, 10], scale=[0, 3, 5, 7, 10], root=220, mel=[0, 7, 12, 7, 3, 7, 12, 15, 0, 7, 10, 7, 3, 5, 7, 10], swing=0, lead="square"),
         "triumph": dict(prog=[0, 5, 9, 7], scale=[0, 2, 4, 7, 9, 12], root=220, mel=[0, 4, 7, 12, 9, 7, 4, 7, 9, 12, 14, 12, 9, 7, 4, 2], swing=0.05),
     }[style]
     t = 0; step = 0
@@ -140,7 +142,7 @@ def synth_music(total, style, bpm, stops, voice_env, rng):
             if pos == 0:
                 for iv in (0, 4 if style != "tension" else 3, 7): add(tone(S["root"] * 2 ** ((chord + iv) / 12), beat * 4, "pad"), t, 0.06)
             m = S["mel"][step % len(S["mel"])]
-            if m >= 0: add(tone(S["root"] * 2 * 2 ** (m / 12), beat * 0.6, "pluck"), t, 0.10)
+            if m >= 0: add(tone(S["root"] * 2 * 2 ** ((m + (chord if S.get("lead") else 0)) / 12), beat * 0.45, S.get("lead", "pluck")), t, 0.07 if S.get("lead") else 0.10)
         t += beat / 2; step += 1
     # sidechain-style ducking under any voice
     if voice_env is not None:
@@ -181,7 +183,25 @@ def make_audio(ep, script, tl):
         t = tt(d); f = 200 + 1600 * (t / d) ** 2; return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + np.convolve(rng.standard_normal(len(t)), np.ones(20) / 20, "same") * 0.5) * (t / d)
     def record(): # record scratch
         t = tt(0.35); f = 900 * np.exp(-t * 6) + 80; return np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 6) * 0.3
-    gen = {"pop": lambda e: pop(e.get("freq", 500)), "whoosh": lambda e: whoosh(e.get("dur", 0.45)), "ding": lambda e: ding(e.get("freq", 1320)),
+    def glitch(d=0.4):
+        t = tt(d); n = rng.standard_normal(len(t)); g = (np.sin(2 * np.pi * 30 * t) > 0).astype(float)
+        sq = np.sign(np.sin(2 * np.pi * (300 + 900 * rng.random()) * t))
+        return (n * 0.4 * g + sq * 0.3 * (1 - g)) * np.exp(-t * 3)
+    def coin():
+        a = np.sign(np.sin(2 * np.pi * 988 * tt(0.07))) * 0.3; b = np.sign(np.sin(2 * np.pi * 1319 * tt(0.35))) * 0.3 * np.exp(-tt(0.35) * 8)
+        return np.concatenate([a, b])
+    def levelup():
+        return np.concatenate([np.sign(np.sin(2 * np.pi * f * tt(0.09))) * 0.28 for f in (523, 659, 784, 1047, 784, 1047, 1319)] + [np.sign(np.sin(2 * np.pi * 1568 * tt(0.4))) * 0.28 * np.exp(-tt(0.4) * 5)])
+    def error():
+        return np.concatenate([np.sign(np.sin(2 * np.pi * f * tt(0.16))) * 0.3 for f in (330, 220)])
+    def ticks(d=2.0):
+        out = np.zeros(int(d * SR)); tm = 0.0; gap = 0.05
+        while tm < d - 0.05:
+            c = np.sin(2 * np.pi * 2400 * tt(0.02)) * np.exp(-tt(0.02) * 200); i = int(tm * SR); out[i:i + len(c)] += c[: len(out) - i]
+            tm += gap; gap *= 1.11
+        return out * 0.8
+    gen = {"glitch": lambda e: glitch(e.get("dur", 0.4)), "coin": lambda e: coin(), "levelup": lambda e: levelup(), "error": lambda e: error(), "ticks": lambda e: ticks(e.get("dur", 2.0)),
+           "pop": lambda e: pop(e.get("freq", 500)), "whoosh": lambda e: whoosh(e.get("dur", 0.45)), "ding": lambda e: ding(e.get("freq", 1320)),
            "thud": lambda e: thud(), "buzz": lambda e: buzz(), "cash": lambda e: cash(), "splash": lambda e: splash(e.get("dur", 1.2)),
            "boing": lambda e: scream(), "riser": lambda e: riser(e.get("dur", 1.0)), "scratch": lambda e: record()}
     for e in script.get("sfx", []):
@@ -204,7 +224,7 @@ def make_audio(ep, script, tl):
             arrs = [np.array(v) for v in tl["env"].values()]; n = max(len(a) for a in arrs)
             venv = np.zeros(n)
             for a in arrs: venv[: len(a)] = np.maximum(venv[: len(a)], a)
-        m = synth_music(tl["total"], mus.get("style", "bounce"), mus.get("bpm", {"bounce": 112, "tension": 92, "triumph": 120}[mus.get("style", "bounce")]), mus.get("stops", []), venv, rng)
+        m = synth_music(tl["total"], mus.get("style", "bounce"), mus.get("bpm", {"bounce": 112, "tension": 92, "triumph": 120, "chip": 132}[mus.get("style", "bounce")]), mus.get("stops", []), venv, rng)
         m = m / max(1e-6, np.abs(m).max()) * 0.9
         sf.write(f"{ep}/music.wav", m, SR)
     else:

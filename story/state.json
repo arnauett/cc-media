@@ -1,8 +1,7 @@
 {
-  "series": "Chad - 30 days",
+  "series": "Chad the NPC - 30 days",
   "last_episode": 0,
   "day": 0,
-  "life_progress": 0,
   "days_left": 30,
   "last_choice": {
     "A": "Take a shower",
@@ -33,16 +32,11 @@
   ],
   "trends_used": [],
   "goal_day30": {
-    "main": "67,000 total followers (TikTok+Instagram+YouTube) by Day 30",
-    "fail": "moves in with Aunt Linda (11 cats, no Wi-Fi)",
-    "wallet_rule": "each follower = $10 for Kevin to spend; the chat votes what he buys/does; track spending in wallet_spent",
-    "sub_goals": [
-      "a job",
-      "an apartment"
-    ]
+    "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
+    "fail": "stays a background NPC forever",
+    "aura_rule": "aura = aura_story + 100 per real follower (3 platforms)"
   },
   "bank_followers": 0,
-  "wallet_spent": 0,
   "character": "Chad",
   "unlocks": [
     {
@@ -91,5 +85,16 @@
       "done": false
     }
   ],
-  "vote_counts": {}
+  "vote_counts": {},
+  "concept": "v4 NPC (see bible)",
+  "aura_story": 0,
+  "level": 1,
+  "hp": 3,
+  "events_used": [],
+  "prebuilt": {
+    "episode": 1,
+    "A": "episodes/ep001_A",
+    "B": "episodes/ep001_B",
+    "note": "Day 1 was prebuilt on 28 Nov in both variants. Pick the winner, set VOTES/FOLLOWERS/TOP_COMMENT at the top of its scene.html, rebuild with --reuse-voice, copy to episodes/ep001.mp4. After the vote payoff aura_story = -500. Next choice: A Fight the raccoon / B Make a deal. Event used: raccoon boss (steals Chad's phone)."
+  }
 }

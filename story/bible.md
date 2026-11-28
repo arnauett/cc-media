@@ -1,9 +1,35 @@
 # Chat Chooses: series bible
 
+## Concept v4 = CURRENT (from Day 1, 2026-11-29). Arnau: "change the approach, more entertaining, spontaneous, no aunt".
+OVERRIDES v3/v2/original wherever they differ. Aunt Linda, the 67K-followers goal, the $10 wallet and goal67 HUD are DEAD
+(Day 1 jokes that Aunt Linda and the basement were "fake").
+PREMISE: Chad found out he is an NPC (a background character in a video game) and the comments are the players.
+GOAL: 1,000,000 AURA by Day 30 -> he becomes the MAIN CHARACTER; otherwise he stays a background NPC forever.
+AURA = story aura (state.json aura_story) + 100 per real follower (3 platforms). "1 FOLLOWER = +100 AURA" is the growth hook.
+EVERY EPISODE (22-30 s, narrator only, engine + lib/game.js):
+ 1. Cold open 0-1.5 s: the most extreme moment + glitch + big title (overlay bigTitle, glitch:true).
+ 2. Vote payoff in <=6 s: overlay voteBar (real counts) then the chosen action goes WRONG in an NPC-logic way
+    (NPCs can't undress, only know one line, walk into walls, repeat actions, T-pose, get stuck on objects...).
+    Show aura change with overlay auraPop (+/-) and the gameHud counter moving.
+ 3. CHAOS WHEEL (spontaneity): every episode the game spins the wheel (overlay wheel) and a RANDOM event hits:
+    pick a NEW event each day (never repeat within 7 days; log in state.json events_used). Pool examples: raccoon
+    boss, ex texts, free pizza, lottery ticket, Mom calls, dance-off, taxes, side quest from a stranger, power
+    outage, celebrity cameo (generic, no real people), alien abduction, pigeon gang, glitch teleports him to a
+    random city (city arc), speedrun, rival NPC "Brad". Recurring characters can come back (the raccoon).
+ 4. Cliffhanger + A/B choice (overlay choice with follow:'DAY N+1') + narrator "Comment A or B, and follow for day N+1."
+ 5. Last shot = same framing/background as the first (loop).
+GAME UI kit (lib/game.js): BG 'void' (neon game grid), gameHud (LV, hearts, AURA, goal bar), auraPop, quest,
+dialog (RPG typewriter box), wheel, bigTitle, voteBar, banner; E.raccoon(), E.boss(), E.npcMark(), E.nameTag(),
+E.fx.pixels(); engine trans 'glitch' and ep.glitches. SFX: glitch, coin, levelup, error, ticks. Music style 'chip'.
+LEVELS: level up (banner 'LEVEL UP!' + levelup sfx) every time total aura crosses 100k, 250k, 500k, 750k.
+HP (hearts): lose one on big fails, regain with wins; 0 hearts = "GAME OVER?" cliffhanger (never actually ends).
+Episodes are pure comedy + game logic; trend references welcome (aura farming, NPC memes, 6-7 hands gag still ok).
+Unlock ladder still applies (state.json unlocks), re-themed as game unlocks.
+
 ## NAME + NUMBERS (2026-11-28): the character is CHAD (not Kevin: another account uses Kevin). He spent 1,067 days
 in the basement (not 712). Engine function names still say kevin(); only on-screen/spoken text says Chad.
 
-## Concept v3 (CURRENT, from Day 0 v3 on 2026-11-28) — overrides v2 below where they differ
+## Concept v3 (OLD, replaced by v4 above)
 MAIN GOAL: 67,000 total followers (TikTok+Instagram+YouTube) by Day 30, or Chad moves in with Aunt Linda
 (11 cats, no Wi-Fi). The number 67 is a nod to the "6 7" meme; Chad does the six-seven hands (arms 'sixseven')
 as a recurring gag. WALLET: every follower = $10 for Chad to spend (wallet = followers*10 - wallet_spent).
@@ -163,7 +189,6 @@ celebrates it (confetti, "UNLOCKED!") and the unlock becomes part of the story; 
 These are story events, never prizes for the viewer. Arnau can propose new unlocks any time.
 
 ## Voting
-Votes = comments that say A/B (or the option words) + likes on the two pinned-style seed comments the
-account posts after publishing ("👍 Like to vote A: ..." / "👍 Like to vote B: ..."). The comments task (05:10 count, 19:10 post) posts
-those seed comments on YouTube and Instagram and records the previous episode's counts into
-state.json "vote_counts"; TikTok seed comments are posted by Arnau ("Tarea para ti").
+Votes = typed comments that say A/B (or the option words), one per user per platform. NO seed comments
+(dropped 28 Nov: Instagram restricted them as spam). The 05:10 task counts YouTube + Instagram into
+state.json vote_counts (+ up to 3 top_comments to feature on screen). TikTok can't be read from the web.

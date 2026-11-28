@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+/* ===== values the 05:31 run updates before the final build ===== */
+const VARIANT = 'B';                 // winning option of Day 0
+const VOTES = null;                  // e.g. {ca: 12, cb: 7} (all platforms) or null
+const FOLLOWERS = 0;                 // real total followers (3 platforms)
+const TOP_COMMENT = null;            // short real comment text, or null
+/* =============================================================== */
+const E = ENGINE, S = E.lineStart, W = E.wordTime, END = E.lineEnd;
+const T = TL.total;
+const AURA0 = FOLLOWERS * 100, AURA1 = AURA0 - 500;
+const greasy = { greasy: 1 };
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: greasy }, extra);
+
+const tFake = S('fake'), tGame = S('game'), tGoal = S('goal'), tFol = S('fol'), tVote = S('vote'), tPay = S('pay'), tPay2 = S('pay2'), tWheel = S('wheel'), tEvent = S('event'), tCta = S('cta');
+const tRac = W('raccoon'), tMinus = W('minus');
+const npcMark = (x, y) => (t) => E.npcMark(x, y, t, '!');
+const wheelItems = ['RACCOON', 'EX TEXTS', 'FREE PIZZA', 'GLITCH', 'LOTTERY', 'MOM CALLS', 'DANCE OFF', 'TAXES'];
+
+window.EP = {
+  day: 1, dynamic: true, punchEvery: 1,
+  glitches: [0.0, 0.18, W('fake', 0), W('fake', 1), tGame, tWheel, tRac],
+  shots: [
+    // cold open: glitching Chad, loop target for the last shot
+    { from: 0, to: tFake, bg: 'basement', trans: 'glitch', cam: { zoom: [1.35, 1.25], cy: 900 }, kevin: chad('shock', { arms: 'up' }) },
+    { from: tFake, to: tGame, bg: 'basement', trans: 'glitch', dim: 0.25, cam: { zoom: [1.05, 1.12] }, kevin: chad((t) => t > W('fake', 1) ? 'shock' : 'gross', { s: 0.85, y: 1720 }) },
+    { from: tGame, to: tGoal, bg: 'void', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1000 }, kevin: chad('shock', { arms: 'controller', s: 0.82, y: 1700 }), extra: (t) => E.nameTag(540, 760, 'CHAD', 'NPC', 1.7) },
+    { from: tGoal, to: tFol, bg: 'void', cam: { zoom: [1.15, 1.25], cy: 1050 }, kevin: chad('determined', { arms: 'hips', s: 0.8, y: 1720 }) },
+    { from: tFol, to: tVote, bg: 'void', cam: { zoom: [1.0, 1.06], cy: 1000 }, kevin: chad('happy', { arms: 'up', s: 0.8, y: 1720 }) },
+    { from: tVote, to: tPay, bg: 'void', trans: 'whip', dim: 0.3, cam: { zoom: [1.0, 1.04] }, kevin: chad('smug', { arms: 'phone', s: 0.78, y: 1760 }) },
+    { from: tPay, to: tPay2, bg: 'office', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1000 }, kevin: chad('determined', { x: 280, s: 0.7, y: 1760, outfit: { greasy: 1, shirt: 1, tie: '#c8202c' } }), extra: (t) => E.boss(770, 1400, 0.8, t, { expr: 'bored' }) },
+    { from: tPay2, to: tWheel, bg: 'office', cam: { zoom: [1.1, 1.22], cy: 1000 }, kevin: chad((t) => t > tMinus ? 'sad' : 'smug', { x: 280, s: 0.7, y: 1760, talk: null, outfit: { greasy: 1, shirt: 1, tie: '#c8202c' } }), extra: (t) => E.boss(770, 1400, 0.8, t, { expr: t > W('forty') ? 'angry' : 'shock' }) },
+    { from: tWheel, to: tRac, bg: 'void', trans: 'glitch', dim: 0.35, cam: { zoom: [1.0, 1.0] } },
+    { from: tRac, to: tCta, bg: 'basement', trans: 'whip', cam: { zoom: [1.05, 1.15], cy: 1050 }, kevin: chad('shock', { arms: 'up', x: 330, s: 0.72, y: 1720 }), extra: (t) => E.raccoon(790, 1690, 1.15, t, { phone: true, expr: 'evil', flip: true }) + E.npcMark(790, 1060, t, '!', '#ff2d55') },
+    { from: tCta, to: T + 1, bg: 'basement', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.15, kevin: chad((t) => t > W('follow', 1) ? 'smug' : 'determined', { arms: (t) => t > W('deal') ? 'hips' : 'up', x: 290, s: 0.62, y: 1400 }),
+      extra: (t) => `<g filter="url(#sh)"><rect x="660" y="1010" width="320" height="70" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5"/><rect x="680" y="945" width="290" height="66" rx="6" fill="#e6b47a" stroke="#7a5230" stroke-width="5"/></g>` + E.raccoon(820, 945, 0.72, t, { phone: true, expr: 'evil', flip: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 1/30' },
+    { type: 'bigTitle', from: 0.02, to: tFake - 0.05, y: 300, size: 132, lines: ['CHAD IS AN', 'N.P.C.'], colors: ['#fff', '#ff3df2'], glitch: true },
+    { type: 'sticker', from: W('fake', 0), to: tGame - 0.05, x: 540, y: 380, text: 'AUNT LINDA: FAKE', size: 96, rot: -6, color: '#ff3b3b' },
+    { type: 'sticker', from: W('fake', 1), to: tGame - 0.05, x: 540, y: 520, text: 'BASEMENT: FAKE', size: 96, rot: 5, color: '#ff3b3b' },
+    { type: 'gameHud', from: tGame + 0.1, to: T + 5, level: 1, hp: 3, auraFrom: AURA0, auraTo: AURA1, auraAt: tMinus, aura: AURA0 },
+    { type: 'sticker', from: W('players'), to: tGoal - 0.05, x: 540, y: 620, text: 'YOU = THE PLAYERS', size: 92, rot: -4, color: '#3be7ff' },
+    { type: 'bigTitle', from: tGoal + 0.05, to: tFol - 0.05, y: 500, size: 128, lines: ['1,000,000 AURA', 'BY DAY 30'], colors: ['#ff3df2', '#fff'], stagger: 0.25 },
+    { type: 'banner', from: W('background'), to: tFol - 0.05, y: 770, text: 'OR NPC FOREVER', size: 50, color: '#ff3b3b' },
+    { type: 'quest', from: tFol + 0.05, to: tVote - 0.05, y: 470, title: '! HOW TO HELP CHAD !', text: '1 FOLLOWER = +100 AURA', color: '#3ee07a' },
+    { type: 'auraPop', from: W('hundred'), to: tVote - 0.05, amount: 100, x: 540, y: 820, size: 110 },
+    { type: 'voteBar', from: tVote + 0.05, to: tPay - 0.05, y: 470, a: 'Take a shower', b: 'Find a job', winner: VARIANT, ca: VOTES ? VOTES.ca : null, cb: VOTES ? VOTES.cb : null },
+    TOP_COMMENT ? { type: 'comment', from: W('job') + 0.3, to: tPay - 0.05, y: 960, user: 'viewer', text: TOP_COMMENT, tag: 'FROM THE CHAT' } : null,
+    { type: 'banner', from: W('interview'), to: W('line') - 0.1, y: 470, text: 'JOB INTERVIEW', size: 50, color: '#3be7ff' },
+    { type: 'dialog', from: W('line') - 0.1, to: tPay2 - 0.05, y: 420, name: 'SYSTEM', text: 'NPC DIALOGUE OPTIONS: 1', cps: 40 },
+    { type: 'dialog', from: tPay2, to: tMinus - 0.05, y: 420, name: 'CHAD', text: 'Nice weather today.', cps: 30 },
+    { type: 'custom', from: W('forty'), to: tMinus - 0.05, draw: (t, lt) => `<g transform="translate(860 780) rotate(10) scale(${E.back(lt / 0.25)})" filter="url(#sh)"><text text-anchor="middle" font-family="Luckiest Guy" font-size="150" fill="#ffe14a" stroke="#000" stroke-width="18" paint-order="stroke">x${Math.min(47, Math.round(1 + 46 * E.easeOut(lt / 0.8)))}</text></g>` },
+    { type: 'auraPop', from: tMinus, to: tWheel - 0.05, amount: -500, x: 540, y: 760 },
+    { type: 'wheel', from: tWheel, to: tRac - 0.02, spinAt: tWheel + 0.1, spinDur: Math.max(1.4, W('boss') - tWheel - 0.15), items: wheelItems, land: 0, result: 'RACCOON BOSS FIGHT', cy: 960, r: 380 },
+    { type: 'banner', from: tRac, to: W('stole') + 0.6, y: 560, text: 'BOSS: LV.10 RACCOON', size: 40, color: '#ff2d55' },
+    { type: 'sticker', from: W('phone'), to: tCta - 0.05, x: 760, y: 820, text: 'MY PHONE!', size: 84, rot: 8, color: '#ffe14a' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Fight the raccoon', b: 'Make a deal', hiA: W('fight', 1), hiB: W('deal'), cta: W('comment'), feature: true, follow: 'DAY 2', followAt: W('follow', 1) },
+  ].filter(Boolean),
+  punches: [W('npc'), W('million'), tMinus, W('boss')],
+  shakes: [{ t: 0.05, d: 0.35, a: 16 }, { t: W('fake', 1), d: 0.3, a: 12 }, { t: tMinus, d: 0.35, a: 14 }, { t: W('boss'), d: 0.4, a: 18 }],
+  fx: [
+    (t) => E.fx.pixels(540, 800, t, 0.05) + E.fx.pixels(540, 800, t, W('npc')),
+    (t) => E.fx.pixels(540, 600, t, W('players')) + E.fx.confetti(t, W('players'), 30),
+    (t) => [0, 1, 2, 3, 4].map(i => E.fx.icon('heart', 180 + i * 180, 1350 + (i % 2) * 90, t, W('hundred') + i * 0.06, 0.8)).join(''),
+    (t) => E.fx.icon('skull', 560, 1050, t, tMinus + 0.1, 1.1) + E.fx.icon('fire', 120, 1150, t, tMinus + 0.25),
+    (t) => E.fx.burst(540, 960, t, W('boss') - 0.05, '#ff3df2', 16),
+    (t) => E.fx.burst(790, 1250, t, tRac, '#ffe14a', 12),
+    (t) => E.fx.icon('fire', 110, 1700, t, W('follow', 1) + 0.6) + E.fx.icon('heart', 970, 1700, t, W('follow', 1) + 0.8),
+  ],
+  captions: { y: 1600, hideAfter: W('comment'), maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

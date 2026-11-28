@@ -1,0 +1,214 @@
+{
+ "episode": 1,
+ "variant": "B",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.33
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Chad just found out he's an N-P-C.",
+   "gap": 0.12
+  },
+  {
+   "key": "fake",
+   "text": "Aunt Linda? Fake. The basement? Fake.",
+   "gap": 0.12
+  },
+  {
+   "key": "game",
+   "text": "He lives inside a game... and you're the players.",
+   "gap": 0.12
+  },
+  {
+   "key": "goal",
+   "text": "One million aura by day thirty, or he's background forever.",
+   "gap": 0.1
+  },
+  {
+   "key": "fol",
+   "text": "Every new follower gives him a hundred aura.",
+   "gap": 0.14
+  },
+  {
+   "key": "vote",
+   "text": "Yesterday you chose: find a job.",
+   "gap": 0.1
+  },
+  {
+   "key": "pay",
+   "text": "So he went to an interview... but N-P-Cs know one line.",
+   "gap": 0.1
+  },
+  {
+   "key": "pay2",
+   "text": "Nice weather today. Forty-seven times. Minus five hundred aura.",
+   "gap": 0.14
+  },
+  {
+   "key": "wheel",
+   "text": "Then the game spun the Chaos Wheel...",
+   "gap": 0.1
+  },
+  {
+   "key": "event",
+   "text": "Boss fight! A raccoon just stole his phone.",
+   "gap": 0.14
+  },
+  {
+   "key": "cta",
+   "text": "A: fight it. B: make a deal. Comment A or B, and follow for day two."
+  }
+ ],
+ "music": {
+  "style": "chip",
+  "bpm": 132
+ },
+ "music_gain": 0.2,
+ "sfx": [
+  {
+   "type": "glitch",
+   "at": 0.0,
+   "dur": 0.5,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": 0.05
+  },
+  {
+   "type": "error",
+   "word": "npc",
+   "gain": 0.45
+  },
+  {
+   "type": "glitch",
+   "word": "fake",
+   "nth": 0,
+   "gain": 0.5
+  },
+  {
+   "type": "glitch",
+   "word": "fake",
+   "nth": 1,
+   "gain": 0.5
+  },
+  {
+   "type": "whoosh",
+   "line": "game",
+   "offset": -0.08
+  },
+  {
+   "type": "levelup",
+   "word": "players",
+   "gain": 0.35
+  },
+  {
+   "type": "riser",
+   "line": "goal",
+   "dur": 0.8,
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "word": "million"
+  },
+  {
+   "type": "coin",
+   "word": "follower",
+   "gain": 0.45
+  },
+  {
+   "type": "coin",
+   "word": "hundred",
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "vote",
+   "offset": -0.08
+  },
+  {
+   "type": "buzz",
+   "word": "minus",
+   "gain": 0.6
+  },
+  {
+   "type": "ticks",
+   "line": "wheel",
+   "dur": 2.2,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "boss"
+  },
+  {
+   "type": "scratch",
+   "word": "raccoon",
+   "gain": 0.45
+  },
+  {
+   "type": "boing",
+   "word": "stole",
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "fight",
+   "nth": 1,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "deal",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "nth": 1,
+   "gain": 0.5
+  },
+  {
+   "type": "ding",
+   "word": "job",
+   "freq": 1568
+  },
+  {
+   "type": "whoosh",
+   "word": "interview",
+   "offset": -0.05
+  },
+  {
+   "type": "error",
+   "word": "line",
+   "gain": 0.45
+  },
+  {
+   "type": "boing",
+   "word": "nice",
+   "gain": 0.4
+  },
+  {
+   "type": "pop",
+   "word": "forty"
+  },
+  {
+   "type": "pop",
+   "word": "seven"
+  }
+ ],
+ "choice": {
+  "A": "Fight the raccoon",
+  "B": "Make a deal"
+ }
+}
