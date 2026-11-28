@@ -13,7 +13,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - If episodes/epNNN.mp4 already exists for today, do not build again: go to step 5.
 
 ## 1. Count votes for the previous episode
-- FIRST use state.json vote_counts["<previous episode>"] written by the 19:07 comments task (likes on the A/B
+- FIRST use state.json vote_counts["<previous episode>"] written at 05:10 by the comments task (likes on the A/B
   seed comments + typed A/B comments on YouTube and Instagram). Add TikTok counts if you can read them.
 - Buffer MCP: list_posts (organizationId in state.json, status ["sent"], newest first) to find the
   previous episode's 3 posts and their public links / post ids.

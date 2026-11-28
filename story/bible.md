@@ -151,6 +151,6 @@ These are story events, never prizes for the viewer. Arnau can propose new unloc
 
 ## Voting
 Votes = comments that say A/B (or the option words) + likes on the two pinned-style seed comments the
-account posts after publishing ("👍 Like to vote A: ..." / "👍 Like to vote B: ..."). The 19:07 task posts
+account posts after publishing ("👍 Like to vote A: ..." / "👍 Like to vote B: ..."). The comments task (05:10 count, 19:10 post) posts
 those seed comments on YouTube and Instagram and records the previous episode's counts into
 state.json "vote_counts"; TikTok seed comments are posted by Arnau ("Tarea para ti").
