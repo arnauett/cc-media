@@ -31,6 +31,8 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
   people's likeness, never mock real tragedies. If nothing fits, skip it: a forced meme is worse than none.
 - Log it in state.json "trends_used" (date, trend, how it was used) and never repeat the same one within 10 days.
 
+- Mondays: also do the weekly competitor check described in story/bible.md (Differentiation).
+
 ## 2. Follower count (bank rule)
 - Try Buffer get_channel / vidIQ profile tools for follower counts of the 3 accounts. Sum them.
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
@@ -43,7 +45,7 @@ featured comment if there is a good one. If B (job) won, write a new Day 1 with 
 Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "../../../lib/engine.js" to
 "../../lib/engine.js" in scene.html (one level less deep).
 - script.json: lines with speaker "narrator" | "kevin" | "mom" (others: add to "voices", Kokoro voices like
-  am_adam, af_bella, bm_george). At least 2 lines spoken by Kevin himself (dialogue > narration).
+  am_adam, af_bella, bm_george). At least 2 lines spoken by Kevin himself (dialogue > narration), at least one of them talking to the chat (4th wall).
   35–50 s total. Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
   Put sfx on every big moment (riser at 0, thud on hook, splash/boing/scratch/cash/ding/pop...).
 - scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Kevin

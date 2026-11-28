@@ -78,3 +78,19 @@ Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards 
 - YouTube: 1,000 subs + 10M Shorts views in 90 days -> YouTube Partner Program (Shorts ad revenue).
 - TikTok: 10,000 followers + 100k views/30 days -> Creator Rewards (videos must be > 1 minute): switch to 61–75 s.
 - Instagram: watch for Reels bonuses / subscriptions in the professional dashboard.
+
+## Differentiation (checked 2026-11-28)
+Very similar series exist (e.g. an English one: "James has 30 days to fix his life before his high school
+reunion", with a days-left + glow-up % counter; also AI tools now sell this exact format). We must NOT look
+like a copy. Our signature, use it every episode:
+- Stakes are EVICTION, not a reunion/crush: mom sold the house, Kevin must move out. HUD says "MOVE-OUT METER",
+  never "glow-up".
+- Kevin knows the chat controls him and talks to it (4th wall): complains, begs, thanks, roasts the chat
+  ("Why do you hate me, chat?"). This is our comedic voice.
+- The bank = real follower count (unique mechanic).
+- "Option C" twist: about once a week, the funniest real comment suggestion becomes a surprise option C
+  (credited @username). Never invent it.
+- Avoid the competitors' wording/visual clichés: no "reunion", no "glow-up %", no "teeth or sheets".
+Weekly competitor check (every Monday run): search for similar interactive/"comments decide"/"30 days" series
+(WebSearch, vidIQ outliers/trending if 0 credits). If someone copies a mechanic or a new competitor appears,
+adjust to stay different and add an "Idea:" line for Arnau when it is a bigger change.
