@@ -6,7 +6,7 @@
   "days_left": 30,
   "last_choice": {
     "A": "Take a shower",
-    "B": "Apply for a job"
+    "B": "Find a job"
   },
   "publish_time_local": "19:00 Europe/Madrid",
   "buffer": {
@@ -21,11 +21,11 @@
     {
       "episode": 0,
       "day": 0,
-      "file": "episodes/ep000_v2.mp4",
-      "summary": "Kevin, 712 days in mom's basement in Ohio. Mom sold the house: deal = by Day 30 a job, an apartment and $3,000 saved (savings = our follower count, $1 each) or he moves in with Aunt Linda (11 cats, no Wi-Fi). Stats: greasy hair, 3h sleep, smell biohazard.",
+      "file": "episodes/ep000_v3.mp4",
+      "summary": "Kevin must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 712 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Kevin's wallet, the chat decides how he spends it and what he does. Wallet $0, stats: greasy hair, 3h sleep, smell biohazard.",
       "choice": {
         "A": "Take a shower",
-        "B": "Apply for a job"
+        "B": "Find a job"
       },
       "result": null,
       "votes": null
@@ -33,13 +33,14 @@
   ],
   "trends_used": [],
   "goal_day30": {
-    "items": [
-      "A job",
-      "An apartment",
-      "$3,000 saved"
-    ],
-    "savings_rule": "savings = real total followers across the 3 accounts, $1 each",
-    "fail": "moves in with Aunt Linda (11 cats, no Wi-Fi)"
+    "main": "67,000 total followers (TikTok+Instagram+YouTube) by Day 30",
+    "fail": "moves in with Aunt Linda (11 cats, no Wi-Fi)",
+    "wallet_rule": "each follower = $10 for Kevin to spend; the chat votes what he buys/does; track spending in wallet_spent",
+    "sub_goals": [
+      "a job",
+      "an apartment"
+    ]
   },
-  "bank_followers": 0
+  "bank_followers": 0,
+  "wallet_spent": 0
 }

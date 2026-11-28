@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const greasy = { greasy: 1 };
+const seated = (expr, extra = {}) => Object.assign({ expr, pose: 'sit', arms: 'controller', outfit: greasy }, extra);
+const FOLLOWERS = 0; // real total followers at build time
+
+function auntLinda(t, lt) {
+  const cats = [...Array(11)].map((_, i) => {
+    const x = 250 + (i % 6) * 116 + (i >= 6 ? 58 : 0), y = 1070 + Math.floor(i / 6) * 95 + Math.sin(t * 7 + i) * 6;
+    const c = ['#f2a65a', '#555', '#eee', '#c9874f', '#222', '#999'][i % 6];
+    return `<g transform="translate(${x} ${y})"><circle r="38" fill="${c}" stroke="#111" stroke-width="4"/><polygon points="-34,-14 -26,-52 -6,-30" fill="${c}" stroke="#111" stroke-width="4"/><polygon points="34,-14 26,-52 6,-30" fill="${c}" stroke="#111" stroke-width="4"/><circle cx="-13" cy="-4" r="5" fill="#111"/><circle cx="13" cy="-4" r="5" fill="#111"/></g>`;
+  }).join('');
+  return `<g transform="translate(540 820) scale(${E.back(lt / 0.3)}) rotate(${-4 + Math.sin(t * 3) * 2}) translate(-540 -820)" filter="url(#sh)">
+    <rect x="180" y="420" width="720" height="830" rx="18" fill="#fff"/><rect x="215" y="455" width="650" height="470" fill="#f6c7d8"/>
+    <circle cx="540" cy="660" r="140" fill="#efbd97"/><path d="M380 640 q0 -210 160 -210 q160 0 160 210 q-40 -110 -160 -110 q-120 0 -160 110z" fill="#b5651d"/>
+    <circle cx="490" cy="650" r="34" fill="#fff" stroke="#111" stroke-width="6"/><circle cx="590" cy="650" r="34" fill="#fff" stroke="#111" stroke-width="6"/><path d="M524 650 h32" stroke="#111" stroke-width="6"/><circle cx="490" cy="655" r="10" fill="#111"/><circle cx="590" cy="655" r="10" fill="#111"/>
+    <path d="M500 730 q40 20 80 0" stroke="#c0392b" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <text x="540" y="1000" text-anchor="middle" font-family="Anton" font-size="64" fill="#111">AUNT LINDA</text>${cats}</g>
+  ${t > W('wi') ? `<g transform="translate(760 520) rotate(12) scale(${E.back((t - W('wi')) / 0.22)})"><rect x="-190" y="-60" width="380" height="120" rx="14" fill="#fff" stroke="#e02424" stroke-width="12"/><text x="0" y="28" text-anchor="middle" font-family="Anton" font-size="76" fill="#e02424">NO WI-FI</text></g>` : ''}`;
+}
+function soldSign(t, lt) {
+  const st = W('sold'), k = E.cl((t - st) / 0.2);
+  return `<g transform="translate(620 1250)"><rect x="-10" y="-40" width="20" height="300" fill="#6b4a2e"/><g transform="rotate(${Math.sin(t * 4) * 2})"><rect x="-220" y="-300" width="440" height="260" rx="14" fill="#fff" stroke="#b2493a" stroke-width="14"/><text x="0" y="-205" text-anchor="middle" font-family="Anton" font-size="70" fill="#b2493a">FOR SALE</text>
+   ${k > 0 ? `<g transform="translate(0 -110) rotate(-10) scale(${1 + 2 * (1 - E.easeOut(k))})" opacity="${k}"><rect x="-200" y="-70" width="400" height="140" rx="12" fill="#e02424"/><text x="0" y="42" text-anchor="middle" font-family="Anton" font-size="120" fill="#fff">SOLD!</text></g>` : ''}</g></g>`;
+}
+
+const tHook2 = S('hook2'), tIntro = S('intro'), tSold = S('sold'), tLinda = S('linda'), tDeal = S('deal'), tVote = S('vote'), tBroke = S('broke'), tSmell = S('smell'), tCta = S('cta');
+const t67 = W('sixty');
+window.EP = {
+  day: 0, dynamic: true, punchEvery: 1,
+  shots: [
+    { from: 0, to: t67, bg: 'basement', cam: { zoom: [1.3, 1.4], cy: 920 }, kevin: seated('tired') },
+    { from: t67, to: tHook2, bg: 'basement', trans: 'zoom', cam: { zoom: [1.1, 1.15], cy: 980 }, kevin: seated('smug', { pose: null, arms: 'sixseven' }) },
+    { from: tHook2, to: tIntro, bg: 'basement', trans: 'whip', dim: 0.35, cam: { zoom: [1.2, 1.3], cy: 900 }, kevin: seated('shock', { arms: 'up' }) },
+    { from: tIntro, to: tSold, bg: 'basement', cam: { zoom: [0.98, 1.06] }, kevin: seated((t) => t > W('basement') ? 'gross' : 'tired') },
+    { from: tSold, to: tLinda, bg: 'street', cam: { zoom: [1.0, 1.12], cy: 1050 }, kevin: { expr: (t) => t > W('sold') ? 'shock' : 'tired', outfit: greasy, x: 250, s: 0.7, y: 1720, arms: (t) => t > W('sold') ? 'up' : 'down' }, extra: soldSign },
+    { from: tLinda, to: tDeal, bg: 'basement', dim: 0.55, cam: { zoom: [1.0, 1.05] }, kevin: seated('shock', { arms: 'up' }) },
+    { from: tDeal, to: tVote, bg: 'basement', dim: 0.45, cam: { zoom: [1.0, 1.06] }, kevin: seated((t) => t > W('ten') ? 'happy' : 'shock', { arms: (t) => t > W('ten') ? 'up' : 'down', s: 0.9, y: 1760 }) },
+    { from: tVote, to: tBroke, bg: 'basement', cam: { zoom: [1.25, 1.35], cy: 900 }, kevin: seated('smug', { arms: 'phone' }) },
+    { from: tBroke, to: tSmell, bg: 'basement', dim: 0.4, cam: { zoom: [1.1, 1.2], cy: 950 }, kevin: seated('sad', { arms: 'down' }) },
+    { from: tSmell, to: tCta, bg: 'basement', cam: { zoom: [1.55, 1.7], cy: 860 }, kevin: seated('gross') },
+    { from: tCta, to: T + 1, bg: 'basement', cam: { zoom: [1.3, 1.36], cy: 920 }, kevin: seated((t) => t > W('follow', 2) ? 'smug' : 'tired') },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 0/30' },
+    { type: 'hook', from: 0.02, to: tHook2 - 0.05, title: '{n} FOLLOWERS', count: { from: 0, to: 67000, dur: 1.6 }, sub: 'IN 30 DAYS... OR AUNT LINDA' },
+    { type: 'bubble', from: t67 + 0.15, to: tHook2 - 0.05, x: 540, y: 1300, text: 'SIX... SEVEN!', tail: 'right' },
+    { type: 'sticker', from: tHook2 + 0.1, to: tIntro - 0.05, x: 540, y: 330, text: 'AUNT LINDA?!', size: 120, rot: -6, color: '#ff4fb3' },
+    { type: 'hook', from: tIntro + 0.05, to: tSold - 0.05, title: '{n} DAYS INSIDE', count: { from: 0, to: 712, dur: 1.2 }, sub: "MOM'S BASEMENT, OHIO" },
+    { type: 'custom', from: tLinda, to: tDeal - 0.05, draw: auntLinda },
+    { type: 'goal67', from: tDeal + 0.05, to: tVote - 0.05, y: 360, followers: FOLLOWERS, rate: 10 },
+    { type: 'sticker', from: tVote, to: tBroke - 0.05, x: 540, y: 330, text: 'YOU CONTROL KEVIN', size: 100, rot: -4 },
+    { type: 'bubble', from: W('does') + 0.1, to: tBroke - 0.05, x: 540, y: 560, text: 'CHAT... BE NICE.', tail: 'right' },
+    { type: 'goal67', from: tBroke + 0.05, to: tSmell - 0.05, y: 360, followers: FOLLOWERS, rate: 10 },
+    { type: 'stat', from: tSmell + 0.25, to: tCta - 0.05, x: 300, y: 330, w: 480, label: 'HAIR', value: '100% GREASE', bg: '#ff3b3b' },
+    { type: 'stat', from: tSmell + 0.5, to: tCta - 0.05, x: 780, y: 450, w: 480, label: 'SLEEP', value: '3 HOURS', bg: '#7d4f8f' },
+    { type: 'stat', from: tSmell + 0.75, to: tCta - 0.05, x: 540, y: 1330, w: 560, label: 'SMELL', value: 'BIOHAZARD', bg: '#5f8a1e' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Take a shower', b: 'Find a job', hiA: W('shower'), hiB: W('find'), cta: W('comment'), feature: true, follow: 'DAY 1', followAt: W('follow', 2) },
+  ],
+  punches: [W('sold'), W('zero', 1), W('ten')],
+  shakes: [{ t: 0.1, d: 0.3, a: 10 }, { t: tHook2, d: 0.35, a: 14 }, { t: W('sold'), d: 0.4, a: 16 }, { t: W('zero', 1), d: 0.35, a: 12 }],
+  fx: [
+    (t) => E.fx.icon('cat', 200, 900, t, tHook2 + 0.2) + E.fx.icon('cat', 860, 1000, t, tHook2 + 0.4, 0.8) + E.fx.icon('skull', 540, 700, t, tHook2 + 0.6, 0.9),
+    (t) => E.fx.icon('clock', 860, 900, t, W('seven')),
+    (t) => E.fx.icon('house', 220, 900, t, tSold + 0.1),
+    (t) => E.fx.icon('cat', 150, 1400, t, W('eleven')) + E.fx.icon('cat', 930, 1450, t, W('eleven') + 0.15, 0.8) + E.fx.icon('wifi', 540, 1450, t, W('wi'), 1.2),
+    (t) => [0, 1, 2, 3, 4, 5].map(i => E.fx.icon('money', 160 + i * 150, 1250 + (i % 2) * 120, t, W('ten') + i * 0.07, 0.9)).join(''),
+    (t) => E.fx.burst(540, 900, t, W('ten'), '#3ee07a', 14),
+    (t) => E.fx.icon('skull', 540, 1250, t, W('zero', 1), 1.2),
+    (t) => E.fx.stink(330, 1150, t) + E.fx.stink(700, 1150, t + 0.5),
+    (t) => E.fx.icon('fire', 110, 1700, t, W('follow', 2) + 0.6) + E.fx.icon('heart', 970, 1700, t, W('follow', 2) + 0.8),
+  ],
+  captions: { y: 1590, hideAfter: W('comment'), maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
