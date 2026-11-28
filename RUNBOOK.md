@@ -53,6 +53,9 @@ Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "..
   line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
   before->after, phone/note/bubble/comment cards, hud (life/days/bank), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
+- Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Kevin pose,
+  framing and colors) so the video loops without a visible cut and viewers rewatch. Check it by comparing
+  test frames at 0.2 s and at the end.
 - Featured comment: if a real comment is funny, show it with the 'comment' overlay (real @username, real text,
   only if appropriate). Never invent comments or usernames.
 - Preview: `python3 pipeline/build.py episodes/epNNN --test 0.6,3,6,9,12,15,18,21,24,27,30,33,36`; LOOK at every
