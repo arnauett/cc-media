@@ -27,17 +27,29 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
   If unavailable, keep the last known value from state.json (field bank_followers, default 0 -> $4.12 story value).
 
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
-- Write episodes/epNNN/script.json (same format as ep000: lines with key/text, sfx events, choice A/B).
-  30–45 s of narration at speed 1.12 is about 75–110 words. Hook in the first line.
-- Write episodes/epNNN/scene.html by adapting ep000/scene.html: keep Kevin and the style, change
-  locations, props, popups, stats and the A/B buttons. window.render(t) must be deterministic.
-- Preview: `python3 pipeline/build.py episodes/epNNN --test 1,6,12,18,24,30` then LOOK at the
-  test_*.jpg frames (Read tool). Fix overlaps, clipped text, captions over UI, anything outside 1080 px.
-- Full build: `python3 pipeline/build.py episodes/epNNN --reuse-voice` -> episodes/epNNN.mp4.
-  Check duration with ffprobe and look at 3 frames extracted from the final mp4.
+ENGINE v2 IS MANDATORY. Reference implementation: episodes/samples/day1_shower/ (script.json + scene.html).
+Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "../../../lib/engine.js" to
+"../../lib/engine.js" in scene.html (one level less deep).
+- script.json: lines with speaker "narrator" | "kevin" | "mom" (others: add to "voices", Kokoro voices like
+  am_adam, af_bella, bm_george). At least 2 lines spoken by Kevin himself (dialogue > narration).
+  35–50 s total. Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
+  Put sfx on every big moment (riser at 0, thud on hook, splash/boing/scratch/cash/ding/pop...).
+- scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Kevin
+  expressions that change with the story (tired, shock, happy, angry, determined, gross, smug, sad), talk:'kevin'
+  on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
+  a number), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
+  before->after, phone/note/bubble/comment cards, hud (life/days/bank), choice with cta + feature:true.
+  Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
+- Featured comment: if a real comment is funny, show it with the 'comment' overlay (real @username, real text,
+  only if appropriate). Never invent comments or usernames.
+- Preview: `python3 pipeline/build.py episodes/epNNN --test 0.6,3,6,9,12,15,18,21,24,27,30,33,36`; LOOK at every
+  test_*.jpg (Read tool). Fix: text overlapping text, UI covering Kevin's face, anything cut at the edges,
+  empty/boring frames. Repeat until clean.
+- Full build: `python3 pipeline/build.py episodes/epNNN --reuse-voice` -> episodes/epNNN.mp4; check duration and
+  3 frames from the final mp4.
 
 ## 4. Upload
-- git add episodes/epNNN.mp4 episodes/epNNN/{script.json,scene.html,timeline.json} story/state.json
+- git add episodes/epNNN.mp4 episodes/epNNN/{script.json,scene.html,timeline.json} story/state.json lib/
 - commit as "Chat Chooses Bot <thecommentsdecide@gmail.com>" and `git -c push.negotiate=true push origin HEAD`.
 - Public URL: https://raw.githubusercontent.com/arnauett/cc-media/main/episodes/epNNN.mp4
   (verify with curl -sI that it returns 200 before using it).

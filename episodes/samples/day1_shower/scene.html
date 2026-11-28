@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../../lib/engine.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, End = E.lineEnd, W = E.wordTime;
+const T = TL.total;
+const tCold = S('cold'), tK2 = S('k2'), tLater = S('later'), tClean = S('clean'), tMom = S('mom'), tStatus = S('status'), tK3 = S('k3'), tCta = S('cta');
+const greasy = { greasy: 1 };
+window.EP = {
+  day: 1,
+  shots: [
+    // 1. HOOK: bathroom door, greasy Kevin, stink
+    { from: 0, to: S('recap'), bg: 'bathroom', cam: { zoom: [1.25, 1.1], cy: 1000 },
+      kevin: { x: 560, expr: 'tired', outfit: greasy, arms: 'down' },
+      extra: (t) => E.fx.stink(280, 1000, t) + E.fx.stink(760, 950, t + 1) },
+    // 2. RECAP vote result (dim basement)
+    { from: S('recap'), to: S('k1'), bg: 'basement', trans: 'whip', dim: 0.55, cam: { zoom: [1.05, 1.12] },
+      kevin: { expr: (t) => t > W('shower', 1) ? 'shock' : 'tired', pose: 'sit', arms: 'controller', outfit: greasy } },
+    // 3. "Fine. How bad can it be?"
+    { from: S('k1'), to: tCold, bg: 'bathroom', trans: 'zoom', cam: { zoom: [1.3, 1.38], cy: 900 },
+      kevin: { expr: 'determined', talk: 'kevin', outfit: greasy, arms: 'hips' } },
+    // 4. Ice cold water
+    { from: tCold, to: tLater, bg: 'bathroom', cam: { zoom: [1.12, 1.2], cy: 980 },
+      kevin: { expr: 'shock', talk: 'kevin', outfit: { greasy: 1, towelBody: 1, headset: false }, arms: 'up',
+               jump: (t) => (t > tK2 && t < tK2 + 0.6) ? -80 * Math.sin((t - tK2) / 0.6 * Math.PI) : 0 },
+      extra: (t) => E.prop.showerHead(560, 560, true, t) + `<rect x="-400" y="-400" width="1880" height="2720" fill="#7fd3ff" opacity="0.08"/>` },
+    // 5. Montage "20 minutes later"
+    { from: tLater, to: tClean, bg: 'bathroom', trans: 'whip', cam: { zoom: [1.05, 1.1] },
+      kevin: { expr: 'gross', outfit: { greasy: 1, towelBody: 1, headset: false }, arms: 'down' },
+      extra: (t, lt) => E.prop.steam(540, 1300, t, 1) + E.prop.showerHead(560, 560, true, t) },
+    // 6. Clean Kevin reveal
+    { from: tClean, to: tMom, bg: 'bathroom', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 950 },
+      kevin: { expr: 'happy', outfit: { clean: 1, towel: 1, towelBody: 1, greasy: 0, sparkle: 1 }, arms: 'hips' },
+      extra: (t) => E.prop.steam(540, 1500, t, 0.5) },
+    // 7. Mom text
+    { from: tMom, to: tStatus, bg: 'basement', trans: 'whip', cam: { zoom: [1.1, 1.14] },
+      kevin: { expr: 'smug', outfit: { clean: 1, greasy: 0, headset: false }, arms: 'phone' } },
+    // 8. Status HUD, bank $4
+    { from: tStatus, to: tK3, bg: 'basement', cam: { zoom: [1.05, 1.1], cy: 1050 },
+      kevin: { expr: (t) => t > W('bank') ? 'sad' : 'happy', outfit: { clean: 1, greasy: 0, headset: false }, arms: 'down' } },
+    // 9. Dilemma: PC vs burger job
+    { from: tK3, to: T + 1, bg: 'basement', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1000 },
+      kevin: { expr: (t) => t < tCta ? 'sad' : 'determined', talk: 'kevin', outfit: { clean: 1, greasy: 0, headset: false }, arms: 'down', s: 0.72, y: 1520 },
+      extra: (t) => E.prop.pc(170, 1560, 0.8, 0.6 + 0.4 * Math.sin(t * 4)) + E.prop.burger(910, 1560, 1.2) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, day: 1 },
+    { type: 'hook', from: 0.05, to: S('recap') - 0.1, title: '{n} DAYS NO SHOWER', count: { from: 0, to: 47, dur: 1.2 }, sub: 'THE CHAT DECIDED HIS FATE' },
+    { type: 'vote', from: S('recap') + 0.2, to: S('k1') - 0.1, a: 'Take a shower', b: 'Apply for a job', pa: 64, pb: 36, winner: 'A' },
+    { type: 'sticker', from: tCold + 0.5, to: tLater - 0.2, x: 540, y: 330, text: 'ICE COLD!', color: '#7fd3ff', size: 130, rot: -6 },
+    { type: 'sticker', from: tLater, to: tClean - 0.3, x: 540, y: 300, text: '20 MIN LATER...', size: 96, rot: 4 },
+    { type: 'stat', from: tLater + 0.6, to: tClean - 0.1, x: 540, y: 470, w: 640, label: 'HAIR', value: '100% GREASE', after: '12% GREASE', change: tLater + 1.4, bg: '#ff3b3b' },
+    { type: 'stat', from: tLater + 1.0, to: tClean - 0.1, x: 540, y: 590, w: 640, label: 'SMELL', value: 'BIOHAZARD', after: 'SUSPICIOUS', change: tLater + 2.0, bg: '#5f8a1e' },
+    { type: 'sticker', from: tClean + 0.5, to: tMom - 0.1, x: 540, y: 330, text: 'GLOW UP?!', size: 130, rot: -5 },
+    { type: 'phone', from: tMom - 0.1, to: tStatus - 0.1, from_: 'MOM', text: "Did you just shower?? I'm calling the news", y: 380 },
+    { type: 'hud', from: tStatus, to: tK3 - 0.1, life: [0, 8, tStatus + 0.3], daysLeft: 29, bank: '4.12' },
+    { type: 'choice', from: tK3 + 0.2, to: T + 5, a: 'Sell his gaming PC', b: 'Apply at FryKing', hiA: W('sell'), hiB: W('apply'), cta: tCta, feature: true },
+  ],
+  shakes: [{ t: tCold + 0.1, d: 0.6, a: 16 }, { t: tK2, d: 0.6, a: 20 }, { t: tClean + 0.6, d: 0.3, a: 8 }],
+  fx: [
+    (t) => E.fx.flash(t, tClean + 0.6, 0.3),
+    (t) => E.fx.confetti(t, tClean + 0.6, 50),
+    (t) => E.fx.burst(540, 420, t, W('shower', 1), '#ffe14a', 12),
+    (t) => E.fx.burst(540, 1250, t, W('four'), '#3ee07a', 10),
+  ],
+  captions: { y: 1560, hideAfter: tCta },
+};
+// phone overlay expects `from`/`to` numbers; keep sender in another key
+EP.overlays.forEach(o => { if (o.type === 'phone') o.from_ && (o.sender = o.from_); });
+window.render(0);
+</script>
+</body></html>

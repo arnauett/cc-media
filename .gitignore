@@ -3,3 +3,8 @@ episodes/*/*.wav
 episodes/*/test_*.jpg
 episodes/*/_built.html
 __pycache__/
+episodes/samples/*/test_*.jpg
+episodes/samples/*/*.jpg
+episodes/samples/*.jpg
+episodes/samples/*/_built.html
+episodes/samples/*/*.wav

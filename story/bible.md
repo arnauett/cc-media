@@ -38,7 +38,8 @@ red #ff3b3b, A blue #3fa2ff, B green #3ee07a, neon cyan #3be7ff, pink #ff4fb3.
 Fonts: Anton (captions/titles), Archivo Black (UI), Comic Relief (handwritten notes).
 Captions: Anton 96px white with thick black stroke, current word yellow, at y≈1500 (safe zone).
 Keep important UI out of the right 130 px and bottom 300 px (platform buttons).
-Episode 0 (episodes/ep000/scene.html) is the reference implementation of Kevin and the room.
+Engine v2 (lib/engine.js) is the standard; episodes/samples/day1_shower is the quality reference.
+Kevin has his own voice (am_puck), Mom is af_heart, narrator am_michael.
 
 ## Viral playbook (apply to EVERY episode; quality over speed)
 Hook (0–2 s, decides everything):
@@ -66,3 +67,11 @@ Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards 
   (new mechanic, format tweak, posting time, profile bio/description/banner/avatar updates, follower milestone events, product placement when > 1,000
   followers), DO NOT apply big changes on your own; add ONE short proposal ("Idea: ...") to the morning
   message and wait for his OK. Small quality fixes (better jokes, cleaner visuals) apply directly.
+
+## Monetization roadmap (propose each step to Arnau when its trigger is reached)
+- Now: grow. 1 episode/day, 35–50 s.
+- 1,000 followers (any platform): propose a fictional in-story sponsor slot / first product placement offer
+  (must be disclosed as paid partnership on each platform), and a merch idea (Kevin stickers/hoodie).
+- YouTube: 1,000 subs + 10M Shorts views in 90 days -> YouTube Partner Program (Shorts ad revenue).
+- TikTok: 10,000 followers + 100k views/30 days -> Creator Rewards (videos must be > 1 minute): switch to 61–75 s.
+- Instagram: watch for Reels bonuses / subscriptions in the professional dashboard.
