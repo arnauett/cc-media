@@ -1,5 +1,13 @@
 # Chat Chooses: series bible
 
+## Concept v3 (CURRENT, from Day 0 v3 on 2026-11-28) — overrides v2 below where they differ
+MAIN GOAL: 67,000 total followers (TikTok+Instagram+YouTube) by Day 30, or Kevin moves in with Aunt Linda
+(11 cats, no Wi-Fi). The number 67 is a nod to the "6 7" meme; Kevin does the six-seven hands (arms 'sixseven')
+as a recurring gag. WALLET: every follower = $10 for Kevin to spend (wallet = followers*10 - wallet_spent).
+The chat votes what he does and what he buys (clothes, haircut, phone, bus ticket, apartment deposit...);
+purchases are shown with prices and the wallet going down. Sub-goals (job, apartment) still happen in the story.
+HUD overlay: 'goal67' (followers progress to 67,000 + wallet + '1 FOLLOWER = $10'). Narrator only.
+
 ## Concept (v2, from Day 0 v2 on 2026-11-28)
 The Day-30 GOAL is the spine of the series: by Day 30 Kevin needs A JOB, AN APARTMENT and $3,000 SAVED.
 Savings = the real total follower count of the 3 accounts ($1 per follower). If he fails, he moves in with
@@ -114,3 +122,14 @@ morning message in one line what you changed and why. Keep Kevin, the channel na
 - The first frame of every episode must look like a cover: DAY N/30 badge + big hook title (or the vote results
   card) + Kevin, same layout every day, so the profile grid looks like a series.
 - Vote results card: show REAL counts (ca/cb) and the total "TIKTOK + INSTAGRAM + YOUTUBE · N VOTES".
+
+## Pacing = viral (Arnau: "much more dynamic")
+- 28–38 s. Narrator speed 1.2, line gaps 0.10–0.15 s. No sentence longer than ~12 words.
+- A new shot every 2–3 s (aim 10–13 shots). Engine dynamic mode (default): punch-in zoom on every caption beat,
+  constant camera drift, automatic whip/zoom transitions with a white flash, Kevin bounce. Add ep.punches on the
+  big words and ep.shakes on impacts.
+- Something pops on screen every ~1 s: stickers, chips, icons (E.fx.icon: money, fire, skull, cat, heart, house,
+  clock, wifi), stats, bubbles, counters. Counters animate (hook count, followers, wallet).
+- Captions: 1–2 words, huge, numbers/money in green.
+- Change backgrounds often (street, bathroom, office, kitchen, cities later) instead of staying in the basement.
+- Cover/first frame: DAY badge + big animated hook title over Kevin; last shot = same framing as the first (loop).

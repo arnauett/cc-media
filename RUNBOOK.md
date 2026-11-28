@@ -39,7 +39,7 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
 ENGINE v2 IS MANDATORY.
-References: episodes/ep000_v2 (current story/format, narrator only) and episodes/samples/day1_shower (visual
+References: episodes/ep000_v3 (CURRENT story/format/pacing, narrator only; copy its structure), episodes/ep000_v2 and episodes/samples/day1_shower (visual
 quality reference; it uses the old premise and Kevin's voice: do NOT reuse its Kevin voice lines, turn them into
 bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' with items and savings).
 - script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Kevin's lines go in
@@ -51,7 +51,7 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
   on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
   a number), choice with follow:'DAY N+1' and followAt on the word 'follow' (FOLLOW CTA is mandatory: the last narration
   line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
-  before->after, phone/note/bubble/comment cards, goals board (overlay 'goals': JOB / APARTMENT / $3,000 with savings = followers, tick items when achieved), choice with cta + feature:true.
+  before->after, phone/note/bubble/comment cards, goal67 HUD (overlay 'goal67': followers / 67,000 + wallet at $10 per follower minus wallet_spent), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
 - Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Kevin pose,
   framing and colors) so the video loops without a visible cut and viewers rewatch. Check it by comparing
@@ -100,3 +100,9 @@ point), save it as episodes/epNNN_v2.mp4, and schedule it for today 19:00.
 Arnau offered to do small manual actions from his phone. When one clearly helps (e.g. after 19:00 post
 and pin a comment "Vote here 👇 A or B?" on Instagram/TikTok, reply to top comments), add ONE line
 "Tarea para ti: ..." to the morning message. Never more than one small task per day.
+
+## Posting time experiment
+Default 19:00 Europe/Madrid (= 13:00 New York). From Day 7 to Day 13, schedule every other episode at 01:00
+Europe/Madrid (= 19:00 New York) instead, keep everything else equal, then compare views/likes/comments per post
+with Buffer metrics. Keep the better slot and tell Arnau the result in one line. (If 01:00 wins, the morning
+run schedules for 01:00 of the NEXT night and counts votes at 05:31 the following morning.)
