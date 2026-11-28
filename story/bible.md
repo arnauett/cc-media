@@ -92,5 +92,6 @@ like a copy. Our signature, use it every episode:
   (credited @username). Never invent it.
 - Avoid the competitors' wording/visual clichés: no "reunion", no "glow-up %", no "teeth or sheets".
 Weekly competitor check (every Monday run): search for similar interactive/"comments decide"/"30 days" series
-(WebSearch, vidIQ outliers/trending if 0 credits). If someone copies a mechanic or a new competitor appears,
-adjust to stay different and add an "Idea:" line for Arnau when it is a bigger change.
+(WebSearch, vidIQ outliers/trending if 0 credits). If something very similar appears, Arnau authorized you to decide
+how to differentiate and APPLY it directly (story angle, mechanic, visual identity, wording), then tell him in the
+morning message in one line what you changed and why. Keep Kevin, the channel name and the A/B voting core.
