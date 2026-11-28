@@ -141,3 +141,16 @@ morning message in one line what you changed and why. Keep Chad, the channel nam
 Everything important that appears on screen (stats, prices, purchases, vote results, goals, names, numbers)
 must ALSO be said by the narrator, so the episode is fully understandable just by listening. Time each overlay
 to the word that says it (E.wordTime).
+
+## Unlock ladder (growth mechanic, Arnau's idea)
+Story events unlock when the REAL total follower count (3 platforms) reaches milestones (list in state.json
+"unlocks"). Every episode's end card shows the next one with overlay 'unlock' ("670 FOLLOWERS: MYSTERY TEXT..."),
+and the narrator says it ("At 67 followers, Chad gets a pet."). When a milestone is reached, the next episode
+celebrates it (confetti, "UNLOCKED!") and the unlock becomes part of the story; mark done:true.
+These are story events, never prizes for the viewer. Arnau can propose new unlocks any time.
+
+## Voting
+Votes = comments that say A/B (or the option words) + likes on the two pinned-style seed comments the
+account posts after publishing ("👍 Like to vote A: ..." / "👍 Like to vote B: ..."). The 19:07 task posts
+those seed comments on YouTube and Instagram and records the previous episode's counts into
+state.json "vote_counts"; TikTok seed comments are posted by Arnau ("Tarea para ti").

@@ -43,5 +43,53 @@
   },
   "bank_followers": 0,
   "wallet_spent": 0,
-  "character": "Chad"
+  "character": "Chad",
+  "unlocks": [
+    {
+      "followers": 67,
+      "unlock": "Chad gets a pet (the chat names it)",
+      "done": false
+    },
+    {
+      "followers": 250,
+      "unlock": "Haircut episode: the chat picks Chad's new look",
+      "done": false
+    },
+    {
+      "followers": 670,
+      "unlock": "Mystery text: a new character enters Chad's life",
+      "done": false
+    },
+    {
+      "followers": 1000,
+      "unlock": "Road trip: the chat picks a big city to visit",
+      "done": false
+    },
+    {
+      "followers": 2500,
+      "unlock": "Mom comes back with a secret",
+      "done": false
+    },
+    {
+      "followers": 6700,
+      "unlock": "Aunt Linda visits (11 cats invade the basement)",
+      "done": false
+    },
+    {
+      "followers": 10000,
+      "unlock": "Chad's first date (the chat writes the texts)",
+      "done": false
+    },
+    {
+      "followers": 25000,
+      "unlock": "Apartment hunt in a big city (city vs city votes)",
+      "done": false
+    },
+    {
+      "followers": 67000,
+      "unlock": "FINALE: Chad moves into his dream apartment",
+      "done": false
+    }
+  ],
+  "vote_counts": {}
 }

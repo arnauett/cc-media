@@ -13,6 +13,8 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - If episodes/epNNN.mp4 already exists for today, do not build again: go to step 5.
 
 ## 1. Count votes for the previous episode
+- FIRST use state.json vote_counts["<previous episode>"] written by the 19:07 comments task (likes on the A/B
+  seed comments + typed A/B comments on YouTube and Instagram). Add TikTok counts if you can read them.
 - Buffer MCP: list_posts (organizationId in state.json, status ["sent"], newest first) to find the
   previous episode's 3 posts and their public links / post ids.
 - Read comments where possible (vidIQ: vidiq_video_comments for YouTube, vidiq_tiktok_comment_list,
@@ -53,6 +55,7 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
   line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'CHAD CHOSE…' if there were no votes), stats with
   before->after, phone/note/bubble/comment cards, goal67 HUD (overlay 'goal67': followers / 67,000 + wallet at $10 per follower minus wallet_spent), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
+- End card: overlay 'unlock' with the next milestone from state.json unlocks, and the narrator says it.
 - Say it AND show it: every stat/number/price/result on screen is also spoken by the narrator at that moment.
 - Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Chad pose,
   framing and colors) so the video loops without a visible cut and viewers rewatch. Check it by comparing
@@ -83,7 +86,8 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
 ## 6. Update state and notify
 - Update story/state.json (last_episode, day, life_progress, days_left, last_choice, history with
   summary, choice, votes, result) and push.
-- Send Arnau ONE short message in Spanish (PushNotification if available, and SendUserMessage) and
+- Send Arnau ONE short message in Spanish. Always include the TikTok task: "Tarea para ti (TikTok, después
+  de las 19:00): comenta '👍 Like to vote A: <A>' y '👍 Like to vote B: <B>'" (PushNotification if available, and SendUserMessage) and
   send the mp4 with SendUserFile so he can watch it on his phone. Text: "Episodio N programado para
   las 19:00: <one-line summary>. Votos: A x / B y. Si no te gusta, bórralo en Buffer > Cola antes de las 19:00."
 - If anything failed, say exactly what and what he must do.
