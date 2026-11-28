@@ -39,13 +39,11 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
 ENGINE v2 IS MANDATORY.
-Day 1 shortcut: if the Day 0 result is A (shower), start from episodes/samples/day1_shower and only replace the
-vote overlay with the REAL percentages (or the no-votes version), the recap wording if needed, and add a real
-featured comment if there is a good one. If B (job) won, write a new Day 1 with the same quality level. Reference implementation: episodes/samples/day1_shower/ (script.json + scene.html).
-Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "../../../lib/engine.js" to
-"../../lib/engine.js" in scene.html (one level less deep).
-- script.json: lines with speaker "narrator" | "kevin" | "mom" (others: add to "voices", Kokoro voices like
-  am_adam, af_bella, bm_george). At least 2 lines spoken by Kevin himself (dialogue > narration), at least one of them talking to the chat (4th wall).
+References: episodes/ep000_v2 (current story/format, narrator only) and episodes/samples/day1_shower (visual
+quality reference; it uses the old premise and Kevin's voice: do NOT reuse its Kevin voice lines, turn them into
+bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' with items and savings).
+- script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Kevin's lines go in
+  'bubble' overlays, at least one talking to the chat (4th wall).
   35–50 s total. Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
   Put sfx on every big moment (riser at 0, thud on hook, splash/boing/scratch/cash/ding/pop...).
 - scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Kevin
@@ -53,7 +51,7 @@ Copy that folder to episodes/epNNN/ and rewrite it for today's story. Change "..
   on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
   a number), choice with follow:'DAY N+1' and followAt on the word 'follow' (FOLLOW CTA is mandatory: the last narration
   line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
-  before->after, phone/note/bubble/comment cards, hud (life/days/bank), choice with cta + feature:true.
+  before->after, phone/note/bubble/comment cards, goals board (overlay 'goals': JOB / APARTMENT / $3,000 with savings = followers, tick items when achieved), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
 - Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Kevin pose,
   framing and colors) so the video loops without a visible cut and viewers rewatch. Check it by comparing

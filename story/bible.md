@@ -1,6 +1,13 @@
 # Chat Chooses: series bible
 
-## Concept
+## Concept (v2, from Day 0 v2 on 2026-11-28)
+The Day-30 GOAL is the spine of the series: by Day 30 Kevin needs A JOB, AN APARTMENT and $3,000 SAVED.
+Savings = the real total follower count of the 3 accounts ($1 per follower). If he fails, he moves in with
+Aunt Linda (11 cats, no Wi-Fi). Every episode shows progress toward the goal; Day 30 is the finale (success or
+Aunt Linda). NARRATOR ONLY for now (Arnau's request): Kevin does not speak with a voice; his 4th-wall lines
+appear as speech BUBBLES (overlay 'bubble'). Do not use the kevin voice until Arnau asks.
+
+## Concept (original)
 Interactive animated series for TikTok, Instagram Reels and YouTube Shorts (English, US audience).
 Kevin, 24, has not left his mom's basement in Ohio for 712 days. His mom sold the house: he has
 30 days to get a job, an apartment and a life. Every episode ends with a choice (A or B). Viewers
@@ -95,3 +102,15 @@ Weekly competitor check (every Monday run): search for similar interactive/"comm
 (WebSearch, vidIQ outliers/trending if 0 credits). If something very similar appears, Arnau authorized you to decide
 how to differentiate and APPLY it directly (story angle, mechanic, visual identity, wording), then tell him in the
 morning message in one line what you changed and why. Keep Kevin, the channel name and the A/B voting core.
+
+## Places & cities (audience growth)
+- Kevin's hometown is concrete: Columbus, Ohio. Use real local flavor (generic drawings, no logos).
+- Apartment arc (about Days 12–25): the chat votes WHERE Kevin moves, always between two big US cities
+  (e.g. New York vs Miami, then Los Angeles vs Austin, Chicago vs Las Vegas...). Each city episode has local
+  jokes, a recognizable skyline/landmark drawn generically, and city hashtags (#nyc #miami ...), so people
+  from those cities comment and share. Job ideas can also be city-flavored.
+- Add new backgrounds for each city to lib/engine.js (BG.<city>) so they can be reused.
+## Consistent covers (profile grid)
+- The first frame of every episode must look like a cover: DAY N/30 badge + big hook title (or the vote results
+  card) + Kevin, same layout every day, so the profile grid looks like a series.
+- Vote results card: show REAL counts (ca/cb) and the total "TIKTOK + INSTAGRAM + YOUTUBE · N VOTES".
