@@ -126,8 +126,21 @@ morning message in one line what you changed and why. Keep Chad, the channel nam
   card) + Chad, same layout every day, so the profile grid looks like a series.
 - Vote results card: show REAL counts (ca/cb) and the total "TIKTOK + INSTAGRAM + YOUTUBE · N VOTES".
 
+## Retention rules (from Day 1; Arnau: "potenciar els vídeos")
+Completion rate + rewatches decide reach on a new account, so these override older length rules:
+- LENGTH 22–30 s. Cut anything that is not hook, payoff, twist or CTA.
+- COLD OPEN (0–1.5 s): start on the most extreme visual moment of the episode (flash-forward: explosion of foam,
+  Chad screaming, $ flying) + DAY badge + hook text with the stakes. Never start with "Day N. This is Chad".
+- RECAP max ONE line (~3 s), woven into the action ("Yesterday you made him shower. Bad idea.").
+- PAYOFF of the vote within the first 6 s, and it must go WRONG or WEIRD in a funny way (comedy = shares).
+- OPEN LOOP at ~60 %: a twist line ("But then his phone buzzed...") so people stay for the end.
+- SOCIAL PROOF: show 1–2 real viewer comments on screen (overlay 'comment', no usernames) + real vote count.
+- END = cliffhanger + A/B + follow CTA, then cut hard to a frame that matches the cold open (loop).
+- Weekly (Monday): compare views/retention per episode (Buffer metrics + YouTube Studio) and tell Arnau
+  what format worked best; keep doing that.
+
 ## Pacing = viral (Arnau: "much more dynamic")
-- 28–38 s. Narrator speed 1.2, line gaps 0.10–0.15 s. No sentence longer than ~12 words.
+- (length now 22–30 s, see Retention rules). Narrator speed 1.2, line gaps 0.10–0.15 s. No sentence longer than ~12 words.
 - A new shot every 2–3 s (aim 10–13 shots). Engine dynamic mode (default): punch-in zoom on every caption beat,
   constant camera drift, automatic whip/zoom transitions with a white flash, Chad bounce. Add ep.punches on the
   big words and ep.shakes on impacts.

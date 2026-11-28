@@ -46,7 +46,7 @@ quality reference; it uses the old premise and Chad's voice: do NOT reuse its Ch
 bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' with items and savings).
 - script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Chad's lines go in
   'bubble' overlays, at least one talking to the chat (4th wall).
-  35–50 s total. Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
+  22–30 s total (see 'Retention rules' in story/bible.md). Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
   Put sfx on every big moment (riser at 0, thud on hook, splash/boing/scratch/cash/ding/pop...).
 - scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Chad
   expressions that change with the story (tired, shock, happy, angry, determined, gross, smug, sad), talk:'kevin'
