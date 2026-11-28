@@ -1,5 +1,5 @@
 {
-  "series": "Kevin - 30 days",
+  "series": "Chad - 30 days",
   "last_episode": 0,
   "day": 0,
   "life_progress": 0,
@@ -21,8 +21,8 @@
     {
       "episode": 0,
       "day": 0,
-      "file": "episodes/ep000_v3.mp4",
-      "summary": "Kevin must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 712 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Kevin's wallet, the chat decides how he spends it and what he does. Wallet $0, stats: greasy hair, 3h sleep, smell biohazard.",
+      "file": "episodes/ep000_v4.mp4",
+      "summary": "Chad must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 1,067 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Chad's wallet; the chat decides how he spends it and what he does. Wallet $0, greasy hair, 3h sleep, smells like a biohazard.",
       "choice": {
         "A": "Take a shower",
         "B": "Find a job"
@@ -42,5 +42,6 @@
     ]
   },
   "bank_followers": 0,
-  "wallet_spent": 0
+  "wallet_spent": 0,
+  "character": "Chad"
 }

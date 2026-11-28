@@ -1,28 +1,31 @@
 # Chat Chooses: series bible
 
+## NAME + NUMBERS (2026-11-28): the character is CHAD (not Kevin: another account uses Kevin). He spent 1,067 days
+in the basement (not 712). Engine function names still say kevin(); only on-screen/spoken text says Chad.
+
 ## Concept v3 (CURRENT, from Day 0 v3 on 2026-11-28) — overrides v2 below where they differ
-MAIN GOAL: 67,000 total followers (TikTok+Instagram+YouTube) by Day 30, or Kevin moves in with Aunt Linda
-(11 cats, no Wi-Fi). The number 67 is a nod to the "6 7" meme; Kevin does the six-seven hands (arms 'sixseven')
-as a recurring gag. WALLET: every follower = $10 for Kevin to spend (wallet = followers*10 - wallet_spent).
+MAIN GOAL: 67,000 total followers (TikTok+Instagram+YouTube) by Day 30, or Chad moves in with Aunt Linda
+(11 cats, no Wi-Fi). The number 67 is a nod to the "6 7" meme; Chad does the six-seven hands (arms 'sixseven')
+as a recurring gag. WALLET: every follower = $10 for Chad to spend (wallet = followers*10 - wallet_spent).
 The chat votes what he does and what he buys (clothes, haircut, phone, bus ticket, apartment deposit...);
 purchases are shown with prices and the wallet going down. Sub-goals (job, apartment) still happen in the story.
 HUD overlay: 'goal67' (followers progress to 67,000 + wallet + '1 FOLLOWER = $10'). Narrator only.
 
 ## Concept (v2, from Day 0 v2 on 2026-11-28)
-The Day-30 GOAL is the spine of the series: by Day 30 Kevin needs A JOB, AN APARTMENT and $3,000 SAVED.
+The Day-30 GOAL is the spine of the series: by Day 30 Chad needs A JOB, AN APARTMENT and $3,000 SAVED.
 Savings = the real total follower count of the 3 accounts ($1 per follower). If he fails, he moves in with
 Aunt Linda (11 cats, no Wi-Fi). Every episode shows progress toward the goal; Day 30 is the finale (success or
-Aunt Linda). NARRATOR ONLY for now (Arnau's request): Kevin does not speak with a voice; his 4th-wall lines
+Aunt Linda). NARRATOR ONLY for now (Arnau's request): Chad does not speak with a voice; his 4th-wall lines
 appear as speech BUBBLES (overlay 'bubble'). Do not use the kevin voice until Arnau asks.
 
 ## Concept (original)
 Interactive animated series for TikTok, Instagram Reels and YouTube Shorts (English, US audience).
-Kevin, 24, has not left his mom's basement in Ohio for 712 days. His mom sold the house: he has
+Chad, 24, has not left his mom's basement in Ohio for 1,067 days. His mom sold the house: he has
 30 days to get a job, an apartment and a life. Every episode ends with a choice (A or B). Viewers
 vote in the comments; the most-voted option happens in the next episode.
 
 ## Characters
-- **Kevin**: lazy, sarcastic, secretly good-hearted gamer. Messy greasy hair, cyan-lit headset,
+- **Chad**: lazy, sarcastic, secretly good-hearted gamer. Messy greasy hair, cyan-lit headset,
   olive hoodie with stains, dark circles, pimples. Never cruel; the humor comes from his habits.
 - **Mom**: never shown fully, communicates by notes/texts. Loving but done with him.
 - Recurring side characters may be introduced (neighbor, recruiter, landlord, old school friend).
@@ -31,7 +34,7 @@ vote in the comments; the most-voted option happens in the next episode.
 ## Fixed format of every episode (30–45 s now; move to 61–75 s when TikTok followers > 7,000,
 because TikTok Creator Rewards only pays for videos longer than 1 minute)
 1. 0–2 s HOOK: bold title box with a number or a shocking line + "DAY N" badge.
-2. Recap in one line of what the chat chose last episode (or what Kevin chose, see honesty rule).
+2. Recap in one line of what the chat chose last episode (or what Chad chose, see honesty rule).
 3. The consequence: funny, visual, with UI popups (stats, chat bubbles, phone texts, notes).
 4. Status: LIFE PROGRESS bar (0–100%), DAYS LEFT, BANK (see bank rule).
 5. New dilemma with two buttons: A (blue) and B (green). Both options must be fun and keep the story going.
@@ -39,12 +42,12 @@ because TikTok Creator Rewards only pays for videos longer than 1 minute)
 
 ## Rules
 - **Honesty rule**: only say "you chose"/"the chat chose" when votes really exist (>= 1 vote counted).
-  With zero votes, say "Kevin made a choice..." and pick the option that is best for the story.
-- **Bank rule**: Kevin's in-story bank shows the real total follower count across the 3 accounts
-  in dollars (e.g. 1,450 followers -> $1,450). Never write "follow to give Kevin money"; just show it.
+  With zero votes, say "Chad made a choice..." and pick the option that is best for the story.
+- **Bank rule**: Chad's in-story bank shows the real total follower count across the 3 accounts
+  in dollars (e.g. 1,450 followers -> $1,450). Never write "follow to give Chad money"; just show it.
 - **Follow CTA (growth priority)**: every episode ends with the animated FOLLOW button and the line
   "Comment A or B, and follow so you don't miss day N+1". Story goals can be tied to follower milestones
-  shown as STORY events (e.g. "1,000 followers: Kevin moves out"), never as prizes for the viewer.
+  shown as STORY events (e.g. "1,000 followers: Chad moves out"), never as prizes for the viewer.
 - Keep it PG-13, no mean jokes about real groups, no self-harm, no drugs.
 - Variety: each episode must look different (new location/props/popups), never a copy-paste template.
 - Mark the arc: Day 1–10 hygiene/job hunt, Day 11–20 work and money, Day 21–30 apartment and social life.
@@ -57,18 +60,18 @@ Fonts: Anton (captions/titles), Archivo Black (UI), Comic Relief (handwritten no
 Captions: Anton 96px white with thick black stroke, current word yellow, at y≈1500 (safe zone).
 Keep important UI out of the right 130 px and bottom 300 px (platform buttons).
 Engine v2 (lib/engine.js) is the standard; episodes/samples/day1_shower is the quality reference.
-Kevin has his own voice (am_puck), Mom is af_heart, narrator am_michael.
+Chad has his own voice (am_puck), Mom is af_heart, narrator am_michael.
 
 ## Viral playbook (apply to EVERY episode; quality over speed)
 Hook (0–2 s, decides everything):
 - Open on the most extreme/funny frame, never on a slow intro. Big on-screen title with a number or
-  stakes ("DAY 3: KEVIN HAS $4 AND A JOB INTERVIEW IN 1 HOUR"). First spoken line <= 8 words.
-- Patterns that work: shocking number, "The chat made Kevin do THIS", consequence first then rewind,
+  stakes ("DAY 3: CHAD HAS $4 AND A JOB INTERVIEW IN 1 HOUR"). First spoken line <= 8 words.
+- Patterns that work: shocking number, "The chat made Chad do THIS", consequence first then rewind,
   a question the viewer must see answered.
 Retention:
 - Something changes on screen every 1.5–3 s (popup, zoom, shake, new stat, cut). No static moments.
 - Re-hook at ~40% ("But then...") and a visible ticking element (days left, progress bar).
-- Kevin's reactions are physical and readable without sound; captions always on.
+- Chad's reactions are physical and readable without sound; captions always on.
 Ending:
 - Cliffhanger + dilemma. Both options must be funny or tempting (never an obvious "right" answer).
 - Final frame can loop into the first frame when possible (seamless loop = rewatches).
@@ -89,7 +92,7 @@ Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards 
 ## Monetization roadmap (propose each step to Arnau when its trigger is reached)
 - Now: grow. 1 episode/day, 35–50 s.
 - 1,000 followers (any platform): propose a fictional in-story sponsor slot / first product placement offer
-  (must be disclosed as paid partnership on each platform), and a merch idea (Kevin stickers/hoodie).
+  (must be disclosed as paid partnership on each platform), and a merch idea (Chad stickers/hoodie).
 - YouTube: 1,000 subs + 10M Shorts views in 90 days -> YouTube Partner Program (Shorts ad revenue).
 - TikTok: 10,000 followers + 100k views/30 days -> Creator Rewards (videos must be > 1 minute): switch to 61–75 s.
 - Instagram: watch for Reels bonuses / subscriptions in the professional dashboard.
@@ -98,9 +101,9 @@ Length: 30–45 s now; 61–75 s once TikTok > 7,000 followers (Creator Rewards 
 Very similar series exist (e.g. an English one: "James has 30 days to fix his life before his high school
 reunion", with a days-left + glow-up % counter; also AI tools now sell this exact format). We must NOT look
 like a copy. Our signature, use it every episode:
-- Stakes are EVICTION, not a reunion/crush: mom sold the house, Kevin must move out. HUD says "MOVE-OUT METER",
+- Stakes are EVICTION, not a reunion/crush: mom sold the house, Chad must move out. HUD says "MOVE-OUT METER",
   never "glow-up".
-- Kevin knows the chat controls him and talks to it (4th wall): complains, begs, thanks, roasts the chat
+- Chad knows the chat controls him and talks to it (4th wall): complains, begs, thanks, roasts the chat
   ("Why do you hate me, chat?"). This is our comedic voice.
 - The bank = real follower count (unique mechanic).
 - "Option C" twist: about once a week, the funniest real comment suggestion becomes a surprise option C
@@ -109,27 +112,32 @@ like a copy. Our signature, use it every episode:
 Weekly competitor check (every Monday run): search for similar interactive/"comments decide"/"30 days" series
 (WebSearch, vidIQ outliers/trending if 0 credits). If something very similar appears, Arnau authorized you to decide
 how to differentiate and APPLY it directly (story angle, mechanic, visual identity, wording), then tell him in the
-morning message in one line what you changed and why. Keep Kevin, the channel name and the A/B voting core.
+morning message in one line what you changed and why. Keep Chad, the channel name and the A/B voting core.
 
 ## Places & cities (audience growth)
-- Kevin's hometown is concrete: Columbus, Ohio. Use real local flavor (generic drawings, no logos).
-- Apartment arc (about Days 12–25): the chat votes WHERE Kevin moves, always between two big US cities
+- Chad's hometown is concrete: Columbus, Ohio. Use real local flavor (generic drawings, no logos).
+- Apartment arc (about Days 12–25): the chat votes WHERE Chad moves, always between two big US cities
   (e.g. New York vs Miami, then Los Angeles vs Austin, Chicago vs Las Vegas...). Each city episode has local
   jokes, a recognizable skyline/landmark drawn generically, and city hashtags (#nyc #miami ...), so people
   from those cities comment and share. Job ideas can also be city-flavored.
 - Add new backgrounds for each city to lib/engine.js (BG.<city>) so they can be reused.
 ## Consistent covers (profile grid)
 - The first frame of every episode must look like a cover: DAY N/30 badge + big hook title (or the vote results
-  card) + Kevin, same layout every day, so the profile grid looks like a series.
+  card) + Chad, same layout every day, so the profile grid looks like a series.
 - Vote results card: show REAL counts (ca/cb) and the total "TIKTOK + INSTAGRAM + YOUTUBE · N VOTES".
 
 ## Pacing = viral (Arnau: "much more dynamic")
 - 28–38 s. Narrator speed 1.2, line gaps 0.10–0.15 s. No sentence longer than ~12 words.
 - A new shot every 2–3 s (aim 10–13 shots). Engine dynamic mode (default): punch-in zoom on every caption beat,
-  constant camera drift, automatic whip/zoom transitions with a white flash, Kevin bounce. Add ep.punches on the
+  constant camera drift, automatic whip/zoom transitions with a white flash, Chad bounce. Add ep.punches on the
   big words and ep.shakes on impacts.
 - Something pops on screen every ~1 s: stickers, chips, icons (E.fx.icon: money, fire, skull, cat, heart, house,
   clock, wifi), stats, bubbles, counters. Counters animate (hook count, followers, wallet).
 - Captions: 1–2 words, huge, numbers/money in green.
 - Change backgrounds often (street, bathroom, office, kitchen, cities later) instead of staying in the basement.
-- Cover/first frame: DAY badge + big animated hook title over Kevin; last shot = same framing as the first (loop).
+- Cover/first frame: DAY badge + big animated hook title over Chad; last shot = same framing as the first (loop).
+
+## Audio must tell the story on its own (Arnau)
+Everything important that appears on screen (stats, prices, purchases, vote results, goals, names, numbers)
+must ALSO be said by the narrator, so the episode is fully understandable just by listening. Time each overlay
+to the word that says it (E.wordTime).

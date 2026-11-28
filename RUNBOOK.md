@@ -20,13 +20,13 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 - Count comments that clearly vote A or B (e.g. "A", "a!!", "option B", "shower" = the option's text).
   One vote per user per platform. Write the totals into state.json history.
 - Zero votes or no access -> apply the honesty rule in the bible (do NOT claim the chat chose).
-- Tie -> pick the option that is better for the story; you may say "it was a tie, Kevin flipped a coin".
+- Tie -> pick the option that is better for the story; you may say "it was a tie, Chad flipped a coin".
 
 ## 1b. Trend scan (every day, 5 minutes max)
 - WebSearch for what is viral THIS week on TikTok/Reels/Shorts (memes, phrases, gestures, challenges, formats),
   e.g. queries "viral tiktok meme this week", "trending tiktok trend <month year>". Optionally vidIQ trend tools
   only if they cost 0 credits.
-- If one fits Kevin naturally, add ONE short reference (a line, a gesture, a sticker, a background gag) and its
+- If one fits Chad naturally, add ONE short reference (a line, a gesture, a sticker, a background gag) and its
   hashtag. Rules: family-friendly, still current (last ~2 weeks), no copyrighted music/characters/brands, no real
   people's likeness, never mock real tragedies. If nothing fits, skip it: a forced meme is worse than none.
 - Log it in state.json "trends_used" (date, trend, how it was used) and never repeat the same one within 10 days.
@@ -39,27 +39,28 @@ Never use shareNow / publish immediately. Everything must stay free (no paid AI 
 
 ## 3. Write and build the episode (apply the Viral playbook in story/bible.md; quality first)
 ENGINE v2 IS MANDATORY.
-References: episodes/ep000_v3 (CURRENT story/format/pacing, narrator only; copy its structure), episodes/ep000_v2 and episodes/samples/day1_shower (visual
-quality reference; it uses the old premise and Kevin's voice: do NOT reuse its Kevin voice lines, turn them into
+References: episodes/ep000_v4 (CURRENT, Chad), episodes/ep000_v3 ( story/format/pacing, narrator only; copy its structure), episodes/ep000_v2 and episodes/samples/day1_shower (visual
+quality reference; it uses the old premise and Chad's voice: do NOT reuse its Chad voice lines, turn them into
 bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' with items and savings).
-- script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Kevin's lines go in
+- script.json: NARRATOR ONLY for now (speaker "narrator"; "mom" allowed for a text read aloud). Chad's lines go in
   'bubble' overlays, at least one talking to the chat (4th wall).
   35–50 s total. Music style "bounce" (comedy) / "tension" (cliffhangers) / "triumph" (wins).
   Put sfx on every big moment (riser at 0, thud on hook, splash/boing/scratch/cash/ding/pop...).
-- scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Kevin
+- scene.html: window.EP with 7–10 shots (a new shot every 3–5 s, use trans 'whip' / 'zoom'), Chad
   expressions that change with the story (tired, shock, happy, angry, determined, gross, smug, sad), talk:'kevin'
   on his lines (lip-sync), outfits/props that show progress, overlays: dayBadge, hook (with count when there is
   a number), choice with follow:'DAY N+1' and followAt on the word 'follow' (FOLLOW CTA is mandatory: the last narration
-  line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'KEVIN CHOSE…' if there were no votes), stats with
+  line must say "Comment A or B, and follow so you don't miss day N+1."), vote (REAL percentages, or omit pa/pb and title 'CHAD CHOSE…' if there were no votes), stats with
   before->after, phone/note/bubble/comment cards, goal67 HUD (overlay 'goal67': followers / 67,000 + wallet at $10 per follower minus wallet_spent), choice with cta + feature:true.
   Add new backgrounds/props/expressions to lib/engine.js when the story needs them (keep them generic and reusable).
-- Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Kevin pose,
+- Say it AND show it: every stat/number/price/result on screen is also spoken by the narrator at that moment.
+- Seamless loop (whenever possible): design the LAST shot to match the FIRST frame (same background, Chad pose,
   framing and colors) so the video loops without a visible cut and viewers rewatch. Check it by comparing
   test frames at 0.2 s and at the end.
 - Featured comment: if a real comment is funny, show it with the 'comment' overlay (real @username, real text,
   only if appropriate). Never invent comments or usernames.
 - Preview: `python3 pipeline/build.py episodes/epNNN --test 0.6,3,6,9,12,15,18,21,24,27,30,33,36`; LOOK at every
-  test_*.jpg (Read tool). Fix: text overlapping text, UI covering Kevin's face, anything cut at the edges,
+  test_*.jpg (Read tool). Fix: text overlapping text, UI covering Chad's face, anything cut at the edges,
   empty/boring frames. Repeat until clean.
 - Full build: `python3 pipeline/build.py episodes/epNNN --reuse-voice` -> episodes/epNNN.mp4; check duration and
   3 frames from the final mp4.

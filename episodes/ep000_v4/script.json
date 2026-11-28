@@ -1,0 +1,183 @@
+{
+ "episode": 0,
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.2
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Chad needs sixty-seven thousand followers in thirty days...",
+   "gap": 0.12
+  },
+  {
+   "key": "hook2",
+   "text": "or he moves in with Aunt Linda.",
+   "gap": 0.15
+  },
+  {
+   "key": "intro",
+   "text": "Day zero. This is Chad. One thousand and sixty-seven days in Mom's basement.",
+   "gap": 0.12
+  },
+  {
+   "key": "sold",
+   "text": "Then Mom sold the house.",
+   "gap": 0.15
+  },
+  {
+   "key": "linda",
+   "text": "Aunt Linda has eleven cats... and no Wi-Fi.",
+   "gap": 0.15
+  },
+  {
+   "key": "deal",
+   "text": "So here's the deal: every follower gives Chad ten dollars.",
+   "gap": 0.12
+  },
+  {
+   "key": "vote",
+   "text": "You decide how he spends it. You decide what he does.",
+   "gap": 0.12
+  },
+  {
+   "key": "broke",
+   "text": "Right now he has zero dollars,",
+   "gap": 0.1
+  },
+  {
+   "key": "smell",
+   "text": "greasy hair, three hours of sleep... and he smells like a biohazard.",
+   "gap": 0.15
+  },
+  {
+   "key": "cta",
+   "text": "First move. A: take a shower. B: find a job. Comment A or B, and follow for day one."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 124
+ },
+ "music_gain": 0.25,
+ "sfx": [
+  {
+   "type": "riser",
+   "at": 0.0,
+   "dur": 0.6,
+   "gain": 0.35
+  },
+  {
+   "type": "thud",
+   "line": "hook",
+   "offset": 0.05
+  },
+  {
+   "type": "boing",
+   "word": "sixty",
+   "gain": 0.45
+  },
+  {
+   "type": "scratch",
+   "line": "hook2",
+   "offset": -0.05,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "intro",
+   "offset": -0.08
+  },
+  {
+   "type": "pop",
+   "word": "thousand",
+   "nth": 1
+  },
+  {
+   "type": "thud",
+   "word": "sold"
+  },
+  {
+   "type": "whoosh",
+   "line": "linda",
+   "offset": -0.08
+  },
+  {
+   "type": "pop",
+   "word": "eleven"
+  },
+  {
+   "type": "buzz",
+   "word": "wifi",
+   "gain": 0.6
+  },
+  {
+   "type": "whoosh",
+   "line": "deal",
+   "offset": -0.08
+  },
+  {
+   "type": "cash",
+   "word": "every"
+  },
+  {
+   "type": "cash",
+   "word": "ten"
+  },
+  {
+   "type": "pop",
+   "line": "vote",
+   "offset": 0.0
+  },
+  {
+   "type": "pop",
+   "word": "does"
+  },
+  {
+   "type": "thud",
+   "word": "zero",
+   "nth": 1
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "shower",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "find",
+   "freq": 1568
+  },
+  {
+   "type": "ding",
+   "word": "follow",
+   "freq": 1760,
+   "nth": 2
+  },
+  {
+   "type": "pop",
+   "word": "greasy"
+  },
+  {
+   "type": "pop",
+   "word": "three",
+   "nth": 0
+  },
+  {
+   "type": "buzz",
+   "word": "biohazard",
+   "gain": 0.5
+  }
+ ],
+ "choice": {
+  "A": "Take a shower",
+  "B": "Find a job"
+ }
+}
