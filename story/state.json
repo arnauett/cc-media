@@ -1,11 +1,11 @@
 {
   "series": "Chad the NPC - 30 days",
-  "last_episode": 0,
-  "day": 0,
-  "days_left": 30,
+  "last_episode": 1,
+  "day": 1,
+  "days_left": 29,
   "last_choice": {
-    "A": "Take a shower",
-    "B": "Find a job"
+    "A": "Fight the raccoon",
+    "B": "Make a deal"
   },
   "publish_time_local": "19:00 Europe/Madrid",
   "buffer": {
@@ -26,8 +26,25 @@
         "A": "Take a shower",
         "B": "Find a job"
       },
+      "result": "A: Take a shower",
+      "votes": {
+        "A": 7,
+        "B": 2,
+        "source": "YouTube 6/2 + Instagram 1/0 (05:10 count; TikTok not counted)"
+      }
+    },
+    {
+      "episode": 1,
+      "day": 1,
+      "file": "episodes/ep001.mp4",
+      "summary": "Chad finds out he's an NPC inside a game; goal 1,000,000 aura by Day 30. The chat chose the shower (A 7 / B 2), but NPCs can't take clothes off, so he showered in his hoodie: -500 aura. Chaos Wheel: a raccoon boss steals his phone.",
+      "choice": {
+        "A": "Fight the raccoon",
+        "B": "Make a deal"
+      },
+      "votes": null,
       "result": null,
-      "votes": null
+      "built_from": "episodes/ep001_A (prebuilt)"
     }
   ],
   "trends_used": [],
@@ -105,14 +122,13 @@
     }
   },
   "concept": "v4 NPC (see bible)",
-  "aura_story": 0,
+  "aura_story": -500,
   "level": 1,
   "hp": 3,
-  "events_used": [],
-  "prebuilt": {
-    "episode": 1,
-    "A": "episodes/ep001_A",
-    "B": "episodes/ep001_B",
-    "note": "Day 1 was prebuilt on 28 Nov in both variants. Pick the winner, set VOTES/FOLLOWERS/TOP_COMMENT at the top of its scene.html, rebuild with --reuse-voice, copy to episodes/ep001.mp4. After the vote payoff aura_story = -500. Next choice: A Fight the raccoon / B Make a deal. Event used: raccoon boss (steals Chad's phone)."
-  }
+  "events_used": [
+    {
+      "day": 1,
+      "event": "raccoon boss (steals Chad's phone)"
+    }
+  ]
 }
