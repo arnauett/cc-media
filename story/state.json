@@ -44,7 +44,13 @@
       },
       "votes": null,
       "result": null,
-      "built_from": "episodes/ep001_A (prebuilt)"
+      "built_from": "episodes/ep001_A (prebuilt)",
+      "buffer_posts": {
+        "tiktok": "6b0bac165d4376bde303afc4",
+        "instagram": "6b0bac175e276ead9ffd7ede",
+        "youtube": "6b0bac176deb644351053e5f",
+        "dueAt": "2026-11-29T19:00:00+01:00"
+      }
     }
   ],
   "trends_used": [],
