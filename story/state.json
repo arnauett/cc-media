@@ -85,7 +85,25 @@
       "done": false
     }
   ],
-  "vote_counts": {},
+  "vote_counts": {
+    "0": {
+      "youtube": {
+        "A": 6,
+        "B": 2
+      },
+      "instagram": {
+        "A": 1,
+        "B": 0
+      },
+      "counted_at": "2026-11-29T05:14:42+01:00",
+      "detail": "YouTube: typed A 2, typed B 1, old seed-comment likes A 4 / B 1. Instagram: no typed votes, seed-comment likes A 1 / B 0. TikTok not counted.",
+      "top_comments": [
+        "Take a shower before getting a job",
+        "Capital a",
+        "67 is not funny"
+      ]
+    }
+  },
   "concept": "v4 NPC (see bible)",
   "aura_story": 0,
   "level": 1,
