@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 1 } }, extra);
+const tCyber = S('cyber'), tB1 = S('buy1'), tB2 = S('buy2'), tB3 = S('buy3'), tBill = S('bill'), tCta = S('cta');
+
+// generic shop UI on a big phone (no real brand)
+const ICON = {
+  cutter: `<circle cx="0" cy="-20" r="95" fill="#d9dde3" stroke="#555" stroke-width="10"/><circle cx="0" cy="-20" r="22" fill="#555"/><rect x="-26" y="60" width="52" height="170" rx="20" fill="#c8202c"/>`,
+  tramp: `<ellipse cx="0" cy="-10" rx="190" ry="60" fill="#111" stroke="#3be7ff" stroke-width="14"/><path d="M-160 20 l-30 150 M160 20 l30 150 M-60 45 l-10 140 M60 45 l10 140" stroke="#888" stroke-width="16" stroke-linecap="round"/>`,
+  hat: `<rect x="-130" y="70" width="260" height="34" rx="12" fill="#111"/><rect x="-80" y="-110" width="160" height="186" rx="12" fill="#111"/><rect x="-80" y="20" width="160" height="30" fill="#c8202c"/>`,
+};
+const shop = (t, from, to, icon, name, price, buyAt, qty) => {
+  if (t < from || t > to + 0.15) return '';
+  const k = E.easeOut(E.cl((t - from) / 0.22)), y = (1 - k) * 600 + (t > to ? (t - to) / 0.15 * -1400 : 0);
+  const pressed = t > buyAt && t < buyAt + 0.18, done = t > buyAt + 0.1, sk = E.back(E.cl((t - buyAt - 0.1) / 0.25));
+  const q = qty ? Math.min(qty, Math.round(1 + (qty - 1) * E.easeOut(E.cl((t - buyAt) / 0.7)))) : 0;
+  return `<g transform="translate(0 ${y})" filter="url(#sh)">
+    <rect x="140" y="380" width="800" height="1180" rx="70" fill="#111" stroke="#333" stroke-width="10"/><rect x="170" y="440" width="740" height="1070" rx="36" fill="#fff"/>
+    <rect x="170" y="440" width="740" height="120" rx="36" fill="#ff7a1a"/><rect x="170" y="520" width="740" height="40" fill="#ff7a1a"/>
+    <text x="540" y="520" text-anchor="middle" font-family="Luckiest Guy" font-size="64" fill="#fff">MEGA SALE</text>
+    <rect x="200" y="590" width="300" height="56" rx="28" fill="#ff2d55"/><text x="350" y="630" text-anchor="middle" font-family="Anton" font-size="34" fill="#fff">CYBER MONDAY</text>
+    <g transform="translate(540 870)">${ICON[icon]}</g>
+    <text x="540" y="1150" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#111">${name}</text>
+    <text x="540" y="1230" text-anchor="middle" font-family="Anton" font-size="70" fill="#17a84d">${price}</text>
+    <g transform="translate(540 1380) scale(${pressed ? 0.9 : 1})"><rect x="-300" y="-70" width="600" height="140" rx="70" fill="${done ? '#17a84d' : '#ffd23f'}" stroke="#111" stroke-width="8"/><text x="0" y="24" text-anchor="middle" font-family="Anton" font-size="66" fill="#111">${done ? 'ORDERED!' : 'BUY NOW'}</text></g>
+    ${qty ? `<text x="800" y="800" text-anchor="middle" font-family="Luckiest Guy" font-size="150" fill="#ffe14a" stroke="#000" stroke-width="16" paint-order="stroke" transform="rotate(12 800 800)">x${q}</text>` : ''}
+  </g>
+  ${t > buyAt - 0.35 ? `<g transform="translate(${700 - 140 * E.easeOut(E.cl((t - buyAt + 0.35) / 0.3))} ${1560 - 120 * E.easeOut(E.cl((t - buyAt + 0.35) / 0.3)) + y})"><ellipse cx="0" cy="0" rx="70" ry="90" fill="#2b2b33"/><ellipse cx="-30" cy="-70" rx="22" ry="26" fill="#2b2b33"/><ellipse cx="10" cy="-84" rx="22" ry="26" fill="#2b2b33"/><ellipse cx="46" cy="-66" rx="20" ry="24" fill="#2b2b33"/></g>` : ''}
+  ${done && t < to ? `<g transform="translate(540 760) rotate(-12) scale(${sk})"><rect x="-260" y="-70" width="520" height="140" rx="12" fill="none" stroke="#ff2d55" stroke-width="14"/><text x="0" y="30" text-anchor="middle" font-family="Anton" font-size="90" fill="#ff2d55">SOLD!</text></g>` : ''}`;
+};
+const boxes = (n) => [...Array(n)].map((_, i) => { const x = 80 + (i % 5) * 190, y = 1500 - Math.floor(i / 5) * 120; return `<g filter="url(#sh)"><rect x="${x}" y="${y}" width="180" height="120" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5"/><rect x="${x + 70}" y="${y}" width="40" height="120" fill="#c08850"/></g>`; }).join('');
+
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [0.0, tCyber, tBill],
+  shots: [
+    { from: 0, to: tCyber, bg: 'basement', trans: 'glitch', cam: { zoom: [1.3, 1.2], cy: 1050 }, extra: (t) => E.raccoon(560, 1700, 1.3, t, { phone: true, expr: 'evil' }) },
+    { from: tCyber, to: tB1, bg: 'void', trans: 'zoom', cam: { zoom: [1.0, 1.1], cy: 1000 }, extra: (t) => E.raccoon(540, 1700, 1.1, t, { phone: true, expr: 'evil' }) + E.fx.pixels(540, 900, t, W('monday')) },
+    { from: tB1, to: tBill, bg: 'void', dim: 0.35, cam: { zoom: [1.0, 1.0] } },
+    { from: tBill, to: tCta, bg: 'basement', trans: 'whip', cam: { zoom: [1.05, 1.15], cy: 1100 }, kevin: chad('shock', { arms: 'up', x: 540, s: 0.8, y: 1760 }), extra: (t) => boxes(Math.min(15, Math.floor((t - tBill) * 12) + 3)) },
+    { from: tCta, to: T + 1, bg: 'basement', cam: { zoom: [1.2, 1.25], cy: 1050 }, kevin: chad((t) => t > W('follow') ? 'smug' : 'sad', { x: 300, s: 0.7, y: 1760 }),
+      extra: (t) => { const j = Math.abs(Math.sin((t - tCta) * 5)) * -260; return `<g filter="url(#sh)"><ellipse cx="770" cy="1330" rx="200" ry="55" fill="#111" stroke="#3be7ff" stroke-width="12"/><path d="M610 1350 l-25 170 M930 1350 l25 170" stroke="#888" stroke-width="14"/></g>` + E.raccoon(770, 1320 + j, 0.75, t, { hat: true, expr: 'happy' }); } },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'BONUS' },
+    { type: 'bigTitle', from: 0.02, to: tCyber - 0.05, y: 330, size: 120, lines: ["THE RACCOON HAS", "CHAD'S PHONE"], colors: ['#fff', '#ffe14a'], glitch: true },
+    { type: 'bigTitle', from: tCyber, to: tB1 - 0.05, y: 420, size: 170, lines: ['CYBER', 'MONDAY'], colors: ['#3be7ff', '#ff3df2'], glitch: true, stagger: 0.12 },
+    { type: 'custom', from: tB1, to: tBill, draw: (t) => shop(t, tB1, tB2 - 0.02, 'cutter', 'PIZZA CUTTER', '$9.99', W('cutters') - 0.1, 47) + shop(t, tB2, tB3 - 0.02, 'tramp', 'TRAMPOLINE', '$399', W('trampoline') + 0.15) + shop(t, tB3, tBill - 0.02, 'hat', 'TINY HAT', '$89', W('hat') + 0.05) },
+    { type: 'custom', from: tBill, to: tCta - 0.02, draw: (t, lt) => `<g transform="translate(540 560) rotate(-4) scale(${E.back(E.cl(lt / 0.3))})" filter="url(#sh)"><rect x="-330" y="-200" width="660" height="400" fill="#fff"/><text x="0" y="-110" text-anchor="middle" font-family="Anton" font-size="56" fill="#111">RECEIPT</text><text x="-280" y="-30" font-family="Archivo Black" font-size="38" fill="#111">47 PIZZA CUTTERS</text><text x="-280" y="25" font-family="Archivo Black" font-size="38" fill="#111">TRAMPOLINE · TINY HAT</text><text x="0" y="150" text-anchor="middle" font-family="Anton" font-size="96" fill="#ff2d55">TOTAL $2,000</text></g>` },
+    { type: 'stat', from: tCta, to: W('follow') - 0.05, x: 540, y: 520, label: "CHAD'S MONEY", value: '$2,000', after: '$0', change: W('zero'), w: 760 },
+    { type: 'follow', from: W('follow') - 0.1, to: T + 5, next: 'DAY 3', y: 1700 },
+  ],
+  punches: [W('monday'), W('total'), W('zero')],
+  shakes: [{ t: W('monday'), d: 0.3, a: 14 }, { t: W('card'), d: 0.35, a: 14 }],
+  fx: [
+    (t) => E.fx.icon('money', 200, 1650, t, W('cutters'), 0.9) + E.fx.icon('money', 880, 1650, t, W('trampoline') + 0.2, 0.9) + E.fx.icon('money', 200, 1650, t, W('hat') + 0.1, 0.9),
+    (t) => E.fx.icon('skull', 860, 1100, t, W('card') + 0.05, 1.1) + E.fx.icon('fire', 200, 1100, t, W('card') + 0.2),
+    (t) => E.fx.confetti(t, W('follow'), 30),
+  ],
+  captions: { y: 1680, hideAfter: W('follow') - 0.1, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

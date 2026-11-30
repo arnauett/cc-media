@@ -1,0 +1,32 @@
+{
+ "episode": "x001",
+ "voices": {"narrator": "am_michael"},
+ "speeds": {"narrator": 1.28},
+ "lines": [
+  {"key": "hook", "text": "The raccoon had Chad's phone for one whole day.", "gap": 0.1},
+  {"key": "cyber", "text": "And it was Cyber Monday.", "gap": 0.14},
+  {"key": "buy1", "text": "Forty-seven pizza cutters.", "gap": 0.12},
+  {"key": "buy2", "text": "A trampoline.", "gap": 0.12},
+  {"key": "buy3", "text": "A tiny hat... for himself.", "gap": 0.14},
+  {"key": "bill", "text": "Total: two thousand dollars. On Chad's card.", "gap": 0.14},
+  {"key": "cta", "text": "Chad has zero dollars. Follow for day three."}
+ ],
+ "music": {"style": "chip", "bpm": 140},
+ "music_gain": 0.2,
+ "sfx": [
+  {"type": "glitch", "at": 0.0, "dur": 0.4, "gain": 0.45},
+  {"type": "scratch", "word": "raccoon", "gain": 0.4},
+  {"type": "riser", "line": "cyber", "dur": 0.7, "gain": 0.3},
+  {"type": "thud", "word": "monday"},
+  {"type": "cash", "word": "cutters"},
+  {"type": "pop", "word": "forty"},
+  {"type": "cash", "word": "trampoline"},
+  {"type": "boing", "word": "trampoline", "offset": 0.3, "gain": 0.4},
+  {"type": "cash", "word": "hat"},
+  {"type": "ding", "word": "himself", "freq": 1568},
+  {"type": "error", "word": "total", "gain": 0.45},
+  {"type": "buzz", "word": "card", "gain": 0.55},
+  {"type": "boing", "line": "cta", "gain": 0.35},
+  {"type": "coin", "word": "follow", "gain": 0.5}
+ ]
+}
