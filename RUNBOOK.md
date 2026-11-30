@@ -96,6 +96,14 @@ the internet controls him." + today's dilemma in one line + "A: ... B: ..." + "C
 you say." Must be understandable with zero context; badge 'VOTE NOW'; no follow-for-day text. Schedule it on the 3
 channels at 23:00 Europe/Madrid the same day (YouTube type short). Send it to Arnau together with the episode.
 
+## 5c. SUNDAY LONG-FORM COMPILATION (YouTube only, approved 30 Nov)
+On Sundays (Europe/Madrid), after the episode + booster: `python3 pipeline/compile.py <first> <last>` with the last
+7 published episodes (first one: Sunday 6 Dec = days 1-7; then 8-14, 15-21, 22-28). Check 3 frames, push
+episodes/comp_XX-YY.mp4, and schedule ONE YouTube post (metadata.youtube.type "regularVideo", categoryId "1",
+madeForKids false) at 21:00 Europe/Madrid with title "Chad the NPC: The Full Story (Days X-Y) | The Internet Controls
+Him" and a description with the story so far + "New episode every day as a Short. Comment A or B". Send it to Arnau
+with the daily message ("Recopilatorio semanal en YouTube a las 21:00").
+
 ## 6. Update state and notify
 - Update story/state.json (last_episode, day, days_left, last_choice, aura_story, level, hp, events_used, history with
   summary, choice, votes, result) and push.

@@ -23,6 +23,14 @@ something trending in the US that day or week: a viral meme, a viral non-politic
 Christmas, Super Bowl...), a trending sound/format. Find it in step 1b (trend scan) with WebSearch. Never politics,
 tragedies, real private people or real brands/characters; generic versions only (e.g. "a famous pop star" not a name).
 Log it in state.json trends_used.
+STORY ARC v4.1 (Arnau approved 30 Nov: "make the story more interesting", episodes stay 22-30 s):
+- RIVAL: BRAD, a shiny "main-character-wannabe" NPC (tall, perfect hair, sunglasses, says "Brad things").
+  Introduce him by Day 4-5; he steals Chad's aura moments; recurring antagonist; chat can choose to fight/befriend him.
+- MYSTERY: who coded the game? Drop one clue per episode from Day 3 (a glitched message "DEV_NOTE: ...", a strange
+  symbol, a hidden door in the basement). Reveal pieces on Days 7, 14, 21; final reveal Day 30.
+- SIDEKICK: the raccoon ("Rocco" once the chat names him / at 67 followers he becomes Chad's pet) comes and goes.
+- WEEK FINALES: Days 7, 14, 21 end with a big cliffhanger (boss fight, map change to a new city, Brad wins a round).
+- Keep callbacks: earlier choices have consequences later (e.g. the hoodie is still wet, 47 pizza cutters).
 GAME UI kit (lib/game.js): BG 'void' (neon game grid), gameHud (LV, hearts, AURA, goal bar), auraPop, quest,
 dialog (RPG typewriter box), wheel, bigTitle, voteBar, banner; E.raccoon(), E.boss(), E.npcMark(), E.nameTag(),
 E.fx.pixels(); engine trans 'glitch' and ep.glitches. SFX: glitch, coin, levelup, error, ticks. Music style 'chip'.
