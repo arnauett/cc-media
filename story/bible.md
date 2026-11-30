@@ -18,6 +18,11 @@ EVERY EPISODE (22-30 s, narrator only, engine + lib/game.js):
     random city (city arc), speedrun, rival NPC "Brad". Recurring characters can come back (the raccoon).
  4. Cliffhanger + A/B choice (overlay choice with follow:'DAY N+1') + narrator "Comment A or B, and follow for day N+1."
  5. Last shot = same framing/background as the first (loop).
+CURRENT EVENTS INSIDE THE STORY (Arnau approved 30 Nov): every day the Chaos Wheel event (or a gag) must be tied to
+something trending in the US that day or week: a viral meme, a viral non-political news story, a date (Black Friday,
+Christmas, Super Bowl...), a trending sound/format. Find it in step 1b (trend scan) with WebSearch. Never politics,
+tragedies, real private people or real brands/characters; generic versions only (e.g. "a famous pop star" not a name).
+Log it in state.json trends_used.
 GAME UI kit (lib/game.js): BG 'void' (neon game grid), gameHud (LV, hearts, AURA, goal bar), auraPop, quest,
 dialog (RPG typewriter box), wheel, bigTitle, voteBar, banner; E.raccoon(), E.boss(), E.npcMark(), E.nameTag(),
 E.fx.pixels(); engine trans 'glitch' and ep.glitches. SFX: glitch, coin, levelup, error, ticks. Music style 'chip'.
