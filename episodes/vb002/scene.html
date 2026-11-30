@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 1 } }, extra);
+const tSetup = S('setup'), tQ = S('q'), tCta = S('cta');
+const pizzaHeld = (t) => E.prop.pizza(0, -120, 0.62, 0);
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [0.0, W('npc'), tSetup],
+  shots: [
+    { from: 0, to: W('internet'), bg: 'void', trans: 'glitch', cam: { zoom: [1.2, 1.1], cy: 1000 }, kevin: chad('shock', { arms: 'up', s: 0.85, y: 1720 }), extra: (t) => E.nameTag(540, 600, 'CHAD', 'NPC', 1.6) },
+    { from: W('internet'), to: tSetup, bg: 'void', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 }, kevin: chad('determined', { arms: 'controller', s: 0.8, y: 1720 }) },
+    { from: tSetup, to: tQ, bg: 'basement', trans: 'whip', cam: { zoom: [1.1, 1.2], cy: 1100 }, kevin: chad('shock', { x: 290, s: 0.72, y: 1760 }),
+      extra: (t) => E.raccoon(790, 1720, 1.05, t, { expr: 'happy', flip: true, hold: pizzaHeld(t) }) },
+    { from: tQ, to: T + 1, bg: 'basement', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.15, kevin: chad((t) => t > W('eat') ? 'smug' : 'happy', { x: 290, s: 0.62, y: 1400 }),
+      extra: (t) => `<g filter="url(#sh)"><rect x="660" y="1010" width="320" height="70" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5"/><rect x="680" y="945" width="290" height="66" rx="6" fill="#e6b47a" stroke="#7a5230" stroke-width="5"/></g>` + E.raccoon(820, 945, 0.72, t, { expr: 'happy', flip: true, hold: pizzaHeld(t) }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'VOTE NOW' },
+    { type: 'bigTitle', from: W('internet') - 0.05, to: tSetup - 0.05, y: 380, size: 130, lines: ['THE INTERNET', 'CONTROLS HIM'], colors: ['#fff', '#ff3df2'], glitch: true },
+    { type: 'bigTitle', from: tSetup, to: tQ - 0.05, y: 360, size: 140, lines: ['1 FREE PIZZA', '1 RACCOON'], colors: ['#ffe14a', '#fff'], stagger: 0.5 },
+    { type: 'choice', from: tQ, to: T + 5, a: 'Share the pizza', b: 'Eat it all', hiA: W('share'), hiB: W('eat'), cta: W('comment'), feature: false },
+    { type: 'banner', from: W('tomorrow'), to: T + 5, y: 1700, text: 'CHAD OBEYS THE CHAT', size: 40, color: '#3ee07a' },
+  ],
+  punches: [W('npc'), W('pizza'), W('share'), W('eat')],
+  shakes: [{ t: W('npc'), d: 0.3, a: 12 }],
+  fx: [
+    (t) => E.fx.pixels(540, 800, t, W('npc')),
+    (t) => E.fx.confetti(t, W('comment'), 30),
+  ],
+  captions: { y: 1600, hideAfter: W('comment') - 0.1, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
