@@ -26,6 +26,16 @@ HP (hearts): lose one on big fails, regain with wins; 0 hearts = "GAME OVER?" cl
 Episodes are pure comedy + game logic; trend references welcome (aura farming, NPC memes, 6-7 hands gag still ok).
 Unlock ladder still applies (state.json unlocks), re-themed as game unlocks.
 
+## Clarity rule (Arnau, 2026-11-30): "que tenga sentido y que se entienda"
+Comedy and chaos are welcome, but every episode must make sense to someone who sees it for the first time.
+- One clear cause -> effect chain: vote -> what Chad does -> why it goes wrong (NPC logic, stated in one plain line) -> the event -> why that leads to the A/B choice.
+- Chaos Wheel events must CONNECT to the current situation (they change the problem Chad already has), never a random non-sequitur.
+  If the event needs more than one sentence to explain, pick another one.
+- Max ONE new element per episode (new character, prop or rule). Recurring things (the raccoon, aura, hearts) get a 2-3 word reminder.
+- Every gag must be readable from what is on screen + what the narrator says. No inside jokes that need the previous episode.
+- The A/B choice must follow logically from the last scene, and both options must be clear actions.
+- Self-check before building: write the episode as ONE sentence with "because"/"so". If it doesn't read naturally, simplify the script.
+
 ## NAME + NUMBERS (2026-11-28): the character is CHAD (not Kevin: another account uses Kevin). He spent 1,067 days
 in the basement (not 712). Engine function names still say kevin(); only on-screen/spoken text says Chad.
 
