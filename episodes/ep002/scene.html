@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+/* ===== values the run sets before the final build ===== */
+const VOTES = {ca: 2, cb: 0};        // Day 1 votes, all counted platforms (YouTube 2/0, Instagram 0/0)
+const FOLLOWERS = 0;                 // real total followers (3 platforms), unknown -> last known
+const TOP_COMMENT = 'A we need to see him throw hands'; // real YouTube comment (Day 1)
+/* =============================================================== */
+const E = ENGINE, S = E.lineStart, W = E.wordTime, END = E.lineEnd;
+const T = TL.total;
+const AURA0 = -500 + FOLLOWERS * 100, AURA1 = AURA0 - 300, AURA2 = AURA1 + 200;
+const greasy = { greasy: 1 };
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: greasy }, extra);
+
+const tVote = S('vote'), tPay = S('pay'), tPay2 = S('pay2'), tHit = S('hit'), tWheel = S('wheel'), tEvent = S('event'), tShy = S('shy'), tUnlock = S('unlock'), tCta = S('cta');
+const tMinusH = W('minus', 0), tMinusA = W('minus', 1), tPlus = W('plus'), tFree = W('free'), tCam = W('camera');
+const tDrop = W('dropped') - 0.35;
+const wheelItems = ['FREE PIZZA', 'EX TEXTS', 'PIGEON GANG', 'GLITCH', 'LOTTERY', 'MOM CALLS', 'DANCE OFF', 'TAXES'];
+const boxes = `<g filter="url(#sh)"><rect x="660" y="1010" width="320" height="70" rx="6" fill="#d9a066" stroke="#7a5230" stroke-width="5"/><rect x="680" y="945" width="290" height="66" rx="6" fill="#e6b47a" stroke="#7a5230" stroke-width="5"/></g>`;
+const pizzaHeld = (t) => E.prop.pizza(0, -120, 0.62, 0);
+
+window.EP = {
+  day: 2, dynamic: true, punchEvery: 1,
+  glitches: [0.0, 0.18, tWheel, tFree],
+  shots: [
+    // cold open = same framing as the last shot (loop)
+    { from: 0, to: tVote, bg: 'basement', trans: 'glitch', cam: { zoom: [1.0, 1.06], cy: 960 }, kevin: chad('angry', { arms: 'up', x: 290, s: 0.62, y: 1400 }),
+      extra: (t) => boxes + E.raccoon(820, 945, 0.72, t, { phone: true, expr: 'evil', flip: true }) + E.npcMark(820, 610, t, '!', '#ff2d55') },
+    { from: tVote, to: tPay, bg: 'void', trans: 'whip', dim: 0.3, cam: { zoom: [1.0, 1.04] }, kevin: chad('smug', { arms: 'controller', s: 0.6, y: 1800 }) },
+    { from: tPay, to: tPay2, bg: 'basement', trans: 'zoom', cam: { zoom: [1.05, 1.12], cy: 1150 }, kevin: chad('determined', { arms: 'hips', x: 330, s: 0.7, y: 1760 }),
+      extra: (t) => E.raccoon(800, 1720, 1.0, t, { phone: true, expr: 'evil', flip: true }) },
+    { from: tPay2, to: tHit, bg: 'basement', cam: { zoom: [1.15, 1.25], cy: 1100 }, kevin: chad('happy', { arms: 'up', x: 380, s: 0.8, y: 1760 }),
+      extra: (t) => E.raccoon(900, 1720, 0.85, t, { phone: true, expr: 'evil', flip: true }) },
+    { from: tHit, to: tWheel, bg: 'basement', trans: 'whip', cam: { zoom: [1.1, 1.0], cy: 1100 }, kevin: chad((t) => t > tMinusH ? 'sad' : 'shock', { x: 250, s: 0.62, y: 1760, tilt: -8 }),
+      extra: (t) => E.raccoon(720, 1760, 1.35, t, { phone: true, expr: 'evil', flip: true }) },
+    { from: tWheel, to: tDrop, bg: 'void', trans: 'glitch', dim: 0.35, cam: { zoom: [1.0, 1.0] } },
+    { from: tDrop, to: tShy, bg: 'basement', trans: 'whip', cam: { zoom: [1.05, 1.12], cy: 1100 }, kevin: chad('happy', { arms: 'phone', x: 300, s: 0.7, y: 1760 }),
+      extra: (t) => E.raccoon(790, 1720, 1.05, t, { expr: 'happy', flip: true, hold: pizzaHeld(t) }) },
+    { from: tShy, to: tUnlock, bg: 'basement', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => E.raccoon(540, 1820, 1.55, t, { expr: 'happy', shy: t < tCam, dance: t >= tCam, hold: pizzaHeld(t) }) },
+    { from: tUnlock, to: tCta, bg: 'void', trans: 'whip', dim: 0.2, cam: { zoom: [1.0, 1.05], cy: 1000 }, kevin: chad('shock', { x: 330, s: 0.68, y: 1760 }),
+      extra: (t) => E.raccoon(800, 1720, 0.95, t, { expr: 'happy', flip: true, hold: pizzaHeld(t) }) + E.npcMark(800, 1180, t, '?', '#3be7ff') },
+    { from: tCta, to: T + 1, bg: 'basement', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.15, kevin: chad((t) => t > W('follow') ? 'smug' : 'determined', { arms: (t) => t > W('eat') ? 'hips' : 'up', x: 290, s: 0.62, y: 1400 }),
+      extra: (t) => boxes + E.raccoon(820, 945, 0.72, t, { expr: 'happy', flip: true, hold: pizzaHeld(t) }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 2/30' },
+    { type: 'bigTitle', from: 0.02, to: tVote - 0.05, y: 300, size: 132, lines: ['CHAD VS', 'RACCOON BOSS'], colors: ['#fff', '#ff3df2'], glitch: true },
+    { type: 'gameHud', from: tVote + 0.1, to: T + 5, level: 1, hp: 3, aura: AURA0, hpSteps: [{ t: tMinusH, hp: 2 }], auraSteps: [{ t: tMinusA, to: AURA1 }, { t: tPlus, to: AURA2 }] },
+    { type: 'voteBar', from: tVote + 0.05, to: tPay - 0.05, y: 470, a: 'Fight the raccoon', b: 'Make a deal', winner: 'A', ca: VOTES.ca, cb: VOTES.cb },
+    TOP_COMMENT ? { type: 'comment', from: W('fight') + 0.1, to: tPay - 0.05, y: 870, user: 'viewer', text: TOP_COMMENT, tag: 'FROM THE CHAT' } : null,
+    { type: 'battleMenu', from: tPay + 0.05, to: tPay2 - 0.05, y: 430, title: 'BOSS FIGHT', items: ['FIGHT', 'ITEMS', 'RUN', 'CRY'], sel: 0, selAt: W('one'), note: 'ATTACKS KNOWN: 1' },
+    { type: 'bubble', from: tPay2, to: W('zero', 1) + 0.2, x: 700, y: 560, text: 'NICE WEATHER TODAY.', tail: 'left' },
+    { type: 'dialog', from: W('zero', 1) - 0.15, to: tHit - 0.05, y: 430, name: 'BATTLE', text: 'CHAD USED "NICE WEATHER". 0 DAMAGE.', cps: 40 },
+    { type: 'sticker', from: W('zero', 1), to: tHit - 0.05, x: 800, y: 900, text: '0 DMG', size: 110, rot: 8, color: '#ff3b3b' },
+    { type: 'sticker', from: W('hit'), to: tMinusH - 0.05, x: 560, y: 820, text: 'POW!', size: 150, rot: -8, color: '#ffe14a' },
+    { type: 'banner', from: tMinusH, to: tMinusA - 0.05, y: 760, text: '-1 HEART', size: 54, color: '#ff2d55' },
+    { type: 'auraPop', from: tMinusA, to: tWheel - 0.05, amount: -300, x: 540, y: 760 },
+    { type: 'bubble', from: tMinusA + 0.15, to: tWheel - 0.05, x: 560, y: 975, text: 'CHAT, WHY DO I HAVE ONE MOVE?!', tail: 'left' },
+    { type: 'wheel', from: tWheel, to: tDrop - 0.02, spinAt: tWheel + 0.1, spinDur: Math.max(1.4, tFree - tWheel - 0.1), items: wheelItems, land: 0, result: 'FREE PIZZA!', cy: 1000, r: 360 },
+    { type: 'bubble', from: tDrop + 0.1, to: tPlus - 0.05, x: 330, y: 560, text: 'MY PHONE!!', tail: 'left' },
+    { type: 'auraPop', from: tPlus, to: tShy - 0.05, amount: 200, x: 540, y: 700 },
+    { type: 'sticker', from: W('leave'), to: tCam - 0.05, x: 540, y: 620, text: "HE WON'T LEAVE", size: 100, rot: -5, color: '#ff3b3b' },
+    { type: 'sticker', from: tCam, to: tUnlock - 0.05, x: 540, y: 620, text: 'CAMERA SHY', size: 120, rot: -6, color: '#ff4fb3' },
+    { type: 'unlock', from: tUnlock + 0.05, to: tCta - 0.05, y: 470, at: 67, text: 'CHAD GETS A PET' },
+    { type: 'bubble', from: W('pet') + 0.05, to: tCta - 0.05, x: 330, y: 760, text: "CHAT... DON'T YOU DARE.", tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Share the pizza', b: 'Eat it all', hiA: W('share'), hiB: W('eat'), cta: W('comment'), feature: true, follow: 'DAY 3', followAt: W('follow') },
+  ].filter(Boolean),
+  punches: [W('boss'), W('zero', 1), W('hit'), tFree],
+  shakes: [{ t: 0.05, d: 0.35, a: 16 }, { t: W('hit'), d: 0.4, a: 18 }, { t: tMinusA, d: 0.3, a: 12 }, { t: tFree, d: 0.3, a: 12 }],
+  fx: [
+    (t) => E.fx.pixels(540, 700, t, 0.05) + E.fx.burst(820, 800, t, 0.1, '#ff2d55', 14),
+    (t) => E.fx.icon('fire', 900, 1300, t, W('fight') + 0.1, 1.0),
+    (t) => E.fx.icon('skull', 840, 1150, t, W('zero', 1) + 0.15, 1.0),
+    (t) => E.fx.burst(560, 900, t, W('hit') - 0.05, '#ffe14a', 16),
+    (t) => E.fx.icon('skull', 880, 1100, t, tMinusA + 0.1, 1.0),
+    (t) => E.fx.burst(540, 1000, t, tFree - 0.05, '#ff3df2', 16) + E.fx.confetti(t, tFree, 30),
+    (t) => E.fx.icon('money', 140, 1500, t, tPlus + 0.05, 0.9) + E.fx.icon('heart', 860, 1150, t, tPlus + 0.2, 0.9),
+    (t) => [0, 1, 2].map(i => E.fx.icon('heart', 250 + i * 290, 1150 + (i % 2) * 80, t, tCam + 0.1 + i * 0.12, 0.8)).join(''),
+    (t) => E.fx.confetti(t, W('pet'), 25),
+    (t) => E.fx.icon('fire', 110, 1700, t, W('follow') + 0.6) + E.fx.icon('heart', 970, 1700, t, W('follow') + 0.8),
+  ],
+  captions: { y: 1600, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

@@ -1,11 +1,11 @@
 {
   "series": "Chad the NPC - 30 days",
-  "last_episode": 1,
-  "day": 1,
-  "days_left": 29,
+  "last_episode": 2,
+  "day": 2,
+  "days_left": 28,
   "last_choice": {
-    "A": "Fight the raccoon",
-    "B": "Make a deal"
+    "A": "Share the pizza",
+    "B": "Eat it all"
   },
   "publish_time_local": "19:00 Europe/Madrid",
   "buffer": {
@@ -42,8 +42,12 @@
         "A": "Fight the raccoon",
         "B": "Make a deal"
       },
-      "votes": null,
-      "result": null,
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:13 count; TikTok not counted)"
+      },
+      "result": "A: Fight the raccoon",
       "built_from": "episodes/ep001_A (prebuilt)",
       "buffer_posts": {
         "tiktok": "6b0bac165d4376bde303afc4",
@@ -51,9 +55,27 @@
         "youtube": "6b0bac176deb644351053e5f",
         "dueAt": "2026-11-29T19:00:00+01:00"
       }
+    },
+    {
+      "episode": 2,
+      "day": 2,
+      "file": "episodes/ep002.mp4",
+      "summary": "The chat voted A 2/0: fight the raccoon. NPCs only have one attack ('Nice weather today'): 0 damage. The raccoon hit back: -1 heart (HP 2), -300 aura. Chaos Wheel: FREE PIZZA. The raccoon dropped the phone for it (+200 aura), now won't leave and is camera shy. Unlock teaser: 67 followers = Chad gets a pet.",
+      "choice": {
+        "A": "Share the pizza",
+        "B": "Eat it all"
+      },
+      "votes": null,
+      "result": null
     }
   ],
-  "trends_used": [],
+  "trends_used": [
+    {
+      "date": "2026-11-30",
+      "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
+      "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
+    }
+  ],
   "goal_day30": {
     "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
     "fail": "stays a background NPC forever",
@@ -144,13 +166,23 @@
     }
   },
   "concept": "v4 NPC (see bible)",
-  "aura_story": -500,
+  "aura_story": -600,
   "level": 1,
-  "hp": 3,
+  "hp": 2,
   "events_used": [
     {
       "day": 1,
       "event": "raccoon boss (steals Chad's phone)"
+    },
+    {
+      "day": 2,
+      "event": "free pizza (raccoon drops the phone for it)"
+    }
+  ],
+  "metrics_notes": [
+    {
+      "date": "2026-11-30",
+      "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
     }
   ]
 }
