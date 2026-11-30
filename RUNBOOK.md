@@ -90,6 +90,12 @@ bubbles, and replace LIFE/bank HUD with the Day-30 goals board: overlay 'goals' 
   categoryId "1", madeForKids false, privacy "public"}; text = 2–3 line description + hashtags.
 - Video asset url = the raw GitHub URL, thumbnailOffset ~1800 ms.
 
+## 5b. VOTE BOOSTER (every day, approved by Arnau 30 Nov)
+After the episode, build a 10-14 s booster in episodes/vbNNN (copy episodes/vb002): "This is Chad. He's an N-P-C, and
+the internet controls him." + today's dilemma in one line + "A: ... B: ..." + "Comment A or B. Tomorrow, Chad does what
+you say." Must be understandable with zero context; badge 'VOTE NOW'; no follow-for-day text. Schedule it on the 3
+channels at 23:00 Europe/Madrid the same day (YouTube type short). Send it to Arnau together with the episode.
+
 ## 6. Update state and notify
 - Update story/state.json (last_episode, day, days_left, last_choice, aura_story, level, hp, events_used, history with
   summary, choice, votes, result) and push.
