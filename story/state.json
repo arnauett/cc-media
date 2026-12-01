@@ -1,5 +1,48 @@
 {
-  "series": "Chad the NPC - 30 days",
+  "series": {
+    "D": {
+      "name": "Noah: 7 days to prom",
+      "family": "fix-his-life / relationship comedy-drama",
+      "prefix": "d01",
+      "part_total": 7,
+      "last_part": 1,
+      "post_time": "19:00",
+      "last_choice": {
+        "A": "Say he got hacked",
+        "B": "Own it and ask her to prom"
+      },
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale.",
+      "history": [
+        {
+          "part": 1,
+          "folder": "d01p01",
+          "date": "2026-12-02",
+          "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops."
+        }
+      ]
+    },
+    "S": {
+      "name": "Don't Look Outside",
+      "family": "what-if survival / mystery, second person (YOU)",
+      "prefix": "s01",
+      "part_total": 5,
+      "last_part": 1,
+      "post_time": "23:00",
+      "last_choice": {
+        "A": "Close the curtains and hide",
+        "B": "Wave at him"
+      },
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending.",
+      "history": [
+        {
+          "part": 1,
+          "folder": "s01p01",
+          "date": "2026-12-02",
+          "summary": "Midnight alert, lights out, neighbor turns toward your window."
+        }
+      ]
+    }
+  },
   "last_episode": 3,
   "day": 3,
   "days_left": 27,
@@ -220,7 +263,7 @@
       "top_comments": []
     }
   },
-  "concept": "v4 NPC (see bible)",
+  "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
   "aura_story": -200,
   "level": 1,
   "hp": 2,
@@ -249,5 +292,19 @@
       "day": 3,
       "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
     }
-  ]
+  ],
+  "chad_archived": {
+    "last_episode": 3,
+    "note": "Chad the NPC series stopped; do not continue"
+  },
+  "ab_test": {
+    "start": "2026-12-02",
+    "end": "2026-12-08",
+    "swap_times_on": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "decide_on": "2026-12-09"
+  }
 }

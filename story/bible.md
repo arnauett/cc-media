@@ -1,6 +1,28 @@
 # Chat Chooses: series bible
 
-## Concept v4 = CURRENT (from Day 1, 2026-11-29). Arnau: "change the approach, more entertaining, spontaneous, no aunt".
+## Concept v5 = CURRENT (from 2 Dec 2026). Arnau: "la historia es aburrida y casi no se entiende". OVERRIDES everything below.
+MARKET ANALYSIS (1 Dec, vidIQ outliers on TikTok/IG/YT, last 30 days): the interactive animated "you decide" format is
+booming (300K-4M views per video on small accounts). Two winning families:
+ 1. "Fix his life before X" with an emotional, concrete deadline: ex marrying best friend (1.4M), high school
+    reunion (4.2M), cheating boyfriend (678K), cringe accidents (neon orange teeth 1.5M). Very saturated with
+    "30 days to fix Kevin" clones -> we use SHORT 7-day stories with an embarrassing, relatable trigger.
+ 2. "What if / survival", second person: "Imagine you wake up at 3:12 AM, 15 min to impact" (1.6M, 140x),
+    "everyone on the bus fell asleep except you" (1.3M, 443x), "one look = infected" (2.4M), stickman horror (2-3M).
+    Mini-arcs of 4-6 parts. Simple art works; the SITUATION is what matters.
+Common traits: 35-90 s, hook understandable with zero context in 2 s, every part ends in a life-or-death or
+maximum-cringe dilemma, consequences escalate, captions + narrator, game-like UI, some run #ad sponsorships.
+Why Chad failed: abstract rules (NPC/aura/chaos wheel) nobody cares about, random events (no cause->effect),
+no emotional stake. Lesson: concrete stakes + clear cause->effect + relatable or scary.
+
+SERIES D (19:00): 7-day relationship/cringe comedy-drama. Current story d01 "Noah: 7 days to prom" (state.json
+series.D.bible). After Day 7 start a NEW 7-day story (new teen/young-adult protagonist, new embarrassing trigger,
+deadline event: prom, wedding, reunion, holiday party, first date, family Christmas...). Keep it PG, funny, cringe.
+SERIES S (23:00): "What would YOU do?" survival/mystery in second person, 5 parts. Current story s01 "Don't Look
+Outside". After part 5 start a NEW what-if (blackout, everyone disappears, the ocean drains, a stranger has your
+face, school lockdown by robots...), ideally inspired by current US news/trends. Creepy, never gory.
+Both: real votes decide; show "YOU CHOSE X" / "Most of you said X" at the start of each part (honesty rules apply).
+
+## Concept v4 = OLD (Chad, archived) (from Day 1, 2026-11-29). Arnau: "change the approach, more entertaining, spontaneous, no aunt".
 OVERRIDES v3/v2/original wherever they differ. Aunt Linda, the 67K-followers goal, the $10 wallet and goal67 HUD are DEAD
 (Day 1 jokes that Aunt Linda and the basement were "fake").
 PREMISE: Chad found out he is an NPC (a background character in a video game) and the comments are the players.
