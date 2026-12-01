@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const tMsg = S('msg'), tMom = S('mom'), tLights = S('lights'), tDog = S('dog'), tBuzz = S('buzz'), tMsg2 = S('msg2'), tDoor = S('door'), tStill = S('still'), tTurn = S('turn'), tCta = S('cta');
+const lightsOff = [W('out'), W('one', 0), W('one', 1), W('one', 1) + 0.35];
+const street = (t, o = {}) => E.streetlights(t, [-120, 300, 720, 1140], lightsOff) + E.neighbor(560, 1130, 0.55, t, o);
+const alertTxt = "DON'T LOOK OUTSIDE";
+window.EP = {
+  day: 0, dynamic: true, grain: true,
+  glitches: [W('look'), tMsg2],
+  shots: [
+    // 0 hook: the globe lights up red, same alert everywhere
+    { from: 0, to: tMsg, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.12], cy: 900 }, extra: (t) => E.globe(t, 0.1) },
+    // 1 the message on YOUR phone
+    { from: tMsg, to: tMom, bg: 'bedroomNight', cam: { zoom: [1.05, 1.15], cy: 1000 }, dof: true },
+    // 2 mom text
+    { from: tMom, to: tLights, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true },
+    // 3 streetlights going out (POV window)
+    { from: tLights, to: tDog, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 }, dof: false, extra: (t) => street(t) + E.windowPOV(t, 0) },
+    // 4 dog growling at window
+    { from: tDog, to: tBuzz, bg: 'bedroomNight', cam: { zoom: [1.1, 1.2], cy: 1150 }, dof: true, extra: (t) => E.dog(640, 1420, 1.35, t, { growl: true, c: '#6b4a32' }) },
+    // 5-6 second message
+    { from: tBuzz, to: tDoor, bg: 'bedroomNight', trans: 'glitch', cam: { zoom: [1.05, 1.15], cy: 1000 }, dof: true },
+    // 7 neighbor opens door, looks up
+    { from: tDoor, to: tStill, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.25], cy: 1000, cx: 560 }, dof: false, extra: (t) => street(t, { door: t > W('opens'), lookUp: t > W('looks') }) + E.windowPOV(t, 0) },
+    // 8 extreme close: he smiles
+    { from: tStill, to: tTurn, bg: 'streetNight', cam: { zoom: [2.2, 2.5], cy: 1000, cx: 560 }, dof: false, extra: (t) => street(t, { door: true, lookUp: true, turn: 1, smile: t > W('smiles') ? 1 : 0.15 }) },
+    // 9 he turns toward your window
+    { from: tTurn, to: tCta, bg: 'streetNight', cam: { zoom: [1.3, 1.6], cy: 1000, cx: 560 }, dof: false, extra: (t) => street(t, { door: true, turn: 1, smile: 1 }) + E.windowPOV(t, 0) },
+    // 10 choice (loop back to dark)
+    { from: tCta, to: T + 1, bg: 'streetNight', cam: { zoom: [1.0, 1.0], cy: 960 }, dim: 0.35, dof: false, extra: (t) => street(t, { door: true, turn: 1, smile: 1 }) + E.windowPOV(t, 0) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 1' },
+    { type: 'bigTitle', from: 0.05, to: tMsg - 0.05, y: 330, size: 110, lines: ['EVERY PHONE ON EARTH', 'SAME TEXT · 12:00 AM'], colors: ['#fff', '#ff2d55'], rot: 0, stagger: 0.35 },
+    { type: 'custom', from: tMsg, to: tMom - 0.02, draw: (t) => E.bigPhone(t, { kind: 'alert', clock: '12:00', y: 1020, s: 0.95, alert: { at: tMsg + 0.05, head: 'EMERGENCY ALERT', text: alertTxt, cps: 9 } }) },
+    { type: 'custom', from: tMom, to: tLights - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MOM', members: 'online', y: 1020, s: 0.95, msgs: [ { from: 'YOU', text: 'mom did u get that alert??', at: tMom - 0.2, me: true }, { from: 'MOM', text: "it's a prank. go to sleep. love you", at: W('prank') - 0.3, color: '#1c6fe0' } ] }) },
+    { type: 'bigTitle', from: W('one', 0), to: tDog - 0.05, y: 260, size: 90, lines: ['ONE BY ONE'], colors: ['#ffe7a0'], rot: 0 },
+    { type: 'custom', from: tBuzz, to: tDoor - 0.02, draw: (t) => E.bigPhone(t, { kind: 'alert', clock: '12:07', y: 1020, s: 0.95, alert: { at: tBuzz + 0.3, head: 'ALERT 2 OF 3', text: 'IT IS ALREADY IN YOUR STREET. DO NOT LET IT SEE YOU.', cps: 22 } }) },
+    { type: 'bigTitle', from: W('blink') - 0.1, to: tTurn - 0.05, y: 300, size: 110, lines: ["HE DOESN'T BLINK"], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: W('toward') - 0.1, to: tCta - 0.05, y: 250, size: 110, lines: ['TOWARD', 'YOUR WINDOW'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Close curtains', b: 'Wave at him', hiA: W('close'), hiB: W('wave'), cta: W('comment'), feature: false, follow: 'PART 2', followAt: W('follow') },
+  ],
+  punches: [W('look'), W('outside'), W('growling'), W('smiles'), W('window')],
+  shakes: [{ t: W('outside'), d: 0.3, a: 10 }, { t: W('window'), d: 0.5, a: 16 }],
+  fx: [ (t) => E.flash(t, W('outside'), '#ff2d55'), (t) => E.flash(t, W('window'), '#fff') ],
+  captions: { y: 1660, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

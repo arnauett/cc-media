@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const tWho = S('who'), tDraft = S('draft'), tSeen = S('seen'), tBro = S('bro'), tShot = S('shot'), tProm = S('prom'), tTyping = S('typing'), tStop = S('stop'), tCta = S('cta');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6' } }, extra);
+const blush = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const LOVE = "I think I'm in love with you";
+const chat = (t, extra = {}) => E.bigPhone(t, Object.assign({ kind: 'chat', title: 'CLASS OF 2027', members: '47 members', y: 1010, s: 0.95,
+  msgs: [ { from: 'NOAH', text: LOVE, at: 0.2, me: true } ].concat(extra.msgs || []), seen: extra.seen, typingAt: extra.typingAt, typingEnd: extra.typingEnd, typingName: extra.typingName }));
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [W('screenshotted')],
+  shots: [
+    { from: 0, to: tWho, bg: 'bedroomNight', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true },
+    { from: tWho, to: tDraft, bg: 'bedroomDay', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.2, dof: true },
+    { from: tDraft, to: tSeen, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.35, 1.5], cy: 900 }, kevin: blush('shock', { arms: 'phone', s: 0.95, y: 1760 }) },
+    { from: tSeen, to: tShot, bg: 'bedroomNight', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true },
+    { from: tShot, to: tProm, bg: 'bedroomNight', trans: 'glitch', cam: { zoom: [1.2, 1.3], cy: 900 }, kevin: blush('shock', { arms: 'up', s: 0.95, y: 1760 }) },
+    { from: tProm, to: tTyping, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.05, 1.15], cy: 1100 }, kevin: noah('sad', { arms: 'phone', x: 420, s: 0.8, y: 1760 }) },
+    { from: tTyping, to: tStop, bg: 'bedroomNight', cam: { zoom: [1.0, 1.08], cy: 1000 }, dof: true },
+    { from: tStop, to: tCta, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.6, 1.8], cy: 850 }, kevin: blush('shock', { arms: 'phone', s: 0.95, y: 1760 }) },
+    { from: tCta, to: T + 1, bg: 'bedroomNight', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 1/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => `<g filter="url(#sh)"><rect x="360" y="60" width="380" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="550" y="112" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PROM IN 7 DAYS</text></g>` },
+    { type: 'custom', from: 0, to: tWho - 0.02, draw: (t) => chat(t) },
+    { type: 'bigTitle', from: W('whole') - 0.1, to: tWho - 0.05, y: 1500, size: 110, lines: ['TO THE WHOLE', 'CLASS'], colors: ['#fff', '#ff2d55'], rot: -3 },
+    { type: 'custom', from: tWho, to: tDraft - 0.02, draw: (t, lt) => `<g transform="translate(540 820) scale(${E.back(E.cl(lt / 0.3))})" filter="url(#sh)">${E.avatar(0, 0, 230, { long: true, hair: '#5a3a24', shirt: '#ff7aa8', bg: '#ffe3ec' })}</g><g filter="url(#sh)"><rect x="190" y="1110" width="700" height="110" rx="20" fill="#111"/><text x="540" y="1185" text-anchor="middle" font-family="Anton" font-size="66" fill="#fff">MAYA</text></g><g opacity="${E.cl((t - W('sixth')) / 0.2)}"><text x="540" y="1310" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#ffe14a" stroke="#000" stroke-width="8" paint-order="stroke">CRUSH SINCE 6TH GRADE</text></g><g opacity="${E.cl((t - W('forty')) / 0.2)}"><text x="540" y="440" text-anchor="middle" font-family="Luckiest Guy" font-size="96" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">47 PEOPLE</text></g>` },
+    { type: 'sticker', from: W('slipped') - 0.2, to: tSeen - 0.05, x: 540, y: 420, text: 'THUMB SLIPPED', size: 96, rot: -6, color: '#ff2d55' },
+    { type: 'custom', from: tSeen, to: tShot - 0.02, draw: (t) => chat(t, { seen: { at: W('twelve') - 0.1, text: 'Seen by 12' }, msgs: [ { from: 'JAKE', text: 'bro', at: W('bro') - 0.1, color: '#17a84d' }, { from: 'TYLER', text: 'WHO IS IT FOR???', at: W('who', 1) - 0.1, color: '#ff7a1a' } ] }) },
+    { type: 'banner', from: W('screenshotted'), to: tProm - 0.05, y: 420, text: 'SCREENSHOT TAKEN', size: 48, color: '#ff2d55' },
+    { type: 'bigTitle', from: W('seven') - 0.1, to: tTyping - 0.05, y: 380, size: 120, lines: ['PROM IN', '7 DAYS'], colors: ['#fff', '#ff7aa8'], rot: -3 },
+    { type: 'custom', from: tTyping, to: tStop - 0.02, draw: (t) => chat(t, { seen: { at: 0, text: 'Seen by 46' }, msgs: [ { from: 'JAKE', text: 'bro', at: 0, color: '#17a84d' }, { from: 'TYLER', text: 'WHO IS IT FOR???', at: 0, color: '#ff7a1a' } ], typingAt: W('maya') - 0.2, typingName: 'Maya' }) },
+    { type: 'bigTitle', from: W('stops'), to: tCta - 0.05, y: 360, size: 120, lines: ['SHE STOPPED'], colors: ['#ff2d55'], rot: 0 },
+    { type: 'custom', from: tCta, to: T + 5, draw: (t) => `<g opacity="0.35">${chat(t, { seen: { at: 0, text: 'Seen by 47' }, msgs: [ { from: 'JAKE', text: 'bro', at: 0, color: '#17a84d' }, { from: 'TYLER', text: 'WHO IS IT FOR???', at: 0, color: '#ff7a1a' } ] })}</g>` },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Say he got hacked', b: 'Ask her to prom', hiA: W('hacked'), hiB: W('prom', 1), cta: W('comment'), feature: false, follow: 'DAY 2', followAt: W('follow') },
+  ],
+  punches: [W('whole'), W('maya'), W('slipped'), W('screenshotted'), W('stops')],
+  shakes: [{ t: W('chat'), d: 0.3, a: 10 }, { t: W('screenshotted'), d: 0.3, a: 12 }, { t: W('stops'), d: 0.35, a: 12 }],
+  fx: [ (t) => E.flash(t, W('screenshotted'), '#fff'), (t) => E.fx.icon('skull', 880, 1500, t, W('bro') + 0.1, 0.9) + E.fx.icon('fire', 200, 1500, t, W('who', 1) + 0.1, 0.9) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

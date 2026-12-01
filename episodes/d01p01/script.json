@@ -1,0 +1,41 @@
+{
+ "episode": "d01p01",
+ "series": "D",
+ "voices": {"narrator": "am_michael"},
+ "speeds": {"narrator": 1.18},
+ "lines": [
+  {"key": "hook", "text": "Noah just sent, I think I'm in love with you... to the whole class group chat.", "gap": 0.18},
+  {"key": "who", "text": "Forty-seven people. Including Maya. His crush since sixth grade.", "gap": 0.15},
+  {"key": "draft", "text": "It was a draft. He was practicing. His thumb slipped.", "gap": 0.15},
+  {"key": "seen", "text": "Three seconds later: seen by twelve.", "gap": 0.15},
+  {"key": "bro", "text": "His best friend: bro. The class clown: who is it for?", "gap": 0.15},
+  {"key": "shot", "text": "Then someone screenshotted it.", "gap": 0.2},
+  {"key": "prom", "text": "Prom is in seven days... and Maya hasn't said a word.", "gap": 0.2},
+  {"key": "typing", "text": "Until now. Maya is typing...", "gap": 0.35},
+  {"key": "stop", "text": "And she stops.", "gap": 0.3},
+  {"key": "cta", "text": "A: say he got hacked. B: own it and ask her to prom. Comment A or B, and follow for day two."}
+ ],
+ "music": {"style": "bounce", "bpm": 112},
+ "music_gain": 0.18,
+ "sfx": [
+  {"type": "whoosh", "at": 0.0},
+  {"type": "notify", "word": "love", "gain": 0.6},
+  {"type": "thud", "word": "whole"},
+  {"type": "scratch", "word": "chat", "gain": 0.45},
+  {"type": "pop", "word": "forty"},
+  {"type": "ding", "word": "maya", "freq": 1568},
+  {"type": "boing", "word": "slipped", "gain": 0.4},
+  {"type": "pop", "word": "twelve"},
+  {"type": "notify", "word": "bro", "gain": 0.5},
+  {"type": "notify", "word": "who", "nth": 0, "gain": 0.5},
+  {"type": "shutter", "word": "screenshotted", "gain": 0.8},
+  {"type": "riser", "line": "prom", "dur": 1.5, "gain": 0.25},
+  {"type": "heartbeat", "line": "typing", "dur": 2.6, "gain": 0.7},
+  {"type": "scratch", "word": "stops", "gain": 0.5},
+  {"type": "whoosh", "line": "cta", "offset": -0.08},
+  {"type": "ding", "word": "hacked", "freq": 1175},
+  {"type": "ding", "word": "prom", "nth": 1, "freq": 1568},
+  {"type": "coin", "word": "follow", "gain": 0.45}
+ ],
+ "choice": {"A": "Say he got hacked", "B": "Own it, ask her to prom"}
+}

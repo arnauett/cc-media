@@ -200,7 +200,24 @@ def make_audio(ep, script, tl):
             c = np.sin(2 * np.pi * 2400 * tt(0.02)) * np.exp(-tt(0.02) * 200); i = int(tm * SR); out[i:i + len(c)] += c[: len(out) - i]
             tm += gap; gap *= 1.11
         return out * 0.8
-    gen = {"glitch": lambda e: glitch(e.get("dur", 0.4)), "coin": lambda e: coin(), "levelup": lambda e: levelup(), "error": lambda e: error(), "ticks": lambda e: ticks(e.get("dur", 2.0)),
+    def alert(d=1.6):
+        t = tt(d); f = np.where((t * 4).astype(int) % 2 == 0, 853.0, 960.0)
+        return (np.sin(2 * np.pi * 853 * t) + np.sin(2 * np.pi * 960 * t)) * 0.18 * (np.sin(2 * np.pi * 2 * t) > -0.2)
+    def heartbeat(d=2.0):
+        out = np.zeros(int(d * SR)); tm = 0.0
+        while tm < d - 0.3:
+            for off, g in ((0, 1.0), (0.18, 0.7)):
+                b = np.sin(2 * np.pi * 55 * tt(0.15)) * np.exp(-tt(0.15) * 25) * g; i = int((tm + off) * SR); out[i:i + len(b)] += b[: len(out) - i]
+            tm += 0.75
+        return out * 0.9
+    def notify():
+        return np.concatenate([np.sin(2 * np.pi * 1320 * tt(0.08)) * 0.3, np.sin(2 * np.pi * 1760 * tt(0.18)) * 0.3 * np.exp(-tt(0.18) * 12)])
+    def shutter():
+        n = rng.standard_normal(int(0.06 * SR)) * np.exp(-tt(0.06) * 60); return np.concatenate([n, np.zeros(int(0.05 * SR)), n * 0.8]) * 0.6
+    def drone(d=3.0):
+        t = tt(d); return (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 58 * t)) * 0.3 * np.minimum(1, t / 0.5) * np.minimum(1, (d - t) / 0.5)
+    gen = {"alert": lambda e: alert(e.get("dur", 1.6)), "heartbeat": lambda e: heartbeat(e.get("dur", 2.0)), "notify": lambda e: notify(), "shutter": lambda e: shutter(), "drone": lambda e: drone(e.get("dur", 3.0)),
+           "glitch": lambda e: glitch(e.get("dur", 0.4)), "coin": lambda e: coin(), "levelup": lambda e: levelup(), "error": lambda e: error(), "ticks": lambda e: ticks(e.get("dur", 2.0)),
            "pop": lambda e: pop(e.get("freq", 500)), "whoosh": lambda e: whoosh(e.get("dur", 0.45)), "ding": lambda e: ding(e.get("freq", 1320)),
            "thud": lambda e: thud(), "buzz": lambda e: buzz(), "cash": lambda e: cash(), "splash": lambda e: splash(e.get("dur", 1.2)),
            "boing": lambda e: scream(), "riser": lambda e: riser(e.get("dur", 1.0)), "scratch": lambda e: record()}

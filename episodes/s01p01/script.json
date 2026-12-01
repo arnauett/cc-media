@@ -1,0 +1,43 @@
+{
+ "episode": "s01p01",
+ "series": "S",
+ "voices": {"narrator": "am_michael"},
+ "speeds": {"narrator": 1.12},
+ "lines": [
+  {"key": "hook", "text": "Imagine every phone on Earth gets the same text at midnight.", "gap": 0.2},
+  {"key": "msg", "text": "Three words. Don't. Look. Outside.", "gap": 0.25},
+  {"key": "mom", "text": "Your mom texts you: it's a prank, go to sleep.", "gap": 0.15},
+  {"key": "lights", "text": "Then the streetlights go out. One by one.", "gap": 0.2},
+  {"key": "dog", "text": "Your dog starts growling at the window.", "gap": 0.2},
+  {"key": "buzz", "text": "Your phone buzzes again. Second message.", "gap": 0.15},
+  {"key": "msg2", "text": "It is already in your street. Do not let it see you.", "gap": 0.25},
+  {"key": "door", "text": "Across the road, your neighbor opens his front door... and looks up at the sky.", "gap": 0.2},
+  {"key": "still", "text": "He doesn't move. He doesn't blink. He just smiles.", "gap": 0.2},
+  {"key": "turn", "text": "And then, slowly, he turns... toward your window.", "gap": 0.3},
+  {"key": "cta", "text": "A: close the curtains and hide. B: wave at him. Maybe he's fine. Comment A or B, and follow for part two."}
+ ],
+ "music": {"style": "tension", "bpm": 84},
+ "music_gain": 0.18,
+ "sfx": [
+  {"type": "drone", "at": 0.0, "dur": 4.0, "gain": 0.5},
+  {"type": "alert", "word": "text", "dur": 1.6, "gain": 0.45},
+  {"type": "thud", "word": "don't", "nth": 0},
+  {"type": "thud", "word": "look"},
+  {"type": "thud", "word": "outside"},
+  {"type": "notify", "line": "mom", "offset": 0.1},
+  {"type": "thud", "word": "out", "gain": 0.6},
+  {"type": "thud", "word": "one", "nth": 0, "gain": 0.5},
+  {"type": "thud", "word": "one", "nth": 1, "gain": 0.5},
+  {"type": "buzz", "word": "growling", "gain": 0.4},
+  {"type": "heartbeat", "line": "dog", "dur": 3.0, "gain": 0.6},
+  {"type": "buzz", "word": "buzzes", "gain": 0.55},
+  {"type": "alert", "line": "msg2", "dur": 1.2, "gain": 0.35},
+  {"type": "riser", "line": "door", "dur": 2.0, "gain": 0.3},
+  {"type": "heartbeat", "line": "still", "dur": 3.2, "gain": 0.7},
+  {"type": "scratch", "word": "smiles", "gain": 0.4},
+  {"type": "drone", "line": "turn", "dur": 3.0, "gain": 0.6},
+  {"type": "thud", "word": "window", "gain": 0.9},
+  {"type": "ding", "word": "comment", "freq": 880}
+ ],
+ "choice": {"A": "Close the curtains and hide", "B": "Wave at him"}
+}
