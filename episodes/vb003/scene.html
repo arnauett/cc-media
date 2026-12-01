@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 1 } }, extra);
+const tSetup = S('setup'), tQ = S('q'), tCta = S('cta');
+const PX = "'Press Start 2P'";
+const devDoor = (x, y, s, t) => {
+  const g = 0.6 + 0.4 * Math.sin(t * 6);
+  const waves = [0, 1, 2].map(i => { const k = ((t * 0.7 + i / 3) % 1); return `<path transform="translate(${-80 + i * 80} ${-20 - k * 260})" d="M0 0 q-24 -30 0 -60 q24 -30 0 -60" stroke="#ffd23f" stroke-width="14" fill="none" stroke-linecap="round" opacity="${1 - k}"/>`; }).join('');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-560" width="300" height="560" fill="#ff3df2" opacity="${0.25 * g}" filter="url(#blur6)"/><rect x="-140" y="-550" width="280" height="550" rx="8" fill="#1a0f2e" stroke="#3be7ff" stroke-width="12"/><rect x="-112" y="-520" width="224" height="510" rx="6" fill="#5b2bd6" stroke="#ff3df2" stroke-width="8"/><circle cx="80" cy="-260" r="16" fill="#ffe14a"/><rect x="-100" y="-470" width="200" height="110" rx="6" fill="#111" stroke="#ffe14a" stroke-width="6"/><text x="0" y="-422" text-anchor="middle" font-family=${JSON.stringify(PX)} font-size="30" fill="#ffe14a">DEV</text><text x="0" y="-380" text-anchor="middle" font-family=${JSON.stringify(PX)} font-size="30" fill="#ffe14a">ONLY</text><rect x="-130" y="-14" width="260" height="14" fill="#ffd23f" opacity="${0.5 + 0.5 * g}"/>${waves}</g>`;
+};
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [0.0, W('npc'), tSetup],
+  shots: [
+    { from: 0, to: W('internet'), bg: 'void', trans: 'glitch', cam: { zoom: [1.2, 1.1], cy: 1000 }, kevin: chad('shock', { arms: 'up', s: 0.85, y: 1720 }), extra: (t) => E.nameTag(540, 600, 'CHAD', 'NPC', 1.6) },
+    { from: W('internet'), to: tSetup, bg: 'void', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 }, kevin: chad('determined', { arms: 'controller', s: 0.8, y: 1720 }) },
+    { from: tSetup, to: tQ, bg: 'basement', trans: 'whip', cam: { zoom: [1.1, 1.2], cy: 1100 }, under: (t) => devDoor(660, 1300, 1.1, t), kevin: chad('happy', { arms: 'up', x: 290, s: 0.68, y: 1760, sweat: true }) },
+    { from: tQ, to: T + 1, bg: 'basement', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.15, under: (t) => devDoor(560, 1260, 0.82, t),
+      kevin: chad((t) => t > W('wake') ? 'smug' : 'shock', { arms: 'up', x: 250, s: 0.56, y: 1360 }),
+      extra: (t) => E.raccoon(830, 1500, 0.62, t, { loaf: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'VOTE NOW' },
+    { type: 'bigTitle', from: W('internet') - 0.05, to: tSetup - 0.05, y: 380, size: 130, lines: ['THE INTERNET', 'CONTROLS HIM'], colors: ['#fff', '#ff3df2'], glitch: true },
+    { type: 'bigTitle', from: tSetup, to: tQ - 0.05, y: 360, size: 130, lines: ['SECRET DOOR', 'SMELLS LIKE PIZZA'], colors: ['#3be7ff', '#ffe14a'], stagger: 0.5 },
+    { type: 'choice', from: tQ, to: T + 5, a: 'Open the door', b: 'Wake the raccoon first', hiA: W('open'), hiB: W('wake'), cta: W('comment'), feature: false },
+    { type: 'banner', from: W('tomorrow'), to: T + 5, y: 1700, text: 'CHAD OBEYS THE CHAT', size: 40, color: '#3ee07a' },
+  ],
+  punches: [W('npc'), W('pizza'), W('open'), W('wake')],
+  shakes: [{ t: W('npc'), d: 0.3, a: 12 }],
+  fx: [
+    (t) => E.fx.pixels(540, 800, t, W('npc')),
+    (t) => E.fx.confetti(t, W('comment'), 30),
+  ],
+  captions: { y: 1600, hideAfter: W('comment') - 0.1, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script>
+/* ===== values the run sets before the final build ===== */
+const VOTES = {ca: 2, cb: 0};        // Day 2 votes, all counted platforms (YouTube 2/0, Instagram 0/0)
+const FOLLOWERS = 0;                 // real total followers (3 platforms), unknown -> last known
+const TOP_COMMENT = null;            // no real comment worth featuring for Day 2
+/* =============================================================== */
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const AURA0 = -600 + FOLLOWERS * 100, AURA1 = AURA0 + 400;
+const greasy = { greasy: 1 };
+const chad = (expr, extra = {}) => Object.assign({ expr, outfit: greasy }, extra);
+const PX = "'Press Start 2P'";
+
+const tVote = S('vote'), tPay = S('pay'), tLoop = S('loop'), tLoaf = S('loaf'), tAura = S('aura'), tWheel = S('wheel'), tEvent = S('event'), tSmell = S('smell'), tUnlock = S('unlock'), tCta = S('cta');
+const tGlitch = W('glitch'), tDoor = W('door', 0), tDev = W('dev'), tPlus = W('plus'), tZero = W('zero', 1), tLoafW = W('loaf'), tEight = W('eight');
+const tFollow = W('follow', 1);
+const wheelItems = ['GLITCH', 'EX TEXTS', 'PIGEON GANG', 'LOTTERY', 'MOM CALLS', 'DANCE OFF', 'TAXES', 'ALIENS'];
+
+// glowing secret door with DEV ONLY sign. feet at (x,y)
+const devDoor = (x, y, s, t, appear = 1, smell = 0) => {
+  if (appear <= 0) return '';
+  const g = 0.6 + 0.4 * Math.sin(t * 6), j = appear < 1 ? (E.rnd(Math.round(t * 30)) - 0.5) * 30 * (1 - appear) : 0;
+  const waves = smell > 0 ? [0, 1, 2].map(i => { const k = ((t * 0.7 + i / 3) % 1); return `<path transform="translate(${-80 + i * 80} ${-20 - k * 260})" d="M0 0 q-24 -30 0 -60 q24 -30 0 -60" stroke="#ffd23f" stroke-width="14" fill="none" stroke-linecap="round" opacity="${(1 - k) * smell}"/>`; }).join('') : '';
+  return `<g transform="translate(${x + j} ${y}) scale(${s * appear} ${s})">
+    <rect x="-150" y="-560" width="300" height="560" fill="#ff3df2" opacity="${0.25 * g}" filter="url(#blur6)"/>
+    <rect x="-140" y="-550" width="280" height="550" rx="8" fill="#1a0f2e" stroke="#3be7ff" stroke-width="12"/>
+    <rect x="-112" y="-520" width="224" height="510" rx="6" fill="#5b2bd6" stroke="#ff3df2" stroke-width="8"/>
+    <circle cx="80" cy="-260" r="16" fill="#ffe14a"/>
+    <rect x="-100" y="-470" width="200" height="110" rx="6" fill="#111" stroke="#ffe14a" stroke-width="6"/>
+    <text x="0" y="-422" text-anchor="middle" font-family=${JSON.stringify(PX)} font-size="30" fill="#ffe14a">DEV</text>
+    <text x="0" y="-380" text-anchor="middle" font-family=${JSON.stringify(PX)} font-size="30" fill="#ffe14a">ONLY</text>
+    <rect x="-130" y="-14" width="260" height="14" fill="#ffd23f" opacity="${0.5 + 0.5 * g}"/>
+    ${waves}</g>`;
+};
+const doorIn = (t) => E.cl((t - tGlitch) / 0.5);
+// a single pizza slice
+const slice = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" filter="url(#sh)"><path d="M0 -70 L-55 60 Q0 80 55 60 Z" fill="#ffd45a" stroke="#d98a3a" stroke-width="10" stroke-linejoin="round"/><circle cx="-8" cy="10" r="13" fill="#c0392b"/><circle cx="18" cy="40" r="11" fill="#c0392b"/><circle cx="-20" cy="48" r="9" fill="#c0392b"/></g>`;
+const nShared = (t) => Math.max(1, Math.min(8, Math.floor((t - tLoop) / ((tEight - tLoop) / 8)) + 1));
+const box = (x, y, s, open = 1) => `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#sh)"><rect x="-150" y="-30" width="300" height="40" rx="6" fill="#e6b47a" stroke="#7a5230" stroke-width="6"/><rect x="-136" y="-24" width="272" height="26" fill="#f6dcae"/>${open ? `<path d="M-150 -30 L-150 -250 L150 -250 L150 -30" fill="#e6b47a" stroke="#7a5230" stroke-width="6" transform="skewX(-8)"/><text x="-10" y="-130" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#a8322a" transform="skewX(-8)">EMPTY</text>` : ''}</g>`;
+
+window.EP = {
+  day: 3, dynamic: true, punchEvery: 1,
+  glitches: [0.0, 0.18, tWheel, tGlitch],
+  shots: [
+    // cold open = same framing as the last shot (loop)
+    { from: 0, to: tVote, bg: 'basement', trans: 'glitch', cam: { zoom: [1.0, 1.06], cy: 960 }, under: (t) => devDoor(560, 1260, 0.82, t, 1, 1),
+      kevin: chad('shock', { arms: 'up', x: 250, s: 0.56, y: 1360 }),
+      extra: (t) => E.raccoon(830, 1500, 0.62, t, { loaf: true }) },
+    { from: tVote, to: tPay, bg: 'void', trans: 'whip', dim: 0.3, cam: { zoom: [1.0, 1.04] }, kevin: chad('happy', { arms: 'controller', s: 0.6, y: 1800 }) },
+    { from: tPay, to: tLoop, bg: 'basement', trans: 'zoom', cam: { zoom: [1.05, 1.12], cy: 1150 }, kevin: chad('determined', { arms: 'phone', x: 330, s: 0.7, y: 1760 }),
+      extra: (t) => E.prop.pizza(600, 1440, 0.6, t * 20) + E.raccoon(820, 1720, 0.95, t, { expr: 'happy', flip: true }) },
+    { from: tLoop, to: tLoaf, bg: 'basement', trans: 'whip', cam: { zoom: [1.12, 1.2], cy: 1150 }, kevin: chad('happy', { arms: 'phone', x: 300, s: 0.72, y: 1760 }),
+      extra: (t) => {
+        const n = nShared(t), step = (tEight - tLoop) / 8, k = ((t - tLoop) % step) / step;
+        const fly = n <= 8 && t < tEight + step ? slice(380 + (760 - 380) * E.easeInOut(E.cl(k * 1.6)), 1050 - Math.sin(Math.PI * E.cl(k * 1.6)) * 260, 0.9, k * 360) : '';
+        return E.raccoon(800, 1740, 0.85 + n * 0.05, t, { expr: 'happy', flip: true }) + fly;
+      } },
+    { from: tLoaf, to: tAura, bg: 'basement', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1200 }, kevin: chad('shock', { x: 880, s: 0.48, y: 1560 }),
+      extra: (t) => E.raccoon(500, 1460, 1.05, t, { loaf: true }) },
+    { from: tAura, to: tWheel, bg: 'basement', trans: 'whip', cam: { zoom: [1.15, 1.25], cy: 1100 }, kevin: chad((t) => t > tZero ? 'sad' : 'happy', { arms: 'down', x: 420, s: 0.8, y: 1760, tilt: -6 }),
+      extra: (t) => box(830, 1700, 0.9) },
+    { from: tWheel, to: tGlitch, bg: 'void', trans: 'glitch', dim: 0.35, cam: { zoom: [1.0, 1.0] } },
+    { from: tGlitch, to: tSmell, bg: 'basement', trans: 'glitch', cam: { zoom: [1.0, 1.06], cy: 1100 }, under: (t) => devDoor(600, 1280, 1.0, t, doorIn(t), 0),
+      kevin: chad('shock', { x: 230, s: 0.6, y: 1640, tilt: 6 }),
+      extra: (t) => E.raccoon(880, 1640, 0.55, t, { loaf: true }) },
+    { from: tSmell, to: tUnlock, bg: 'basement', trans: 'zoom', cam: { zoom: [1.2, 1.3], cy: 1100 }, under: (t) => devDoor(640, 1300, 1.1, t, 1, 1),
+      kevin: chad('happy', { arms: 'up', x: 300, s: 0.72, y: 1760, sweat: true }) },
+    { from: tUnlock, to: tCta, bg: 'void', trans: 'whip', dim: 0.2, cam: { zoom: [1.0, 1.05], cy: 1000 }, kevin: chad('smug', { arms: 'hips', x: 230, s: 0.5, y: 1480 }),
+      extra: (t) => E.raccoon(720, 1450, 0.9, t, { loaf: true }) + E.npcMark(580, 1020, t, '?', '#3be7ff') },
+    { from: tCta, to: T + 1, bg: 'basement', cam: { zoom: [1.0, 1.04], cy: 960 }, dim: 0.15, under: (t) => devDoor(560, 1260, 0.82, t, 1, 1),
+      kevin: chad((t) => t > tFollow ? 'smug' : 'determined', { arms: (t) => t > W('wake') ? 'hips' : 'up', x: 250, s: 0.56, y: 1360 }),
+      extra: (t) => E.raccoon(830, 1500, 0.62, t, { loaf: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 3/30' },
+    { type: 'bigTitle', from: 0.02, to: tVote - 0.05, y: 330, size: 124, lines: ['CHAD GAVE AWAY', 'ALL 8 SLICES'], colors: ['#fff', '#ffe14a'], glitch: true },
+    { type: 'gameHud', from: tVote + 0.1, to: T + 5, level: 1, hp: 2, aura: AURA0, auraSteps: [{ t: tPlus, to: AURA1 }] },
+    { type: 'voteBar', from: tVote + 0.05, to: tPay - 0.05, y: 470, a: 'Share the pizza', b: 'Eat it all', winner: 'A', ca: VOTES.ca, cb: VOTES.cb },
+    TOP_COMMENT ? { type: 'comment', from: W('share', 1) + 0.1, to: tPay - 0.05, y: 1120, user: 'viewer', text: TOP_COMMENT, tag: 'FROM THE CHAT' } : null,
+    { type: 'quest', from: tPay + 0.05, to: tLoop - 0.05, y: 440, title: '! NPC RULE !', text: 'NPCs repeat every action', color: '#ff3df2' },
+    { type: 'custom', from: tLoop, to: tLoaf - 0.05, draw: (t) => { const n = nShared(t); return `<g filter="url(#sh)"><rect x="240" y="430" width="600" height="150" rx="20" fill="#0d0a1f" stroke="#ffe14a" stroke-width="8"/><text x="540" y="482" text-anchor="middle" font-family=${JSON.stringify(PX)} font-size="28" fill="#fff">SLICES SHARED</text><text x="540" y="560" text-anchor="middle" font-family="Luckiest Guy" font-size="80" fill="${n >= 8 ? '#ff3b3b' : '#ffe14a'}">${n} / 8</text></g>`; } },
+    { type: 'bubble', from: tLoop + 0.1, to: tLoaf - 0.05, x: 330, y: 700, text: 'MY HANDS WON\'T STOP!', tail: 'left' },
+    { type: 'sticker', from: W('food') - 0.05, to: tAura - 0.05, x: 560, y: 560, text: 'FOOD COMA LOAF', size: 110, rot: -5, color: '#ff4fb3' },
+    { type: 'chip', from: tEight + 0.1, to: tAura - 0.05, x: 560, y: 720, text: '8 / 8 SLICES GONE', size: 44, bg: '#ffe14a' },
+    { type: 'auraPop', from: tPlus, to: tZero - 0.05, amount: 400, x: 540, y: 640, label: 'SHARING IS CARING' },
+    { type: 'sticker', from: tZero, to: tWheel - 0.05, x: 540, y: 560, text: 'FOOD FOR CHAD: 0', size: 100, rot: -4, color: '#ff3b3b' },
+    { type: 'bubble', from: tZero + 0.15, to: tWheel - 0.05, x: 560, y: 760, text: 'CHAT... I\'M STARVING.', tail: 'left' },
+    { type: 'wheel', from: tWheel, to: tGlitch - 0.02, spinAt: tWheel + 0.1, spinDur: Math.max(1.4, tGlitch - tWheel - 0.5), items: wheelItems, land: 0, result: 'GLITCH!', cy: 1000, r: 360 },
+    { type: 'dialog', from: tDev - 0.1, to: tSmell - 0.05, y: 440, name: 'DEV_NOTE', text: 'KEEP NPC #0042 (CHAD) OUT.', cps: 40 },
+    { type: 'sticker', from: tDoor, to: tDev - 0.15, x: 540, y: 560, text: 'SECRET DOOR', size: 110, rot: -5, color: '#3be7ff' },
+    { type: 'bubble', from: W('pizza', 1) - 0.1, to: tUnlock - 0.05, x: 330, y: 560, text: 'PIZZA?! BEHIND A DOOR?!', tail: 'left' },
+    { type: 'unlock', from: tUnlock + 0.05, to: tCta - 0.05, y: 470, at: 67, text: 'PET RACCOON' },
+    { type: 'bubble', from: W('pet') + 0.05, to: tCta - 0.05, x: 330, y: 720, text: 'HE ALREADY MOVED IN.', tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Open the door', b: 'Wake the raccoon first', hiA: W('open'), hiB: W('wake'), cta: W('comment'), feature: true, follow: 'DAY 4', followAt: tFollow },
+  ].filter(Boolean),
+  punches: [W('mistake'), tEight, tPlus, tGlitch, W('pizza', 1)],
+  shakes: [{ t: 0.05, d: 0.35, a: 16 }, { t: tEight, d: 0.3, a: 12 }, { t: tZero, d: 0.3, a: 12 }, { t: tGlitch, d: 0.4, a: 18 }],
+  fx: [
+    (t) => E.fx.pixels(540, 700, t, 0.05) + E.fx.burst(560, 900, t, 0.1, '#ff3df2', 14),
+    (t) => E.fx.icon('heart', 880, 1300, t, W('share', 1) + 0.1, 1.0),
+    (t) => E.fx.icon('skull', 180, 1000, t, tEight + 0.1, 1.0),
+    (t) => E.fx.icon('money', 160, 1500, t, tPlus + 0.05, 0.9) + E.fx.icon('heart', 900, 1150, t, tPlus + 0.2, 0.9),
+    (t) => E.fx.icon('skull', 860, 1100, t, tZero + 0.1, 1.0),
+    (t) => E.fx.pixels(600, 1000, t, tGlitch) + E.fx.burst(600, 1000, t, tGlitch, '#3be7ff', 16),
+    (t) => E.fx.confetti(t, W('pet'), 25),
+    (t) => E.fx.icon('fire', 110, 1700, t, tFollow + 0.6) + E.fx.icon('heart', 970, 1700, t, tFollow + 0.8),
+  ],
+  captions: { y: 1600, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

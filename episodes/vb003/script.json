@@ -1,0 +1,25 @@
+{
+ "episode": "vb003",
+ "voices": {"narrator": "am_michael"},
+ "speeds": {"narrator": 1.25},
+ "lines": [
+  {"key": "hook", "text": "This is Chad. He's an N-P-C, and the internet controls him.", "gap": 0.14},
+  {"key": "setup", "text": "A secret door. It smells like pizza.", "gap": 0.14},
+  {"key": "q", "text": "A: open it. B: wake the raccoon first.", "gap": 0.14},
+  {"key": "cta", "text": "Comment A or B. Tomorrow, Chad does what you say."}
+ ],
+ "music": {"style": "chip", "bpm": 132},
+ "music_gain": 0.2,
+ "sfx": [
+  {"type": "glitch", "at": 0.0, "dur": 0.4, "gain": 0.45},
+  {"type": "error", "word": "npc", "gain": 0.4},
+  {"type": "levelup", "word": "controls", "gain": 0.3},
+  {"type": "whoosh", "line": "setup", "offset": -0.08},
+  {"type": "thud", "word": "door"},
+  {"type": "ding", "word": "pizza", "freq": 1175},
+  {"type": "pop", "word": "open"},
+  {"type": "pop", "word": "wake"},
+  {"type": "coin", "word": "comment", "gain": 0.5},
+  {"type": "riser", "word": "tomorrow", "dur": 0.8, "gain": 0.3}
+ ]
+}

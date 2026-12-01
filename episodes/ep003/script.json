@@ -1,0 +1,206 @@
+{
+ "episode": 3,
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.35
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Chad shared his pizza. Big mistake.",
+   "gap": 0.12
+  },
+  {
+   "key": "vote",
+   "text": "You voted A, two to zero: share.",
+   "gap": 0.12
+  },
+  {
+   "key": "pay",
+   "text": "But N-P-Cs repeat every action...",
+   "gap": 0.1
+  },
+  {
+   "key": "loop",
+   "text": "One for you. One for you. One for you...",
+   "gap": 0.1
+  },
+  {
+   "key": "loaf",
+   "text": "All eight. Now the raccoon is a food coma loaf.",
+   "gap": 0.12
+  },
+  {
+   "key": "aura",
+   "text": "Plus four hundred aura. Food for Chad: zero.",
+   "gap": 0.14
+  },
+  {
+   "key": "wheel",
+   "text": "Then the Chaos Wheel spun...",
+   "gap": 0.1
+  },
+  {
+   "key": "event",
+   "text": "Glitch! A secret door appeared. It says: dev only.",
+   "gap": 0.12
+  },
+  {
+   "key": "smell",
+   "text": "And it smells... like pizza.",
+   "gap": 0.12
+  },
+  {
+   "key": "unlock",
+   "text": "At sixty-seven followers, the raccoon becomes Chad's pet.",
+   "gap": 0.12
+  },
+  {
+   "key": "cta",
+   "text": "A: open the door. B: wake the raccoon first. Comment A or B, and follow so you don't miss day four."
+  }
+ ],
+ "music": {
+  "style": "chip",
+  "bpm": 132
+ },
+ "music_gain": 0.2,
+ "sfx": [
+  {
+   "type": "glitch",
+   "at": 0.0,
+   "dur": 0.5,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": 0.05
+  },
+  {
+   "type": "buzz",
+   "word": "mistake",
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "vote",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "share",
+   "nth": 1,
+   "freq": 1175
+  },
+  {
+   "type": "error",
+   "word": "repeat",
+   "gain": 0.45
+  },
+  {
+   "type": "pop",
+   "word": "One",
+   "nth": 0,
+   "freq": 600
+  },
+  {
+   "type": "pop",
+   "word": "One",
+   "nth": 1,
+   "freq": 800
+  },
+  {
+   "type": "pop",
+   "word": "One",
+   "nth": 2,
+   "freq": 1000
+  },
+  {
+   "type": "boing",
+   "word": "eight",
+   "gain": 0.4
+  },
+  {
+   "type": "scratch",
+   "word": "loaf",
+   "gain": 0.4
+  },
+  {
+   "type": "cash",
+   "word": "plus",
+   "gain": 0.5
+  },
+  {
+   "type": "buzz",
+   "word": "zero",
+   "gain": 0.5,
+   "nth": 1
+  },
+  {
+   "type": "ticks",
+   "line": "wheel",
+   "dur": 2.0,
+   "gain": 0.6
+  },
+  {
+   "type": "glitch",
+   "word": "Glitch!",
+   "dur": 0.4,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "door",
+   "nth": 0
+  },
+  {
+   "type": "error",
+   "word": "dev",
+   "gain": 0.35
+  },
+  {
+   "type": "ding",
+   "word": "pizza",
+   "freq": 1568,
+   "nth": 1
+  },
+  {
+   "type": "riser",
+   "line": "unlock",
+   "dur": 0.8,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "pet",
+   "freq": 1568
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "open",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "wake",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.5,
+   "nth": 1
+  }
+ ],
+ "choice": {
+  "A": "Open the door",
+  "B": "Wake the raccoon first"
+ }
+}
