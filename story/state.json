@@ -1,11 +1,11 @@
 {
   "series": "Chad the NPC - 30 days",
-  "last_episode": 2,
-  "day": 2,
-  "days_left": 28,
+  "last_episode": 3,
+  "day": 3,
+  "days_left": 27,
   "last_choice": {
-    "A": "Share the pizza",
-    "B": "Eat it all"
+    "A": "Open the door",
+    "B": "Wake the raccoon first"
   },
   "publish_time_local": "19:00 Europe/Madrid",
   "buffer": {
@@ -65,13 +65,44 @@
         "A": "Share the pizza",
         "B": "Eat it all"
       },
-      "votes": null,
-      "result": null,
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:14 count, episode + booster, one per user; TikTok not counted)"
+      },
+      "result": "A: Share the pizza",
       "buffer_posts": {
         "tiktok": "6b0cfe833e3c740122180ac6",
         "instagram": "6b0cfe83ccd88670285e70c3",
         "youtube": "6b0cfe84fdca5b489433116d",
         "dueAt": "2026-11-30T19:00:00+01:00"
+      }
+    },
+    {
+      "episode": 3,
+      "day": 3,
+      "file": "episodes/ep003.mp4",
+      "summary": "The chat voted A 2/0: share the pizza. NPCs repeat every action, so Chad gave the raccoon all 8 slices (+400 aura, food for Chad: 0); the raccoon fell into a food-coma 'loaf'. Chaos Wheel: GLITCH -> a secret DEV ONLY door appeared in the basement, it smells like pizza. Mystery clue 1: DEV_NOTE 'KEEP NPC #0042 (CHAD) OUT.' Unlock teaser: 67 followers = pet raccoon.",
+      "choice": {
+        "A": "Open the door",
+        "B": "Wake the raccoon first"
+      },
+      "votes": null,
+      "result": null,
+      "buffer_posts": {
+        "tiktok": "6b0e513ecf30ce2bf03e9dd0",
+        "instagram": "6b0e513fea667602cb89902e",
+        "youtube": "6b0e513fd9c179bf35532e01",
+        "dueAt": "2026-12-01T19:00:00+01:00"
+      },
+      "booster": {
+        "file": "episodes/vb003.mp4",
+        "buffer_posts": {
+          "tiktok": "6b0e514b48bc0a8b6ede86f2",
+          "instagram": "6b0e514cea667602cb89939c",
+          "youtube": "6b0e514c10c83b182a9039b9",
+          "dueAt": "2026-12-01T23:00:00+01:00"
+        }
       }
     }
   ],
@@ -80,6 +111,11 @@
       "date": "2026-11-30",
       "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
       "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
+    },
+    {
+      "date": "2026-12-01",
+      "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
+      "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
     }
   ],
   "goal_day30": {
@@ -185,7 +221,7 @@
     }
   },
   "concept": "v4 NPC (see bible)",
-  "aura_story": -600,
+  "aura_story": -200,
   "level": 1,
   "hp": 2,
   "events_used": [
@@ -196,12 +232,22 @@
     {
       "day": 2,
       "event": "free pizza (raccoon drops the phone for it)"
+    },
+    {
+      "day": 3,
+      "event": "glitch: secret DEV ONLY door appears (smells like pizza)"
     }
   ],
   "metrics_notes": [
     {
       "date": "2026-11-30",
       "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
+    }
+  ],
+  "mystery_clues": [
+    {
+      "day": 3,
+      "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
     }
   ]
 }
