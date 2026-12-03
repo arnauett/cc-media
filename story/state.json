@@ -261,6 +261,32 @@
       "counted_at": "2026-12-01T05:14:21+01:00",
       "detail": "Day 2 vote (Share the pizza / Eat it all), counted on the episode + its 23:00 vote booster (same vote), one per user. YouTube Day 2 short UIKUTsK5rtk: @MasaLavender A, @aarnauett A; booster 97E1nqvU-gE: @MasaLavender A again (not double counted). No pending/held comments. @aarnauett may be Arnau's personal account (counted, not the channel account). Instagram reels DgYAVoIBTel + booster DgYbkh1RpS9: no comments. TikTok not counted.",
       "top_comments": []
+    },
+    "d01p01": {
+      "youtube": {
+        "A": 1,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "D Day 1/7 (A Say he got hacked / B Own it and ask her to prom). YouTube short qxV6pifkYUE: 3 comments: typed A 1, typed B 1, one sticker-only comment (no vote). No pending/held comments. Instagram reel DgdKIavSAwn: no comments. TikTok not counted. Result: TIE 1-1.",
+      "top_comments": []
+    },
+    "s01p01": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
+      "top_comments": []
     }
   },
   "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
