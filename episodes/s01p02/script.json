@@ -1,0 +1,176 @@
+{
+ "episode": "s01p02",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Nobody voted... so you waved at him.",
+   "gap": 0.25
+  },
+  {
+   "key": "back",
+   "text": "He waves back. Slowly. Way too slowly.",
+   "gap": 0.2
+  },
+  {
+   "key": "blink",
+   "text": "You blink... and he's gone. His front door is wide open.",
+   "gap": 0.2
+  },
+  {
+   "key": "saw",
+   "text": "It saw you.",
+   "gap": 0.3
+  },
+  {
+   "key": "dog",
+   "text": "Your dog stops growling. Now he's shaking.",
+   "gap": 0.2
+  },
+  {
+   "key": "knock",
+   "text": "Then, downstairs: three knocks.",
+   "gap": 0.35
+  },
+  {
+   "key": "voice",
+   "text": "And a voice you know: honey, it's Mom. Open the door.",
+   "gap": 0.25
+  },
+  {
+   "key": "never",
+   "text": "Weird. Mom never calls you honey.",
+   "gap": 0.3
+  },
+  {
+   "key": "buzz",
+   "text": "But your phone buzzes. A text. From Mom.",
+   "gap": 0.15
+  },
+  {
+   "key": "msg",
+   "text": "I'm stuck at work until six. Whatever is at the door... it is not me.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: open the door. B: hide in the closet. Comment A or B, and follow for part three."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "drone",
+   "at": 0.0,
+   "dur": 3.5,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "waved",
+   "gain": 0.7
+  },
+  {
+   "type": "heartbeat",
+   "line": "back",
+   "dur": 3.0,
+   "gain": 0.6
+  },
+  {
+   "type": "glitch",
+   "word": "blink",
+   "gain": 0.4
+  },
+  {
+   "type": "thud",
+   "word": "gone",
+   "gain": 0.8
+  },
+  {
+   "type": "riser",
+   "word": "wide",
+   "dur": 1.2,
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "word": "saw",
+   "gain": 0.9
+  },
+  {
+   "type": "buzz",
+   "word": "shaking",
+   "gain": 0.35
+  },
+  {
+   "type": "thud",
+   "word": "three",
+   "offset": 0.0,
+   "gain": 0.9
+  },
+  {
+   "type": "thud",
+   "word": "three",
+   "offset": 0.35,
+   "gain": 0.9
+  },
+  {
+   "type": "thud",
+   "word": "three",
+   "offset": 0.7,
+   "gain": 0.9
+  },
+  {
+   "type": "drone",
+   "line": "voice",
+   "dur": 3.0,
+   "gain": 0.5
+  },
+  {
+   "type": "buzz",
+   "word": "buzzes",
+   "gain": 0.55
+  },
+  {
+   "type": "notify",
+   "word": "text",
+   "gain": 0.5
+  },
+  {
+   "type": "heartbeat",
+   "line": "msg",
+   "dur": 3.5,
+   "gain": 0.7
+  },
+  {
+   "type": "thud",
+   "word": "not",
+   "gain": 0.9
+  },
+  {
+   "type": "ding",
+   "word": "comment",
+   "freq": 880
+  },
+  {
+   "type": "scratch",
+   "word": "honey",
+   "nth": 1,
+   "gain": 0.4
+  }
+ ],
+ "choice": {
+  "A": "Open the door",
+  "B": "Hide in the closet"
+ }
+}

@@ -5,11 +5,11 @@
       "family": "fix-his-life / relationship comedy-drama",
       "prefix": "d01",
       "part_total": 7,
-      "last_part": 1,
+      "last_part": 2,
       "post_time": "19:00",
       "last_choice": {
-        "A": "Say he got hacked",
-        "B": "Own it and ask her to prom"
+        "A": "Go meet Maya alone",
+        "B": "Call Jake first"
       },
       "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale.",
       "history": [
@@ -17,7 +17,29 @@
           "part": 1,
           "folder": "d01p01",
           "date": "2026-12-02",
-          "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops."
+          "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops.",
+          "choice": {
+            "A": "Say he got hacked",
+            "B": "Own it and ask her to prom"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "TIE 1-1 -> B (more dramatic): own it"
+        },
+        {
+          "part": 2,
+          "folder": "d01p02",
+          "date": "2026-12-03",
+          "summary": "Tie 1-1 so Noah owned it: 'yes it was for you maya. prom?' in the class chat. Seen by 47, 12 skulls; Tyler: 'she already said no to 3 guys'. Maya posts a story with two prom tickets, caption 'guess who...', then DMs: 'meet me at my locker, 7:45, come alone'. Jake: 'bro DON'T go, I know who the 2nd ticket is for'."
         }
       ]
     },
@@ -26,19 +48,41 @@
       "family": "what-if survival / mystery, second person (YOU)",
       "prefix": "s01",
       "part_total": 5,
-      "last_part": 1,
+      "last_part": 2,
       "post_time": "23:00",
       "last_choice": {
-        "A": "Close the curtains and hide",
-        "B": "Wave at him"
+        "A": "Open the door",
+        "B": "Hide in the closet"
       },
-      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending.",
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM.",
       "history": [
         {
           "part": 1,
           "folder": "s01p01",
           "date": "2026-12-02",
-          "summary": "Midnight alert, lights out, neighbor turns toward your window."
+          "summary": "Midnight alert, lights out, neighbor turns toward your window.",
+          "choice": {
+            "A": "Close the curtains and hide",
+            "B": "Wave at him"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "NO VOTES -> B (more dramatic): you waved"
+        },
+        {
+          "part": 2,
+          "folder": "s01p02",
+          "date": "2026-12-03",
+          "summary": "Nobody voted so you waved. He waved back too slowly; you blink and he's gone, his door wide open: it saw you. Dog shaking. Three knocks downstairs, Mom's voice: 'Honey, it's Mom. Open the door.' Mom never says honey. Real Mom texts: stuck at work until 6, whatever is at the door is NOT me."
         }
       ]
     }
@@ -159,6 +203,11 @@
       "date": "2026-12-01",
       "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
       "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
+    },
+    {
+      "date": "2026-12-03",
+      "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
+      "how": "no specific trend"
     }
   ],
   "goal_day30": {

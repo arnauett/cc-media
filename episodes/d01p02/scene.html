@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const tVote = S('vote'), tSeen = S('seen'), tTyler = S('tyler'), tStory = S('story'), tDm = S('dm'), tDmtext = S('dmtext'), tJake = S('jake'), tCta = S('cta');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6' } }, extra);
+const blush = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const LOVE = "I think I'm in love with you";
+const ASK = 'yes it was for you maya. prom?';
+const tAsk = 0.35;
+const chat = (t, extra = {}) => E.bigPhone(t, Object.assign({ kind: 'chat', title: 'CLASS OF 2027', members: '47 members', y: 1010, s: 0.95,
+  msgs: [ { from: 'NOAH', text: LOVE, at: 0, me: true }, { from: 'NOAH', text: ASK, at: tAsk, me: true } ].concat(extra.msgs || []), seen: extra.seen }));
+const TYLER = { from: 'TYLER', text: 'she already said no to 3 guys', at: W('tyler') - 0.1, color: '#ff7a1a' };
+const pill = `<g filter="url(#sh)"><rect x="360" y="60" width="380" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="550" y="112" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PROM IN 6 DAYS</text></g>`;
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [W('second')],
+  shots: [
+    // 0 hook: Noah's question in the class chat
+    { from: 0, to: tVote, bg: 'bedroomNight', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true },
+    // 1 vote payoff: tie -> the brave one
+    { from: tVote, to: tSeen, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 }, dim: 0.45, dof: true },
+    // 2 seen by 47, skulls
+    { from: tSeen, to: tTyler, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true },
+    // 3 Tyler's reply -> Noah reacts
+    { from: tTyler, to: tStory, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.3, 1.45], cy: 900 }, kevin: blush('shock', { arms: 'phone', s: 0.95, y: 1760 }) },
+    // 4 Maya's story: two prom tickets
+    { from: tStory, to: tDm, bg: 'black', trans: 'glitch', cam: { zoom: [1.0, 1.05], cy: 1000 } },
+    // 5 DM notification, Noah sweating
+    { from: tDm, to: tDmtext, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.15, 1.3], cy: 900 }, kevin: blush('shock', { arms: 'up', s: 0.95, y: 1760, sweat: true }) },
+    // 6 the DM
+    { from: tDmtext, to: tJake, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 }, dof: true },
+    // 7 Jake's warning
+    { from: tJake, to: tCta, bg: 'bedroomNight', trans: 'glitch', cam: { zoom: [1.0, 1.08], cy: 1000 }, dof: true },
+    // 8 choice
+    { from: tCta, to: T + 1, bg: 'bedroomNight', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 2/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => pill },
+    { type: 'custom', from: 0, to: tVote - 0.02, draw: (t) => chat(t) },
+    { type: 'bigTitle', from: W('forty', 0) - 0.1, to: tVote - 0.05, y: 1180, size: 110, lines: ['47 PEOPLE', 'WATCHING'], colors: ['#fff', '#ff2d55'], rot: -3 },
+    { type: 'vote', from: tVote, to: tSeen - 0.05, a: 'Say he got hacked', b: 'Own it, ask her', pa: 50, pb: 50, title: 'YOUR VOTE: TIE 1-1', winner: 'B' },
+    { type: 'sticker', from: W('brave') - 0.1, to: tSeen - 0.05, x: 540, y: 1160, text: 'HE OWNED IT', size: 110, rot: -5, color: '#ffe14a' },
+    { type: 'custom', from: tSeen, to: tTyler - 0.02, draw: (t) => chat(t, { seen: { at: W('seen') - 0.1, text: 'Seen by 47' } }) },
+    { type: 'bigTitle', from: W('skulls') - 0.1, to: tTyler - 0.05, y: 1110, size: 110, lines: ['12 SKULLS'], colors: ['#fff'], rot: 3 },
+    { type: 'phone', from: tTyler, to: tStory - 0.05, y: 330, sender: 'TYLER', text: 'she already said no to 3 guys' },
+    { type: 'custom', from: tStory, to: tDm - 0.02, draw: (t) => E.storyScreen(t, tStory, { dur: tDm - tStory, capAt: W('guess') - 0.1, caption: 'guess who...' }) },
+    { type: 'sticker', from: W('two', 0) - 0.1, to: tDm - 0.05, x: 540, y: 250, text: 'TWO TICKETS', size: 96, rot: -4, color: '#ffe14a' },
+    { type: 'phone', from: W('dm') - 0.1, to: tDmtext - 0.05, y: 300, sender: 'NEW MESSAGE', text: 'maya: hey' },
+    { type: 'custom', from: tDmtext, to: tJake - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'maya', members: 'Active now', y: 1010, s: 0.95, msgs: [
+      { from: 'MAYA', text: 'meet me at my locker', at: tDmtext, color: '#e0457b' },
+      { from: 'MAYA', text: '7:45', at: W('seven') - 0.1, color: '#e0457b' },
+      { from: 'MAYA', text: 'come alone', at: W('come') - 0.1, color: '#e0457b' } ] }) },
+    { type: 'bigTitle', from: W('alone', 0) - 0.05, to: tJake - 0.05, y: 1300, size: 120, lines: ['COME ALONE'], colors: ['#ff2d55'], rot: 0 },
+    { type: 'custom', from: tJake, to: tCta - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'JAKE', members: 'Active now', y: 1010, s: 0.95, msgs: [
+      { from: 'JAKE', text: "bro DON'T go", at: W('bro') - 0.1, color: '#17a84d' },
+      { from: 'JAKE', text: 'i know who the 2nd ticket is for', at: W('know') - 0.1, color: '#17a84d' } ] }) },
+    { type: 'bigTitle', from: W('second') - 0.1, to: tCta - 0.05, y: 1250, size: 110, lines: ['WHO IS IT', 'FOR?!'], colors: ['#fff', '#ff2d55'], rot: -3, glitch: true },
+    { type: 'custom', from: tCta, to: T + 5, draw: (t) => `<g opacity="0.3">${E.bigPhone(t, { kind: 'chat', title: 'JAKE', members: 'Active now', y: 1010, s: 0.95, msgs: [ { from: 'JAKE', text: "bro DON'T go", at: 0, color: '#17a84d' }, { from: 'JAKE', text: 'i know who the 2nd ticket is for', at: 0, color: '#17a84d' } ] })}</g>` },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Meet Maya alone', b: 'Call Jake first', hiA: W('maya', 3), hiB: W('jake', 1), cta: W('comment'), feature: false, follow: 'DAY 3', followAt: W('follow') },
+  ],
+  punches: [W('prom', 0), W('brave'), W('skulls'), W('tickets'), W('alone', 0), W('second')],
+  shakes: [{ t: W('forty', 0), d: 0.3, a: 10 }, { t: W('skulls'), d: 0.3, a: 10 }, { t: W('alone', 0), d: 0.35, a: 12 }, { t: W('second'), d: 0.35, a: 12 }],
+  fx: [ (t) => E.flash(t, W('story'), '#fff'), (t) => [0, 1, 2, 3, 4].map(i => E.fx.icon('skull', 180 + i * 180, 1520 - (i % 2) * 60, t, W('skulls') - 0.2 + i * 0.08, 0.8)).join(''), (t) => E.fx.icon('heart', 860, 700, t, W('dm') + 0.1, 1.0) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

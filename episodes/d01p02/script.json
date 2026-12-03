@@ -1,0 +1,175 @@
+{
+ "episode": "d01p02",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Noah just asked Maya to prom... in a group chat with forty-seven people.",
+   "gap": 0.18
+  },
+  {
+   "key": "vote",
+   "text": "Your vote was a tie. One to one. So he went with the brave one.",
+   "gap": 0.15
+  },
+  {
+   "key": "seen",
+   "text": "Seen by forty-seven. Twelve skulls.",
+   "gap": 0.15
+  },
+  {
+   "key": "tyler",
+   "text": "Tyler: she already said no to three guys.",
+   "gap": 0.18
+  },
+  {
+   "key": "story",
+   "text": "Then Maya posts a story. Two prom tickets. Caption: guess who.",
+   "gap": 0.2
+  },
+  {
+   "key": "dm",
+   "text": "One minute later, a DM. From Maya.",
+   "gap": 0.15
+  },
+  {
+   "key": "dmtext",
+   "text": "Meet me at my locker. Seven forty-five. Come alone.",
+   "gap": 0.2
+  },
+  {
+   "key": "jake",
+   "text": "Then Jake: bro, don't go. I know who the second ticket is for.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: go meet Maya alone. B: call Jake first. Comment A or B, and follow for day three."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "notify",
+   "word": "prom",
+   "nth": 0,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "forty",
+   "nth": 0
+  },
+  {
+   "type": "riser",
+   "line": "vote",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "brave",
+   "freq": 1568
+  },
+  {
+   "type": "pop",
+   "word": "forty",
+   "nth": 1
+  },
+  {
+   "type": "scratch",
+   "word": "skulls",
+   "gain": 0.45
+  },
+  {
+   "type": "notify",
+   "word": "tyler",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "three"
+  },
+  {
+   "type": "shutter",
+   "word": "story",
+   "gain": 0.6
+  },
+  {
+   "type": "pop",
+   "word": "tickets"
+  },
+  {
+   "type": "scratch",
+   "word": "who",
+   "gain": 0.45
+  },
+  {
+   "type": "notify",
+   "word": "dm",
+   "gain": 0.6
+  },
+  {
+   "type": "heartbeat",
+   "line": "dmtext",
+   "dur": 2.6,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "alone",
+   "nth": 0
+  },
+  {
+   "type": "notify",
+   "word": "jake",
+   "gain": 0.6
+  },
+  {
+   "type": "drone",
+   "word": "second",
+   "dur": 2.0,
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "Maya",
+   "nth": 3,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "Jake",
+   "nth": 1,
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Go meet Maya alone",
+  "B": "Call Jake first"
+ }
+}

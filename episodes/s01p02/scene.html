@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const tBack = S('back'), tBlink = S('blink'), tSaw = S('saw'), tDog = S('dog'), tKnock = S('knock'), tVoice = S('voice'), tNever = S('never'), tBuzz = S('buzz'), tMsg = S('msg'), tCta = S('cta');
+const tGone = W('blink') + 0.25;
+const k0 = W('three'), knocks = [k0, k0 + 0.35, k0 + 0.7];
+const dark = [0, 0, 0, 0];
+const street = (t, o = {}) => E.streetlights(t, [-120, 300, 720, 1140], dark) + (o.gone ? `<g transform="translate(560 1130) scale(0.55)"><rect x="-110" y="-560" width="220" height="560" fill="#c98a3a" opacity="0.85"/><rect x="-110" y="-560" width="220" height="560" fill="#ffb347" opacity="${0.25 + 0.15 * Math.sin(t * 9)}"/></g>` : E.neighbor(560, 1130, 0.55, t, Object.assign({ door: true, turn: 1, smile: 1 }, o)));
+const momChat = (t, at0) => E.bigPhone(t, { kind: 'chat', title: 'MOM', members: 'online', y: 1010, s: 0.95, msgs: [
+  { from: 'MOM', text: 'stuck at work until 6', at: at0, color: '#1c6fe0' },
+  { from: 'MOM', text: 'whatever is at the door', at: Math.max(at0, W('whatever') - 0.1), color: '#1c6fe0' },
+  { from: 'MOM', text: 'it is NOT me', at: Math.max(at0, W('not', 0) - 0.15), color: '#e0243b' } ] });
+const knockFx = (t) => knocks.map(k => E.knock(t, k, 540, 1000)).join('');
+window.EP = {
+  day: 0, dynamic: true, grain: true,
+  glitches: [W('blink'), tSaw],
+  shots: [
+    // 0 hook: you wave at him through the window
+    { from: 0, to: tBack, bg: 'streetNight', cam: { zoom: [1.0, 1.08], cy: 1000 }, dof: false, extra: (t) => street(t) + E.windowPOV(t, 0) + E.povHand(t, 820, 1520, 1.05, 1) },
+    // 1 he waves back, too slowly
+    { from: tBack, to: tBlink, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.8, 2.1], cy: 1000, cx: 560 }, dof: false, extra: (t) => street(t, { wave: 1, waveSpeed: 1.3 }) },
+    // 2 blink: he's gone, door open
+    { from: tBlink, to: tSaw, bg: 'streetNight', cam: { zoom: [1.3, 1.45], cy: 1000, cx: 560 }, dof: false, extra: (t) => street(t, { gone: t > tGone, wave: 1, waveSpeed: 1.3 }) + E.windowPOV(t, 0) + (t > W('blink') && t < tGone ? '<rect x="-400" y="-400" width="1880" height="2720" fill="#000"/>' : '') },
+    // 3 it saw you
+    { from: tSaw, to: tDog, bg: 'black', trans: 'glitch', cam: { zoom: [1.0, 1.1], cy: 960 } },
+    // 4 dog shaking
+    { from: tDog, to: tKnock, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.1, 1.2], cy: 1150 }, dof: true, extra: (t) => `<g transform="translate(${t > W('shaking') ? Math.sin(t * 60) * 6 : 0} 0)">${E.dog(640, 1420, 1.35, t, { c: '#6b4a32', growl: t < W('stops') })}</g>` },
+    // 5 three knocks downstairs
+    { from: tKnock, to: tVoice, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.15], cy: 1000 }, extra: (t) => knockFx(t) },
+    // 6 mom's voice from behind the door
+    { from: tVoice, to: tNever, bg: 'hallNight', cam: { zoom: [1.2, 1.45], cy: 1000 }, extra: (t) => knockFx(t) },
+    // 7 mom never calls you honey
+    { from: tNever, to: tBuzz, bg: 'hallNight', trans: 'glitch', cam: { zoom: [1.5, 1.7], cy: 1000 } },
+    // 8-9 the real mom texts
+    { from: tBuzz, to: tCta, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.05, 1.15], cy: 1000 }, dof: true },
+    // 10 choice
+    { from: tCta, to: T + 1, bg: 'hallNight', cam: { zoom: [1.0, 1.0], cy: 960 }, dim: 0.35, extra: (t) => knockFx(t) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 2' },
+    { type: 'bigTitle', from: 0.05, to: tBack - 0.05, y: 250, size: 100, lines: ['NOBODY VOTED...', 'SO YOU WAVED'], colors: ['#fff', '#ff2d55'], rot: 0, stagger: 0.5 },
+    { type: 'bigTitle', from: W('slowly', 0) - 0.1, to: tBlink - 0.05, y: 300, size: 110, lines: ['HE WAVES BACK'], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: W('gone') - 0.1, to: tSaw - 0.05, y: 250, size: 120, lines: ["HE'S GONE"], colors: ['#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: tSaw, to: tDog - 0.05, y: 960, size: 170, lines: ['IT SAW', 'YOU'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: knocks[0] - 0.05, to: tVoice - 0.05, y: 360, size: 120, lines: ['KNOCK'], colors: ['#fff'], rot: -4 },
+    { type: 'bigTitle', from: knocks[1] - 0.05, to: tVoice - 0.05, y: 500, size: 120, lines: ['KNOCK'], colors: ['#fff'], rot: 3 },
+    { type: 'bigTitle', from: knocks[2] - 0.05, to: tVoice - 0.05, y: 640, size: 120, lines: ['KNOCK'], colors: ['#ff2d55'], rot: -2 },
+    { type: 'bubble', from: W('honey', 0) - 0.15, to: tNever - 0.05, x: 540, y: 420, text: "Honey, it's Mom. Open the door.", tail: 'left' },
+    { type: 'bigTitle', from: W('never') - 0.1, to: tBuzz - 0.05, y: 330, size: 105, lines: ['MOM NEVER SAYS', '"HONEY"'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'custom', from: tBuzz, to: tCta - 0.02, draw: (t) => momChat(t, W('mom', 2) - 0.1) },
+    { type: 'bigTitle', from: W('not', 0) - 0.1, to: tCta - 0.05, y: 1260, size: 120, lines: ["IT'S NOT MOM"], colors: ['#ff2d55'], rot: 0 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Open the door', b: 'Hide in closet', hiA: W('open', 2), hiB: W('hide'), cta: W('comment'), feature: false, follow: 'PART 3', followAt: W('follow') },
+  ],
+  punches: [W('waved'), W('gone'), tSaw + 0.05, knocks[0], knocks[2], W('honey', 1), W('not', 0)],
+  shakes: [{ t: W('gone'), d: 0.3, a: 10 }, { t: tSaw + 0.05, d: 0.4, a: 14 }].concat(knocks.map(k => ({ t: k, d: 0.2, a: 14 }))).concat([{ t: W('not', 0), d: 0.4, a: 14 }]),
+  fx: [ (t) => E.flash(t, tSaw, '#ff2d55'), (t) => E.flash(t, W('not', 0), '#fff') ],
+  captions: { y: 1660, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
