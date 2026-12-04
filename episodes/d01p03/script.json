@@ -1,0 +1,170 @@
+{
+ "episode": "d01p03",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Noah brought Maya flowers... and she handed him a prom ticket. For Jake.",
+   "gap": 0.18
+  },
+  {
+   "key": "vote",
+   "text": "Seven of you said go alone. One said call Jake. So he went alone.",
+   "gap": 0.15
+  },
+  {
+   "key": "locker",
+   "text": "Seven forty-five. Her locker. Best hoodie. Flowers.",
+   "gap": 0.15
+  },
+  {
+   "key": "smile",
+   "text": "Maya smiles, opens her locker, and pulls out the second ticket.",
+   "gap": 0.12
+  },
+  {
+   "key": "name",
+   "text": "It has a name on it. Jake.",
+   "gap": 0.18
+  },
+  {
+   "key": "favor",
+   "text": "Can you give this to him? And maybe delete that message. It's kinda weird.",
+   "gap": 0.2
+  },
+  {
+   "key": "tyler",
+   "text": "Behind him, Tyler filmed everything.",
+   "gap": 0.12
+  },
+  {
+   "key": "post",
+   "text": "Posted: he thought it was for him. Three hundred views in ten minutes.",
+   "gap": 0.2
+  },
+  {
+   "key": "jake",
+   "text": "Then Jake texts: bro, I was gonna say no to her. For you.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: give Jake the ticket. B: rip it up. Comment A or B, and follow for day four."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "pop",
+   "word": "flowers",
+   "nth": 0
+  },
+  {
+   "type": "scratch",
+   "word": "jake",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "riser",
+   "line": "vote",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "alone",
+   "nth": 1,
+   "freq": 1568
+  },
+  {
+   "type": "notify",
+   "word": "seven",
+   "nth": 1,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "word": "flowers",
+   "nth": 1
+  },
+  {
+   "type": "pop",
+   "word": "second"
+  },
+  {
+   "type": "thud",
+   "word": "jake",
+   "nth": 2
+  },
+  {
+   "type": "scratch",
+   "word": "weird",
+   "gain": 0.45
+  },
+  {
+   "type": "shutter",
+   "word": "filmed",
+   "gain": 0.6
+  },
+  {
+   "type": "notify",
+   "word": "posted",
+   "gain": 0.6
+  },
+  {
+   "type": "pop",
+   "word": "three"
+  },
+  {
+   "type": "notify",
+   "word": "texts",
+   "gain": 0.6
+  },
+  {
+   "type": "drone",
+   "word": "for",
+   "nth": 2,
+   "dur": 2.0,
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "give",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "rip",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Give Jake the ticket",
+  "B": "Rip it up"
+ }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tDark = S('dark'), tStop = S('stop'), tCreak = S('creak'), tSteps = S('steps'), tBuzz = S('buzz'), tAlert = S('alert'), tLight = S('light'), tStop2 = S('stop2'), tWhisper = S('whisper'), tCta = S('cta');
+const tLit = WL('buzz', 'lights');
+// front door of hallNight swinging open by itself (door frame x 400-680, y 640-1400)
+const doorOpen = (t, t0) => { const k = E.easeInOut(E.cl((t - t0) / 1.4)), w = 280 * (1 - 0.8 * k);
+  return `<rect x="400" y="640" width="280" height="760" fill="#05070f"/><rect x="400" y="640" width="280" height="760" fill="#8fa3d9" opacity="${0.18 * k}"/>
+    <polygon points="400,640 ${400 + w},${640 + 60 * k} ${400 + w},${1400 - 60 * k} 400,1400" fill="#2b2016" stroke="#3d2f22" stroke-width="10"/>
+    <polygon points="680,1402 400,1402 ${400 - 200 * k},1700 ${680 + 260 * k},1700" fill="#8fa3d9" opacity="${0.12 * k}"/>`; };
+// footprints climbing the stairs toward you
+const st = WL('steps', 'footsteps');
+const steps = [0, 1, 2, 3, 4, 5].map(i => ({ x: 540 + (i % 2 ? 60 : -60) * (1 + i * 0.25), y: 1440 + i * 85, at: st + 0.2 + i * 0.45 }));
+const closet = (t, o = {}) => E.closetPOV(t, Object.assign({ dogEyes: [300, 1560] }, o));
+const glowAt = (t) => E.cl((t - tLit) / 0.3);
+window.EP = {
+  day: 0, dynamic: true, grain: true,
+  glitches: [WL('creak', 'nobody'), tWhisper],
+  shots: [
+    // 0 hook: inside the closet, vote card
+    { from: 0, to: tDark, bg: 'black', cam: { zoom: [1.0, 1.06], cy: 960 }, extra: (t) => closet(t) },
+    // 1 squeezed in with your dog
+    { from: tDark, to: tStop, bg: 'black', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 1300 }, extra: (t) => closet(t, { lit: 0.12 }) + `<g opacity="0.55">${E.dog(330, 1700, 1.1, t, { c: '#2a2018' })}</g>` },
+    // 2 the knocking stops
+    { from: tStop, to: tCreak, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1000 } },
+    // 3 the door opens by itself
+    { from: tCreak, to: tSteps, bg: 'hallNight', cam: { zoom: [1.15, 1.35], cy: 1020 }, extra: (t) => doorOpen(t, WL('creak', 'creaks') - 0.1) },
+    // 4 footsteps on the stairs
+    { from: tSteps, to: tBuzz, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 }, extra: (t) => doorOpen(t, -5) + E.footsteps(t, steps) },
+    // 5 your phone lights up
+    { from: tBuzz, to: tAlert, bg: 'black', trans: 'whip', cam: { zoom: [1.05, 1.15], cy: 1100 }, extra: (t) => closet(t, { glow: glowAt(t) }) },
+    // 6 alert 3 of 3
+    { from: tAlert, to: tLight, bg: 'black', cam: { zoom: [1.0, 1.04], cy: 960 }, extra: (t) => closet(t, { glow: 1 }) },
+    // 7 light attracts it
+    { from: tLight, to: tStop2, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.12], cy: 1000 }, extra: (t) => closet(t, { glow: 1, lit: 0.5 }) },
+    // 8 footsteps stop outside your door
+    { from: tStop2, to: tWhisper, bg: 'black', trans: 'glitch', cam: { zoom: [1.1, 1.2], cy: 1000 }, extra: (t) => closet(t, { glow: 0.8, shadow: E.cl((t - WL('stop2', 'right')) / 0.8) }) },
+    // 9 whisper in your own voice
+    { from: tWhisper, to: tCta, bg: 'black', cam: { zoom: [1.2, 1.35], cy: 900 }, extra: (t) => closet(t, { glow: 0.8, shadow: 1 }) },
+    // 10 choice
+    { from: tCta, to: T + 1, bg: 'black', cam: { zoom: [1.0, 1.0], cy: 960 }, dim: 0.3, extra: (t) => closet(t, { glow: 0.6, shadow: 1 }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 3' },
+    { type: 'bigTitle', from: 0.05, to: tDark - 0.05, y: 280, size: 105, lines: ['YOU CHOSE', 'THE CLOSET'], colors: ['#fff', '#ff2d55'], rot: 0, stagger: 0.4 },
+    { type: 'vote', from: WL('hook', 'nine') - 0.2, to: tDark - 0.05, a: 'Open the door', b: 'Hide in closet', pa: 0, pb: 100, title: 'YOUR VOTE: 9 TO 0', winner: 'B' },
+    { type: 'bigTitle', from: WL('dark', 'total') - 0.1, to: tStop - 0.05, y: 330, size: 110, lines: ['TOTAL', 'DARKNESS'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: WL('stop', 'stops') - 0.1, to: tCreak - 0.05, y: 330, size: 130, lines: ['SILENCE'], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: WL('creak', 'nobody') - 0.1, to: tSteps - 0.05, y: 300, size: 100, lines: ['NOBODY', 'OPENED IT'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tSteps, to: tBuzz - 0.05, y: 330, size: 110, lines: ['FOOTSTEPS'], colors: ['#fff'], rot: -2 },
+    { type: 'bigTitle', from: WL('steps', 'slow') - 0.1, to: tBuzz - 0.05, y: 470, size: 90, lines: ['ON THE STAIRS'], colors: ['#ff2d55'], rot: 2 },
+    { type: 'custom', from: tLit - 0.05, to: tLight - 0.02, draw: (t) => E.bigPhone(t, { kind: 'alert', y: 1000, s: 0.95, clock: '1:13', alert: { at: tLit, head: 'ALERT 3 OF 3', text: 'IT IS INSIDE A HOME ON YOUR STREET. TURN OFF EVERY SCREEN.', cps: 24 } }) },
+    { type: 'bigTitle', from: tLight, to: tStop2 - 0.05, y: 330, size: 110, lines: ['LIGHT', 'ATTRACTS IT'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'bigTitle', from: WL('light', 'only') - 0.1, to: tStop2 - 0.05, y: 1250, size: 90, lines: ['YOUR SCREEN = THE', 'ONLY LIGHT'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: WL('stop2', 'right') - 0.1, to: tWhisper - 0.05, y: 300, size: 100, lines: ['RIGHT OUTSIDE', 'YOUR DOOR'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: WL('whisper', 'own') - 0.1, to: tCta - 0.05, y: 300, size: 105, lines: ['IN YOUR', 'OWN VOICE'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bubble', from: WL('whisper', 'know') - 0.15, to: tCta - 0.05, x: 540, y: 1180, text: "I know you're in there.", tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Throw the phone', b: 'Stay silent', hiA: WL('cta', 'throw'), hiB: WL('cta', 'stay'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 4', followAt: WL('cta', 'follow') },
+  ],
+  punches: [WL('hook', 'nine'), WL('stop', 'stops'), WL('creak', 'nobody'), tLit, tLight, WL('stop2', 'right'), WL('whisper', 'know')],
+  shakes: [{ t: WL('creak', 'nobody'), d: 0.3, a: 10 }].concat(steps.map(s => ({ t: s.at, d: 0.15, a: 8 }))).concat([{ t: tLit, d: 0.3, a: 10 }, { t: WL('whisper', 'know'), d: 0.4, a: 14 }]),
+  fx: [ (t) => E.flash(t, tLit, '#cfe3ff'), (t) => E.flash(t, WL('whisper', 'know'), '#ff2d55') ],
+  captions: { y: 1660, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

@@ -1,0 +1,179 @@
+{
+ "episode": "s01p03",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You chose the closet. Nine votes to zero.",
+   "gap": 0.2
+  },
+  {
+   "key": "dark",
+   "text": "You squeeze in with your dog. Total darkness.",
+   "gap": 0.2
+  },
+  {
+   "key": "stop",
+   "text": "Downstairs, the knocking stops.",
+   "gap": 0.35
+  },
+  {
+   "key": "creak",
+   "text": "Then the front door creaks open. Nobody opened it.",
+   "gap": 0.2
+  },
+  {
+   "key": "steps",
+   "text": "Footsteps. On the stairs. Slow.",
+   "gap": 0.25
+  },
+  {
+   "key": "buzz",
+   "text": "And then your phone lights up. Alert three of three.",
+   "gap": 0.15
+  },
+  {
+   "key": "alert",
+   "text": "It is inside a home on your street. Turn off every screen.",
+   "gap": 0.15
+  },
+  {
+   "key": "light",
+   "text": "Light attracts it. And your screen is the only light in the house.",
+   "gap": 0.25
+  },
+  {
+   "key": "stop2",
+   "text": "The footsteps stop. Right outside your door.",
+   "gap": 0.3
+  },
+  {
+   "key": "whisper",
+   "text": "Then a whisper through the slats. In your own voice: I know you're in there.",
+   "gap": 0.35
+  },
+  {
+   "key": "cta",
+   "text": "A: throw the phone out. B: stay silent. Comment A or B, and follow for part four."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "riser",
+   "line": "hook",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "zero",
+   "freq": 1175
+  },
+  {
+   "type": "heartbeat",
+   "line": "dark",
+   "dur": 2.4,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "stops",
+   "nth": 0
+  },
+  {
+   "type": "drone",
+   "word": "creaks",
+   "dur": 2.0,
+   "gain": 0.45
+  },
+  {
+   "type": "thud",
+   "word": "nobody"
+  },
+  {
+   "type": "thud",
+   "word": "footsteps",
+   "nth": 0
+  },
+  {
+   "type": "thud",
+   "word": "stairs"
+  },
+  {
+   "type": "thud",
+   "word": "slow"
+  },
+  {
+   "type": "notify",
+   "word": "lights",
+   "gain": 0.7
+  },
+  {
+   "type": "scratch",
+   "word": "three",
+   "nth": 1,
+   "gain": 0.4
+  },
+  {
+   "type": "heartbeat",
+   "line": "light",
+   "dur": 3.0,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "stop",
+   "nth": 1
+  },
+  {
+   "type": "drone",
+   "word": "whisper",
+   "dur": 2.5,
+   "gain": 0.45
+  },
+  {
+   "type": "scratch",
+   "word": "know",
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "throw",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "stay",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Throw the phone out",
+  "B": "Stay silent"
+ }
+}

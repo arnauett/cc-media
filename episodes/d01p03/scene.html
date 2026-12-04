@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+// word time inside a given line
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tLocker = S('locker'), tSmile = S('smile'), tName = S('name'), tFavor = S('favor'), tTyler = S('tyler'), tPost = S('post'), tJake = S('jake'), tCta = S('cta');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6' } }, extra);
+const blush = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const pill = `<g filter="url(#sh)"><rect x="360" y="60" width="380" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="550" y="112" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PROM IN 5 DAYS</text></g>`;
+const tJakeHook = WL('hook', 'jake'), tJakeName = WL('name', 'jake');
+const pop = (t, t0, d = 0.25) => E.back(E.cl((t - t0) / d));
+// ticket in Maya's hand popping toward the camera
+const bigTicket = (t, t0, y = 900, sc = 1.7) => { const k = pop(t, t0, 0.3); return k > 0 ? E.ticket(540, y, sc * k, 'JAKE', { rot: -6 }) : ''; };
+// Tyler's phone recording frame
+const rec = (t) => `<g><rect x="60" y="200" width="960" height="1500" fill="none" stroke="#fff" stroke-width="6" opacity="0.9"/>
+  ${[[60, 200, 1, 1], [1020, 200, -1, 1], [60, 1700, 1, -1], [1020, 1700, -1, -1]].map(([x, y, sx, sy]) => `<path d="M${x} ${y + sy * 90} V${y} H${x + sx * 90}" stroke="#fff" stroke-width="16" fill="none"/>`).join('')}
+  <circle cx="150" cy="290" r="22" fill="#ff2d55" opacity="${Math.floor(t * 2) % 2 ? 1 : 0.3}"/><text x="190" y="306" font-family="Anton" font-size="48" fill="#fff">REC</text>
+  <text x="930" y="306" text-anchor="end" font-family="Anton" font-size="48" fill="#fff">00:0${Math.min(9, Math.floor(t - tTyler + 3))}</text></g>`;
+// the posted clip with a view counter
+const post = (t) => {
+  const k = pop(t, tPost, 0.3), v = Math.round(300 * E.easeOut(E.cl((t - WL('post', 'three')) / 1.2)));
+  return `<g transform="translate(540 1000) scale(${0.95 * k}) translate(-540 -1000)" filter="url(#sh)"><clipPath id="cpPost"><rect x="190" y="320" width="700" height="1360" rx="52"/></clipPath><rect x="160" y="280" width="760" height="1440" rx="80" fill="#0c0c10" stroke="#5a5a66" stroke-width="10"/><rect x="190" y="320" width="700" height="1360" rx="52" fill="#e8e1cf"/>
+    <g clip-path="url(#cpPost)"><g transform="translate(540 1180) scale(0.62) translate(-540 -1180)">${E.extraBG.schoolHall()}${E.kevin(blush('sad', { x: 300, y: 1760, s: 0.72 }), t)}${E.flowers(470, 1500, 1.0, { rot: 18, wilt: 1 })}${E.girl(800, 1720, 0.95, t, { look: 'awkward', hold: true, flip: true })}</g></g>
+    <rect x="190" y="320" width="700" height="1360" rx="52" fill="#000" opacity="0.15"/>
+    <rect x="230" y="420" width="620" height="200" rx="24" fill="#fff"/><text x="540" y="505" text-anchor="middle" font-family="Archivo Black" font-size="46" fill="#111">POV: he thought it</text><text x="540" y="575" text-anchor="middle" font-family="Archivo Black" font-size="46" fill="#111">was for him</text>
+    <rect x="230" y="1400" width="620" height="110" rx="55" fill="#111" opacity="0.85"/><text x="540" y="1475" text-anchor="middle" font-family="Anton" font-size="62" fill="#fff">${v} VIEWS</text></g>`;
+};
+const hall = (t, o = {}) => (o.maya ? E.girl(o.mx || 790, 1720, o.ms || 0.95, t, { look: o.look || 'smile', hold: o.hold, flip: true }) : '');
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tJakeName, tTyler],
+  shots: [
+    // 0 hook: flowers vs a ticket for Jake
+    { from: 0, to: tVote, bg: 'schoolHall', cam: { zoom: [1.0, 1.06], cy: 1100 },
+      kevin: blush('shock', { x: 300, y: 1760, s: 0.72 }), extra: (t) => hall(t, { maya: true, hold: true, look: 'smile' }) + E.flowers(470, 1500, 1.0, { rot: 18, wilt: E.cl((t - tJakeHook) / 0.6) }) + bigTicket(t, tJakeHook - 0.15, 660, 1.3) },
+    // 1 vote payoff
+    { from: tVote, to: tLocker, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 }, dim: 0.45, dof: true },
+    // 2 7:45 at her locker, best hoodie, flowers
+    { from: tLocker, to: tSmile, bg: 'schoolHall', trans: 'zoom', cam: { zoom: [1.1, 1.25], cy: 1150 },
+      kevin: blush('determined', { x: 540, y: 1760, s: 0.85 }), extra: (t) => E.flowers(730, 1460, 1.15 * pop(t, WL('locker', 'flowers')), { rot: 16 }) },
+    // 3 Maya smiles and pulls out the second ticket
+    { from: tSmile, to: tName, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.15, 1.3], cy: 1150, cx: 620 },
+      extra: (t) => hall(t, { maya: true, mx: 620, ms: 1.05, hold: t > WL('smile', 'pulls'), look: 'smile' }) + (t > WL('smile', 'second') ? E.ticket(880, 920, 0.8 * pop(t, WL('smile', 'second')), '', { rot: 12 }) : '') },
+    // 4 the name on it: JAKE
+    { from: tName, to: tFavor, bg: 'schoolHall', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1000 }, dof: true, extra: (t) => E.ticket(540, 950, 1.7 * pop(t, tName, 0.3), t > tJakeName - 0.1 ? 'JAKE' : '', { rot: -6 }) },
+    // 5 the favor + "delete that message"
+    { from: tFavor, to: tTyler, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1150 },
+      kevin: blush('shock', { x: 300, y: 1760, s: 0.72, sweat: true }), extra: (t) => hall(t, { maya: true, hold: true, look: 'awkward' }) + E.flowers(470, 1500, 1.0, { rot: 18, wilt: E.cl((t - WL('favor', 'delete')) / 0.8) }) + E.ticket(1010, 1080, 0.45, 'JAKE', { rot: 10 }) },
+    // 6 Tyler filmed everything (his camera POV)
+    { from: tTyler, to: tPost, bg: 'schoolHall', trans: 'glitch', cam: { zoom: [1.25, 1.4], cy: 1200 },
+      kevin: blush('sad', { x: 300, y: 1760, s: 0.72 }), extra: (t) => hall(t, { maya: true, hold: true, look: 'awkward' }) + E.flowers(470, 1500, 1.0, { rot: 18, wilt: 1 }) },
+    // 7 posted: POV he thought it was for him
+    { from: tPost, to: tJake, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 } },
+    // 8 Jake's text
+    { from: tJake, to: tCta, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1000 }, dof: true },
+    // 9 choice
+    { from: tCta, to: T + 1, bg: 'schoolHall', cam: { zoom: [1.0, 1.03], cy: 1000 }, dof: true, extra: (t) => E.ticket(540, 700, 0.9, 'JAKE', { rot: -6 }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 3/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => pill },
+    { type: 'bigTitle', from: 0.05, to: tJakeHook - 0.1, y: 300, size: 100, lines: ['HE BROUGHT', 'FLOWERS...'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bigTitle', from: tJakeHook - 0.1, to: tVote - 0.05, y: 300, size: 105, lines: ['THE TICKET', 'WAS FOR JAKE'], colors: ['#fff', '#ff2d55'], rot: -3 },
+    { type: 'vote', from: tVote, to: tLocker - 0.05, a: 'Meet Maya alone', b: 'Call Jake first', pa: 88, pb: 12, title: 'YOUR VOTE: 7 TO 1', winner: 'A' },
+    { type: 'sticker', from: WL('vote', 'went') - 0.1, to: tLocker - 0.05, x: 540, y: 1160, text: 'HE WENT ALONE', size: 104, rot: -5, color: '#ffe14a' },
+    { type: 'bigTitle', from: tLocker, to: tSmile - 0.05, y: 330, size: 130, lines: ['7:45 AM'], colors: ['#fff'], rot: 0 },
+    { type: 'sticker', from: WL('locker', 'best') - 0.1, to: tSmile - 0.05, x: 300, y: 560, text: 'BEST HOODIE', size: 80, rot: -8, color: '#3fa2ff' },
+    { type: 'bigTitle', from: WL('smile', 'second') - 0.1, to: tName - 0.05, y: 330, size: 100, lines: ['THE 2ND', 'TICKET...'], colors: ['#fff', '#ffe14a'], rot: 2 },
+    { type: 'bigTitle', from: tJakeName - 0.05, to: tFavor - 0.05, y: 400, size: 170, lines: ['JAKE?!'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bubble', from: tFavor, to: WL('favor', 'and') - 0.05, x: 560, y: 360, text: 'Can you give this to him?', tail: 'right' },
+    { type: 'bubble', from: WL('favor', 'and') - 0.05, to: tTyler - 0.05, x: 560, y: 360, text: "And maybe delete that message? It's kinda weird.", tail: 'right' },
+    { type: 'bigTitle', from: WL('favor', 'weird') - 0.1, to: tTyler - 0.05, y: 760, size: 110, lines: ['"KINDA WEIRD"'], colors: ['#ff2d55'], rot: -4 },
+    { type: 'custom', from: tTyler, to: tPost - 0.02, draw: (t) => rec(t) },
+    { type: 'bigTitle', from: WL('tyler', 'filmed') - 0.1, to: tPost - 0.05, y: 450, size: 100, lines: ['TYLER FILMED', 'EVERYTHING'], colors: ['#fff', '#ff7a1a'], rot: 0 },
+    { type: 'custom', from: tPost, to: tJake - 0.02, draw: (t) => post(t) },
+    { type: 'custom', from: tJake, to: tCta - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'JAKE', members: 'Active now', y: 1010, s: 0.95, msgs: [
+      { from: 'JAKE', text: 'bro', at: WL('jake', 'bro') - 0.1, color: '#17a84d' },
+      { from: 'JAKE', text: 'i was gonna say no to her', at: WL('jake', 'i') - 0.1, color: '#17a84d' },
+      { from: 'JAKE', text: 'for you', at: WL('jake', 'for') - 0.1, color: '#17a84d' } ] }) },
+    { type: 'bigTitle', from: WL('jake', 'for') - 0.05, to: tCta - 0.05, y: 1390, size: 120, lines: ['FOR YOU?!'], colors: ['#ffe14a'], rot: -3 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Give Jake ticket', b: 'Rip it up', hiA: WL('cta', 'give'), hiB: WL('cta', 'rip'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 4', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tJakeHook, WL('vote', 'went'), WL('smile', 'second'), tJakeName, WL('favor', 'weird'), WL('tyler', 'filmed'), WL('post', 'three'), WL('jake', 'for')],
+  shakes: [{ t: tJakeHook, d: 0.3, a: 10 }, { t: tJakeName, d: 0.35, a: 12 }, { t: WL('favor', 'weird'), d: 0.3, a: 10 }, { t: WL('jake', 'for'), d: 0.35, a: 12 }],
+  fx: [ (t) => E.flash(t, tJakeName, '#fff'), (t) => E.flash(t, tTyler, '#fff'), (t) => [0, 1, 2, 3, 4].map(i => E.fx.icon('skull', 180 + i * 180, 860 - (i % 2) * 60, t, WL('post', 'three') + i * 0.08, 0.8)).join('') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

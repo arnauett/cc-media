@@ -5,13 +5,13 @@
       "family": "fix-his-life / relationship comedy-drama",
       "prefix": "d01",
       "part_total": 7,
-      "last_part": 2,
+      "last_part": 3,
       "post_time": "19:00",
       "last_choice": {
-        "A": "Go meet Maya alone",
-        "B": "Call Jake first"
+        "A": "Give Jake the ticket",
+        "B": "Rip it up"
       },
-      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale.",
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3.",
       "history": [
         {
           "part": 1,
@@ -45,6 +45,28 @@
             "instagram": "6b10f3886393f7b525ddaf6c",
             "tiktok": "6b10f389f2ff418fa8ad3641",
             "dueAt": "2026-12-03T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 1
+            },
+            "instagram": {
+              "A": 7,
+              "B": 0
+            },
+            "note": "TikTok not counted; IG usernames not visible"
+          },
+          "result": "A 7 / B 1 -> A: go meet Maya alone"
+        },
+        {
+          "part": 3,
+          "folder": "d01p03",
+          "date": "2026-12-04",
+          "summary": "7-1 so Noah went alone to Maya's locker at 7:45 with flowers. She pulls out the 2nd prom ticket: it says JAKE. 'Can you give this to him? And maybe delete that message, it's kinda weird.' Tyler filmed it and posted 'POV: he thought it was for him' (300 views in 10 min). Jake texts: 'bro, i was gonna say no to her. for you.'",
+          "choice": {
+            "A": "Give Jake the ticket",
+            "B": "Rip it up"
           }
         }
       ]
@@ -54,13 +76,13 @@
       "family": "what-if survival / mystery, second person (YOU)",
       "prefix": "s01",
       "part_total": 5,
-      "last_part": 2,
+      "last_part": 3,
       "post_time": "23:00",
       "last_choice": {
-        "A": "Open the door",
-        "B": "Hide in the closet"
+        "A": "Throw the phone out",
+        "B": "Stay silent"
       },
-      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM.",
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock.",
       "history": [
         {
           "part": 1,
@@ -94,6 +116,28 @@
             "instagram": "6b10f3935b599d9ceaaa9dc3",
             "tiktok": "6b10f3945b599d9ceaaa9e1d",
             "dueAt": "2026-12-03T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 1
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 9 / A 0 -> B: hide in the closet"
+        },
+        {
+          "part": 3,
+          "folder": "s01p03",
+          "date": "2026-12-04",
+          "summary": "9-0 so you hid in the closet with your dog. The knocking stops; the front door creaks open by itself; slow footsteps on the stairs. Phone lights up: ALERT 3 OF 3 'It is inside a home on your street. Turn off every screen.' Light attracts it and your screen is the only light. Footsteps stop outside your door; a whisper through the slats in YOUR own voice: 'I know you're in there.'",
+          "choice": {
+            "A": "Throw the phone out",
+            "B": "Stay silent"
           }
         }
       ]
@@ -220,6 +264,11 @@
       "date": "2026-12-03",
       "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
       "how": "no specific trend"
+    },
+    {
+      "date": "2026-12-04",
+      "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
+      "how": "Tyler posts the clip with a POV caption + view counter"
     }
   ],
   "goal_day30": {
@@ -348,6 +397,37 @@
       "counted_at": "2026-12-03T05:14:26+01:00",
       "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
       "top_comments": []
+    },
+    "d01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 1
+      },
+      "instagram": {
+        "A": 7,
+        "B": 0
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run (05:10 task had not written d01p02/s01p02) via vidIQ. YouTube short m7zcA0EvqvU: @MasaLavender B (twice, counted once). Instagram reel DgfuoC3StUi (1.4K plays, 8 comments): 'A' x5, 'meet maya', 'yeah meet maya it cant be any harm' = A 7 (usernames not visible, cannot dedupe); 1 off-topic comment not counted. TikTok not counted. Result A 7 / B 1.",
+      "top_comments": [
+        "yeah meet maya it cant be any harm",
+        "meet maya"
+      ]
+    },
+    "s01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 1
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run via vidIQ. YouTube short k8B17aijxv8: B from 8 unique users (@DorannyVentura-p8u posted b 8 times, counted once; @vortremmein 'B don't listen to strangers'). Instagram reel DggJ_M9tL1v: 1 comment 'B'. TikTok not counted. Late Part 1 comments (A x3) not relevant. Result B 9 / A 0.",
+      "top_comments": [
+        "B don't listen to strangers"
+      ]
     }
   },
   "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
@@ -393,5 +473,6 @@
       "2026-12-07"
     ],
     "decide_on": "2026-12-09"
-  }
+  },
+  "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments)."
 }
