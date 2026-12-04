@@ -67,6 +67,12 @@
           "choice": {
             "A": "Give Jake the ticket",
             "B": "Rip it up"
+          },
+          "buffer_posts": {
+            "youtube": "6b12470cbc85def9b1ac34e1",
+            "instagram": "6b12470dbc85def9b1ac350c",
+            "tiktok": "6b12470df33bf60cfdaca006",
+            "dueAt": "2026-12-04T19:00:00+01:00"
           }
         }
       ]
@@ -138,6 +144,12 @@
           "choice": {
             "A": "Throw the phone out",
             "B": "Stay silent"
+          },
+          "buffer_posts": {
+            "youtube": "6b124718a18c5738a015dcae",
+            "instagram": "6b124719a18c5738a015dceb",
+            "tiktok": "6b124719a18c5738a015dd1a",
+            "dueAt": "2026-12-04T23:00:00+01:00"
           }
         }
       ]
@@ -452,6 +464,10 @@
     {
       "date": "2026-11-30",
       "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Instagram D Day 2 reel 1.4K plays / 18 likes / 8 comments (best IG so far); S Part 2 reel 219 plays. YouTube S Part 2 got 8 unique B voters overnight vs 1 on D Day 2: S drives YT comments, D drives IG."
     }
   ],
   "mystery_clues": [
