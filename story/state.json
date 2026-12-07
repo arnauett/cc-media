@@ -95,6 +95,12 @@
           "choice": {
             "A": "Call Maya",
             "B": "Leave her on read"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b44c54b0ff2c986893f",
+            "instagram": "6b163b44c706e62d56327d80",
+            "tiktok": "6b163b4533eb5c4cdc735f5b",
+            "dueAt": "2026-12-07T23:00:00+01:00"
           }
         }
       ]
@@ -194,6 +200,12 @@
           "choice": {
             "A": "Scream a warning",
             "B": "Text her"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b36214dac02093e3c7c",
+            "instagram": "6b163b37c54b0ff2c9868686",
+            "tiktok": "6b163b381a952c2c384f8b1e",
+            "dueAt": "2026-12-07T19:00:00+01:00"
           }
         }
       ]
