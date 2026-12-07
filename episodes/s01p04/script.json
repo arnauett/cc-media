@@ -1,0 +1,165 @@
+{
+ "episode": "s01p04",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You chose silence. Eight votes to one.",
+   "gap": 0.15
+  },
+  {
+   "key": "breath",
+   "text": "You press the phone to your chest. You hold your breath. Your dog doesn't move.",
+   "gap": 0.15
+  },
+  {
+   "key": "voices",
+   "text": "It whispers again. Your voice. Then your mom's. Then... nothing.",
+   "gap": 0.18
+  },
+  {
+   "key": "leave",
+   "text": "The shadow slides away from the slats. It worked.",
+   "gap": 0.15
+  },
+  {
+   "key": "hours",
+   "text": "You stay silent. For hours.",
+   "gap": 0.2
+  },
+  {
+   "key": "car",
+   "text": "Five fifty-eight AM. Headlights. Mom's car.",
+   "gap": 0.15
+  },
+  {
+   "key": "mom",
+   "text": "Mom is home. And she has no idea it's still inside.",
+   "gap": 0.15
+  },
+  {
+   "key": "hall",
+   "text": "Through the slats, you see it. Standing at the front door. Waiting.",
+   "gap": 0.15
+  },
+  {
+   "key": "keys",
+   "text": "Her keys are in the lock.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: scream a warning. B: text her. Comment A or B, and follow for the final part."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "riser",
+   "line": "hook",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "one",
+   "freq": 1175
+  },
+  {
+   "type": "heartbeat",
+   "line": "breath",
+   "dur": 2.6,
+   "gain": 0.6
+  },
+  {
+   "type": "drone",
+   "word": "whispers",
+   "dur": 2.2,
+   "gain": 0.45
+  },
+  {
+   "type": "scratch",
+   "word": "mom's",
+   "gain": 0.4
+  },
+  {
+   "type": "thud",
+   "word": "nothing"
+  },
+  {
+   "type": "riser",
+   "line": "hours",
+   "dur": 1.5,
+   "gain": 0.2
+  },
+  {
+   "type": "notify",
+   "word": "headlights",
+   "gain": 0.5
+  },
+  {
+   "type": "heartbeat",
+   "line": "mom",
+   "dur": 3.0,
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "inside"
+  },
+  {
+   "type": "drone",
+   "word": "standing",
+   "dur": 2.5,
+   "gain": 0.45
+  },
+  {
+   "type": "thud",
+   "word": "waiting"
+  },
+  {
+   "type": "scratch",
+   "word": "lock",
+   "gain": 0.5
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "scream",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "text",
+   "nth": 0,
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Scream a warning",
+  "B": "Text her"
+ }
+}

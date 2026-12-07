@@ -5,13 +5,13 @@
       "family": "fix-his-life / relationship comedy-drama",
       "prefix": "d01",
       "part_total": 7,
-      "last_part": 3,
+      "last_part": 4,
       "post_time": "19:00",
       "last_choice": {
-        "A": "Give Jake the ticket",
-        "B": "Rip it up"
+        "A": "Call Maya",
+        "B": "Leave her on read"
       },
-      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3.",
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake).",
       "history": [
         {
           "part": 1,
@@ -73,6 +73,28 @@
             "instagram": "6b12470dbc85def9b1ac350c",
             "tiktok": "6b12470df33bf60cfdaca006",
             "dueAt": "2026-12-04T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 4,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 4 / B 1 -> A: give Jake the ticket"
+        },
+        {
+          "part": 4,
+          "folder": "d01p04",
+          "date": "2026-12-07",
+          "summary": "4-1 so Noah gave Jake the ticket. Jake ('bro... you sure?') walks to Maya's table at lunch and says no in front of everyone: 'You should have asked Noah.' 200 people stare at Noah; Maya, red, asks him 'Did you tell him to say that?'. Tyler posts 'TICKET BOY part 2' (12,000 views). 9 PM Maya texts: 'call me. now. you get ONE chance'.",
+          "choice": {
+            "A": "Call Maya",
+            "B": "Leave her on read"
           }
         }
       ]
@@ -82,13 +104,13 @@
       "family": "what-if survival / mystery, second person (YOU)",
       "prefix": "s01",
       "part_total": 5,
-      "last_part": 3,
+      "last_part": 4,
       "post_time": "23:00",
       "last_choice": {
-        "A": "Throw the phone out",
-        "B": "Stay silent"
+        "A": "Scream a warning",
+        "B": "Text her"
       },
-      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock.",
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock.",
       "history": [
         {
           "part": 1,
@@ -150,6 +172,28 @@
             "instagram": "6b124719a18c5738a015dceb",
             "tiktok": "6b124719a18c5738a015dd1a",
             "dueAt": "2026-12-04T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 8 / A 1 -> B: stay silent"
+        },
+        {
+          "part": 4,
+          "folder": "s01p04",
+          "date": "2026-12-07",
+          "summary": "8-1 so you stayed silent, phone pressed to your chest. It whispered in your voice, then Mom's, then left the slats. Silent for hours. 5:58 AM: Mom's car headlights; Mom texts 'i'm home. so tired / coming in'. Through the slats you see it standing at the front door, waiting. Her keys are in the lock.",
+          "choice": {
+            "A": "Scream a warning",
+            "B": "Text her"
           }
         }
       ]
@@ -281,6 +325,11 @@
       "date": "2026-12-04",
       "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
       "how": "Tyler posts the clip with a POV caption + view counter"
+    },
+    {
+      "date": "2026-12-07",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
+      "how": "no specific trend"
     }
   ],
   "goal_day30": {
@@ -440,6 +489,35 @@
       "top_comments": [
         "B don't listen to strangers"
       ]
+    },
+    "d01p03": {
+      "youtube": {
+        "A": 4,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ (05:10 task had not written it). YouTube short upPyNU67suE: A @vortremmein, @MakenizeVedia-y1x, @stone1085, @AmyahJade-o8b; B @MasaLavender; 1 empty comment not counted. Instagram reel DgiTeU-hC-X: 0 comments. TikTok not counted. Result A 4 / B 1.",
+      "top_comments": []
+    },
+    "s01p03": {
+      "youtube": {
+        "A": 1,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ. YouTube short hElGrZ9IUBM: B from 8 unique users (@BAKUGOThegreat, @TylerRidley-c5k, @Rosalita-s8i6m, @Zugmss, @CashousTrejo-t9c, @PatrickKnox-ey7xz 'B HURRY UP MAKE MORE POSTS', @Renren123-i2s, @stephanieellis1532); A @MakenizeVedia-y1x. Instagram reel Dgiuz5gR6G3: 0 comments. TikTok not counted. Result B 8 / A 1.",
+      "top_comments": [
+        "B HURRY UP MAKE MORE POSTS",
+        "B CLEARLY?!?!?!"
+      ]
     }
   },
   "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
@@ -490,5 +568,11 @@
     ],
     "decide_on": "2026-12-09"
   },
-  "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments)."
+  "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
+  "run_notes": [
+    {
+      "date": "2026-12-07",
+      "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
+    }
+  ]
 }

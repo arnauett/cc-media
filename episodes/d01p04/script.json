@@ -1,0 +1,170 @@
+{
+ "episode": "d01p04",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Noah just gave his crush's prom ticket... to his best friend.",
+   "gap": 0.18
+  },
+  {
+   "key": "vote",
+   "text": "Four of you said give it to Jake. One said rip it up. So he gave it.",
+   "gap": 0.15
+  },
+  {
+   "key": "hand",
+   "text": "Jake stares at the ticket. Then at Noah. Bro... you sure?",
+   "gap": 0.15
+  },
+  {
+   "key": "cafe",
+   "text": "Lunch. Jake walks straight to Maya's table. In front of everyone.",
+   "gap": 0.12
+  },
+  {
+   "key": "no",
+   "text": "And says: no. You should have asked Noah.",
+   "gap": 0.18
+  },
+  {
+   "key": "stare",
+   "text": "Two hundred people turn and look at Noah.",
+   "gap": 0.15
+  },
+  {
+   "key": "maya",
+   "text": "Maya's face goes red. She walks over. Did you tell him to say that?",
+   "gap": 0.15
+  },
+  {
+   "key": "tyler",
+   "text": "Tyler posts part two. Ticket boy. Twelve thousand views.",
+   "gap": 0.2
+  },
+  {
+   "key": "text",
+   "text": "Nine PM. Maya texts: call me. Now. You get one chance.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: call Maya. B: leave her on read. Comment A or B, and follow for day five."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "scratch",
+   "word": "friend",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "riser",
+   "line": "vote",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "notify",
+   "word": "four",
+   "gain": 0.5
+  },
+  {
+   "type": "ding",
+   "word": "gave",
+   "nth": 1,
+   "freq": 1568
+  },
+  {
+   "type": "pop",
+   "word": "ticket",
+   "nth": 1
+  },
+  {
+   "type": "whoosh",
+   "line": "cafe",
+   "offset": -0.05
+  },
+  {
+   "type": "thud",
+   "line": "no",
+   "frac": 0.22
+  },
+  {
+   "type": "scratch",
+   "word": "noah",
+   "nth": 2,
+   "gain": 0.45
+  },
+  {
+   "type": "drone",
+   "word": "two",
+   "nth": 0,
+   "dur": 2.0,
+   "gain": 0.35
+  },
+  {
+   "type": "thud",
+   "word": "red"
+  },
+  {
+   "type": "notify",
+   "word": "posts",
+   "gain": 0.6
+  },
+  {
+   "type": "pop",
+   "word": "twelve"
+  },
+  {
+   "type": "notify",
+   "word": "texts",
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "chance"
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "call",
+   "nth": 1,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "leave",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Call Maya",
+  "B": "Leave her on read"
+ }
+}
