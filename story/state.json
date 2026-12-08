@@ -123,6 +123,12 @@
           "choice": {
             "A": "Tell the truth",
             "B": "Make her jealous"
+          },
+          "buffer_posts": {
+            "youtube": "6b178bcb633bd0885bb279a4",
+            "instagram": "6b178bcb2b7208a76148afbc",
+            "tiktok": "6b178bcc633bd0885bb27a44",
+            "dueAt": "2026-12-08T19:00:00+01:00"
           }
         }
       ]
@@ -251,7 +257,13 @@
             "A": "Total blackout",
             "B": "Everyone's gone"
           },
-          "choice_note": "vote picks the next S story (s02)"
+          "choice_note": "vote picks the next S story (s02)",
+          "buffer_posts": {
+            "youtube": "6b178bcdb0e92e6cb1c353da",
+            "instagram": "6b178bcd8f7a00e624f57d2c",
+            "tiktok": "6b178bcefefd84487b426ba0",
+            "dueAt": "2026-12-08T23:00:00+01:00"
+          }
         }
       ],
       "next_story_vote": {
