@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tLight = S('light'), tType = S('type'), tKeys = S('keys'), tTurn = S('turn'), tStairs = S('stairs'), tDoor = S('door'), tBeam = S('beam'), tLeave = S('leave'), tSun = S('sun'), tClear = S('clear'), tHoney = S('honey'), tNever = S('never'), tCta = S('cta');
+const closet = (t, o = {}) => E.closetPOV(t, Object.assign({ dogEyes: [300, 1560] }, o));
+const tTurns = WL('turn', 'turns'), tToward = WL('turn', 'toward'), tFast = WL('stairs', 'fast'), tOpen = WL('door', 'open'), tHigh = WL('beam', 'high'), tHorn = WL('beam', 'horn'), tRuns = WL('leave', 'runs'), tMelts = WL('sun', 'melts'), tBuzz = WL('clear', 'buzzes'), tSmiles = WL('honey', 'smiles'), tHoneyW = WL('honey', 'honey');
+const glowK = (t) => E.easeOut(E.cl((t - WL('light', 'its')) / 0.6));
+const it = (t, o = {}) => E.neighbor(o.x || 540, o.y || 1560, o.s || 1.5, t, o);
+// light from upstairs (your phone) spilling down the hall
+const upGlow = (k) => `<radialGradient id="gUp" cx="0.5" cy="0" r="0.7"><stop offset="0" stop-color="#cfe3ff" stop-opacity="${0.45 * k}"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient><rect x="-400" y="-400" width="1880" height="1400" fill="url(#gUp)"/>`;
+// stairs: footprints rushing toward the camera
+const steps = () => [0, 1, 2, 3, 4, 5].map(i => ({ x: 540 + (i % 2 ? 70 : -70), y: 1250 + i * 120, at: tStairs + 0.15 + i * 0.22 }));
+// headlight glow on the right edge of the street
+const beam = (t, k) => `<radialGradient id="gBeam" cx="1" cy="0.62" r="0.8"><stop offset="0" stop-color="#fffbe6" stop-opacity="${0.95 * k}"/><stop offset="0.35" stop-color="#fff6c8" stop-opacity="${0.5 * k}"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><rect x="-400" y="-400" width="1880" height="2720" fill="url(#gBeam)"/><circle cx="1080" cy="1250" r="${150 + Math.sin(t * 9) * 10}" fill="#fffbe6" opacity="${0.9 * k}"/><circle cx="1080" cy="1250" r="300" fill="#fff6c8" opacity="${0.3 * k}"/>`;
+window.EP = {
+  day: 0, dynamic: true, grain: true,
+  glitches: [tTurns, tOpen, tNever],
+  shots: [
+    // 0 hook: in the closet, phone in hand
+    { from: 0, to: tLight, bg: 'black', cam: { zoom: [1.0, 1.06], cy: 960 }, extra: (t) => closet(t, { glow: 0.15 }) },
+    // 1 phone light fills the closet
+    { from: tLight, to: tType, bg: 'black', trans: 'zoom', cam: { zoom: [1.1, 1.2], cy: 1100 }, extra: (t) => closet(t, { glow: glowK(t), lit: 0.25 + 0.3 * glowK(t) }) },
+    // 2 typing to Mom
+    { from: tType, to: tTurn, bg: 'black', cam: { zoom: [1.0, 1.04], cy: 960 }, extra: (t) => closet(t, { glow: 1, lit: 0.5 }) },
+    // 3 downstairs it turns toward your light
+    { from: tTurn, to: tStairs, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.12], cy: 1050 },
+      extra: (t) => E.headlights(t, 0.7) + upGlow(1) + it(t, { turn: t > tTurns ? 1 : 0, smile: E.cl((t - tToward) / 0.6) }) },
+    // 4 it climbs the stairs fast
+    { from: tStairs, to: tDoor, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.1, 1.3], cy: 1400 }, extra: (t) => upGlow(1) + E.footsteps(t, steps()) },
+    // 5 bedroom door opens: eyes behind the slats
+    { from: tDoor, to: tBeam, bg: 'black', trans: 'glitch', cam: { zoom: [1.1, 1.25], cy: 900 }, extra: (t) => closet(t, { glow: 1, lit: 0.5, shadow: E.cl((t - tOpen + 0.1) / 0.3) }) },
+    // 6 high beams + horn: the brightest light on the street
+    { from: tBeam, to: tLeave, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 960 }, extra: (t) => closet(t, { glow: 0.6, lit: 0.5 + 0.5 * E.cl((t - tHigh) / 0.3), shadow: 1 }) },
+    // 7 it runs outside toward her light
+    { from: tLeave, to: tSun, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1050 },
+      extra: (t) => beam(t, 1) + E.neighbor(E.lerp(380, 1000, E.easeIn ? E.easeIn(E.cl((t - tRuns) / 1.4)) : E.cl((t - tRuns) / 1.4)), 1300, 0.6, t, { turn: 0 }) },
+    // 8 sunrise: the shadow melts
+    { from: tSun, to: tClear, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1050 },
+      extra: (t) => { const k = E.easeOut(E.cl((t - tSun) / 1.6)), f = 1 - E.cl((t - tMelts) / 1.0); return E.sunrise(t, k) + `<g opacity="${f}" transform="translate(0 ${(1 - f) * 60})">${E.neighbor(720, 1300, 0.6, t, { turn: 1 })}</g>`; } },
+    // 9 all clear alert
+    { from: tClear, to: tHoney, bg: 'bedroomDay', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+    // 10 you open the closet: "Mom" smiles
+    { from: tHoney, to: tNever, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 900 }, extra: (t) => closet(t, { lit: 0.95, shadow: 1 }) + '<rect x="-400" y="-400" width="1880" height="2720" fill="#ffb347" opacity="0.12"/>' },
+    // 11 Mom never says honey
+    { from: tNever, to: tCta, bg: 'black', trans: 'glitch', cam: { zoom: [1.6, 1.9], cy: 640 }, extra: (t) => closet(t, { lit: 0.95, shadow: 1 }) },
+    // 12 the end + next story vote
+    { from: tCta, to: T + 1, bg: 'black', cam: { zoom: [1.0, 1.0], cy: 960 }, dim: 0.35, extra: (t) => closet(t, { lit: 0.6, shadow: 1 }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 5' },
+    { type: 'sticker', from: 0.05, to: tLight - 0.05, x: 800, y: 110, text: 'FINAL', size: 70, rot: 4, color: '#ff2d55' },
+    { type: 'bigTitle', from: 0.05, to: tLight - 0.05, y: 290, size: 105, lines: ['YOU CHOSE', 'TO TEXT HER'], colors: ['#fff', '#3ee07a'], rot: 0, stagger: 0.4 },
+    { type: 'vote', from: WL('hook', 'six') - 0.2, to: tLight - 0.05, a: 'Scream a warning', b: 'Text her', pa: 14, pb: 86, title: 'YOUR VOTE: 6 TO 1', winner: 'B' },
+    { type: 'bigTitle', from: WL('light', 'its') - 0.1, to: tType - 0.05, y: 330, size: 105, lines: ['LIGHT', 'ATTRACTS IT'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'custom', from: tType, to: tTurn - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MOM', members: '5:59 AM', y: 1000, s: 0.95,
+      seen: { at: tKeys, text: 'Delivered' },
+      msgs: [ { from: 'MOM', text: "i'm home. so tired", at: 0, color: '#1c6fe0' }, { from: 'MOM', text: 'coming in', at: 0, color: '#1c6fe0' },
+              { me: true, text: "MOM DON'T COME IN. IT'S AT THE DOOR", at: WL('type', 'mom') - 0.1 } ] }) },
+    { type: 'bigTitle', from: WL('keys', 'the') - 0.1, to: tTurn - 0.05, y: 1430, size: 100, lines: ['THE KEYS STOP'], colors: ['#3ee07a'], rot: -2 },
+    { type: 'bigTitle', from: tTurns - 0.1, to: tToward - 0.05, y: 300, size: 110, lines: ['IT TURNS...'], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: tToward - 0.05, to: tStairs - 0.05, y: 300, size: 100, lines: ['TOWARD', 'YOUR LIGHT'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tStairs, to: tDoor - 0.05, y: 300, size: 110, lines: ['IT CLIMBS', 'THE STAIRS'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'sticker', from: tFast - 0.1, to: tDoor - 0.05, x: 540, y: 620, text: 'FAST', size: 150, rot: -6, color: '#ff2d55' },
+    { type: 'bigTitle', from: tOpen - 0.1, to: tBeam - 0.05, y: 300, size: 105, lines: ["IT'S IN", 'YOUR ROOM'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tHigh - 0.1, to: tLeave - 0.05, y: 300, size: 120, lines: ['HIGH BEAMS'], colors: ['#ffe14a'], rot: -2 },
+    { type: 'sticker', from: tHorn - 0.1, to: tLeave - 0.05, x: 760, y: 560, text: 'HONK!', size: 120, rot: 8, color: '#fff' },
+    { type: 'sticker', from: WL('beam', 'the', 0) - 0.1, to: tLeave - 0.05, x: 540, y: 1420, text: "MOM'S CAR", size: 90, rot: -4, color: '#ffe14a' },
+    { type: 'bigTitle', from: tRuns - 0.1, to: tSun - 0.05, y: 300, size: 100, lines: ['IT RUNS', 'TOWARD HER LIGHT'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'bigTitle', from: tSun, to: tClear - 0.05, y: 300, size: 120, lines: ['SUNRISE'], colors: ['#ffb347'], rot: 0 },
+    { type: 'custom', from: tClear, to: tHoney - 0.02, draw: (t) => E.bigPhone(t, { kind: 'alert', clock: '7:12', y: 1000, s: 0.95, alert: { at: tBuzz, head: 'EMERGENCY ALERT', text: 'ALL CLEAR. YOU MAY LOOK OUTSIDE.', cps: 26 } }) },
+    { type: 'bubble', from: tHoneyW - 0.15, to: tNever - 0.05, x: 540, y: 1180, text: "Honey, it's over.", tail: 'left' },
+    { type: 'bigTitle', from: tNever, to: tCta - 0.05, y: 1380, size: 110, lines: ['MOM NEVER', 'SAYS HONEY'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tCta, to: T + 5, y: 300, size: 120, lines: ['THE END'], colors: ['#fff'], rot: 0 },
+    { type: 'sticker', from: WL('cta', 'pick') - 0.1, to: T + 5, x: 540, y: 480, text: 'PICK THE NEXT STORY', size: 70, rot: -3, color: '#ffe14a' },
+    { type: 'choice', from: WL('cta', 'pick') - 0.1, to: T + 5, a: 'Total blackout', b: "Everyone's gone", hiA: WL('cta', 'total'), hiB: WL('cta', "everyone's"), cta: WL('cta', 'comment'), feature: false, follow: 'NEXT STORY', followAt: WL('cta', 'follow') },
+  ],
+  punches: [WL('hook', 'six'), WL('light', 'its'), tTurns, tToward, tFast, tOpen, tHigh, tRuns, tMelts, tBuzz, tHoneyW, tNever],
+  shakes: [{ t: tTurns, d: 0.3, a: 10 }, { t: tFast, d: 0.3, a: 12 }, { t: tOpen, d: 0.4, a: 14 }, { t: tHorn, d: 0.3, a: 10 }, { t: tNever, d: 0.4, a: 12 }],
+  fx: [ (t) => E.flash(t, tOpen, '#ff2d55'), (t) => E.flash(t, tHigh, '#fffbe6'), (t) => E.flash(t, tNever, '#ff2d55') ],
+  captions: { y: 1660, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

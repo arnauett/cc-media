@@ -1,0 +1,178 @@
+{
+ "episode": "d01p05",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Noah just left his crush on read. For twelve hours.",
+   "gap": 0.15
+  },
+  {
+   "key": "vote",
+   "text": "You didn't vote... so Noah panicked. He never called.",
+   "gap": 0.15
+  },
+  {
+   "key": "read",
+   "text": "Read, nine oh one PM. Maya: wow. Then: ok.",
+   "gap": 0.18
+  },
+  {
+   "key": "morning",
+   "text": "Next morning, Maya walks in with her spare prom ticket.",
+   "gap": 0.12
+  },
+  {
+   "key": "tyler",
+   "text": "And gives it to Tyler. The guy who filmed everything.",
+   "gap": 0.12
+  },
+  {
+   "key": "gloat",
+   "text": "Tyler waves it in Noah's face. Thanks, Ticket Boy.",
+   "gap": 0.12
+  },
+  {
+   "key": "laugh",
+   "text": "The whole hallway laughs.",
+   "gap": 0.15
+  },
+  {
+   "key": "jake",
+   "text": "Jake whispers: bro. You fumbled.",
+   "gap": 0.2
+  },
+  {
+   "key": "text",
+   "text": "Ten PM. Maya texts: you had one chance.",
+   "gap": 0.15
+  },
+  {
+   "key": "typing",
+   "text": "Then she types again. Unless you have something to say.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "A: tell her the truth. B: make her jealous. Comment A or B, and follow for day six."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "scratch",
+   "word": "twelve",
+   "gain": 0.45
+  },
+  {
+   "type": "riser",
+   "line": "vote",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "word": "panicked"
+  },
+  {
+   "type": "notify",
+   "word": "wow",
+   "gain": 0.55
+  },
+  {
+   "type": "notify",
+   "word": "ok",
+   "gain": 0.55
+  },
+  {
+   "type": "whoosh",
+   "line": "morning",
+   "offset": -0.05
+  },
+  {
+   "type": "pop",
+   "word": "ticket"
+  },
+  {
+   "type": "scratch",
+   "word": "tyler",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "drone",
+   "word": "filmed",
+   "dur": 1.6,
+   "gain": 0.3
+  },
+  {
+   "type": "boing",
+   "word": "waves"
+  },
+  {
+   "type": "pop",
+   "word": "laughs"
+  },
+  {
+   "type": "thud",
+   "word": "fumbled"
+  },
+  {
+   "type": "notify",
+   "word": "texts",
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "word": "chance"
+  },
+  {
+   "type": "riser",
+   "line": "typing",
+   "dur": 1.6,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "unless",
+   "freq": 1568
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "tell",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "make",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Tell her truth",
+  "B": "Make her jealous"
+ }
+}

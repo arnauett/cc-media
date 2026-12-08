@@ -5,13 +5,13 @@
       "family": "fix-his-life / relationship comedy-drama",
       "prefix": "d01",
       "part_total": 7,
-      "last_part": 4,
+      "last_part": 5,
       "post_time": "19:00",
       "last_choice": {
-        "A": "Call Maya",
-        "B": "Leave her on read"
+        "A": "Tell the truth",
+        "B": "Make her jealous"
       },
-      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake).",
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5.",
       "history": [
         {
           "part": 1,
@@ -101,6 +101,28 @@
             "instagram": "6b163b44c706e62d56327d80",
             "tiktok": "6b163b4533eb5c4cdc735f5b",
             "dueAt": "2026-12-07T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "NO VOTES -> B (more dramatic): Noah panicked and left her on read"
+        },
+        {
+          "part": 5,
+          "folder": "d01p05",
+          "date": "2026-12-08",
+          "summary": "Nobody voted, so Noah panicked and left Maya on read for 12 hours ('wow', 'ok'). Next morning she gave her spare prom ticket to Tyler, who waved it in Noah's face: 'Thanks, Ticket Boy.' Whole hallway laughs; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance... unless you have something to say'.",
+          "choice": {
+            "A": "Tell the truth",
+            "B": "Make her jealous"
           }
         }
       ]
@@ -110,13 +132,13 @@
       "family": "what-if survival / mystery, second person (YOU)",
       "prefix": "s01",
       "part_total": 5,
-      "last_part": 4,
+      "last_part": 5,
       "post_time": "23:00",
       "last_choice": {
-        "A": "Scream a warning",
-        "B": "Text her"
+        "A": "Total blackout",
+        "B": "Everyone's gone"
       },
-      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock.",
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock. Part 5 (FINAL): you texted Mom ('MOM DON'T COME IN. IT'S AT THE DOOR'); keys stopped; it turned toward your phone light, climbed the stairs, opened your bedroom door; Mom's high beams + horn (brightest light) drew it outside; sunrise melted it; ALL CLEAR alert at 7:12; you open the closet and 'Mom' smiles: 'Honey, it's over.' Mom never says honey (twist ending). End card vote picks the NEXT S story: A Total blackout / B Everyone's gone.",
       "history": [
         {
           "part": 1,
@@ -206,9 +228,38 @@
             "instagram": "6b163b37c54b0ff2c9868686",
             "tiktok": "6b163b381a952c2c384f8b1e",
             "dueAt": "2026-12-07T19:00:00+01:00"
-          }
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 6
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 6 / A 1 -> B: text her"
+        },
+        {
+          "part": 5,
+          "folder": "s01p05",
+          "date": "2026-12-08",
+          "summary": "FINAL. 6-1 so you texted Mom 'don't come in, it's at the door'. The keys stopped, but it turned toward your phone light, rushed upstairs and opened your bedroom door. Mom's high beams and horn drew it outside; the sunrise melted it. ALL CLEAR. You open the closet: 'Honey, it's over.' Mom never says honey.",
+          "choice": {
+            "A": "Total blackout",
+            "B": "Everyone's gone"
+          },
+          "choice_note": "vote picks the next S story (s02)"
         }
-      ]
+      ],
+      "next_story_vote": {
+        "folder": "s01p05",
+        "A": "Total blackout (every power grid goes dark; winter-storm news hook)",
+        "B": "Everyone's gone (you wake up and everyone has vanished)",
+        "start": "2026-12-09 as s02p01"
+      }
     }
   },
   "last_episode": 3,
@@ -342,6 +393,11 @@
       "date": "2026-12-07",
       "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
       "how": "no specific trend"
+    },
+    {
+      "date": "2026-12-08",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news) gave nothing specific; US winter-storm coverage noted as hook for the 'Total blackout' next-story option. D used evergreen 'left on read' / 'you fumbled' slang.",
+      "how": "blackout option on S finale end card; 'bro. you fumbled.' line in D"
     }
   ],
   "goal_day30": {
@@ -611,6 +667,10 @@
     {
       "date": "2026-12-07",
       "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Back to normal slots: D 19:00, S 23:00. S01 finished (part 5). d01p04 had 0 votes -> B (more dramatic)."
     }
   ]
 }

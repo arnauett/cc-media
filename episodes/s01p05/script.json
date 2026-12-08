@@ -1,0 +1,217 @@
+{
+ "episode": "s01p05",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You chose to text her. Six votes to one.",
+   "gap": 0.15
+  },
+  {
+   "key": "light",
+   "text": "You unlock your phone. Its light fills the closet.",
+   "gap": 0.12
+  },
+  {
+   "key": "type",
+   "text": "You type: Mom, don't come in. It's at the door.",
+   "gap": 0.12
+  },
+  {
+   "key": "keys",
+   "text": "Delivered. The keys stop turning.",
+   "gap": 0.18
+  },
+  {
+   "key": "turn",
+   "text": "But downstairs, it turns around. Toward your light.",
+   "gap": 0.12
+  },
+  {
+   "key": "stairs",
+   "text": "It climbs the stairs. Fast.",
+   "gap": 0.12
+  },
+  {
+   "key": "door",
+   "text": "Your bedroom door swings open.",
+   "gap": 0.25
+  },
+  {
+   "key": "beam",
+   "text": "Then: high beams. Mom's car horn. The brightest light on the street.",
+   "gap": 0.12
+  },
+  {
+   "key": "leave",
+   "text": "It turns away from you... and runs outside. Toward her light.",
+   "gap": 0.15
+  },
+  {
+   "key": "sun",
+   "text": "The sun comes up. The shadow melts into nothing.",
+   "gap": 0.12
+  },
+  {
+   "key": "clear",
+   "text": "Your phone buzzes. All clear.",
+   "gap": 0.2
+  },
+  {
+   "key": "honey",
+   "text": "You open the closet. Mom smiles. Honey, it's over.",
+   "gap": 0.35
+  },
+  {
+   "key": "never",
+   "text": "Mom never says honey.",
+   "gap": 0.4
+  },
+  {
+   "key": "cta",
+   "text": "The end. Pick the next story. A: total blackout. B: everyone's gone. Comment A or B, and follow."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84,
+  "stops": [
+   [
+    34.3,
+    36.3
+   ]
+  ]
+ },
+ "music_gain": 0.18,
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "riser",
+   "line": "hook",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "one",
+   "freq": 1175
+  },
+  {
+   "type": "shutter",
+   "word": "unlock"
+  },
+  {
+   "type": "heartbeat",
+   "line": "type",
+   "dur": 2.6,
+   "gain": 0.6
+  },
+  {
+   "type": "notify",
+   "word": "delivered",
+   "gain": 0.5
+  },
+  {
+   "type": "scratch",
+   "word": "stop",
+   "gain": 0.4
+  },
+  {
+   "type": "drone",
+   "word": "turns",
+   "dur": 2.4,
+   "gain": 0.45
+  },
+  {
+   "type": "thud",
+   "word": "climbs"
+  },
+  {
+   "type": "thud",
+   "word": "fast"
+  },
+  {
+   "type": "thud",
+   "word": "open"
+  },
+  {
+   "type": "buzz",
+   "word": "horn"
+  },
+  {
+   "type": "riser",
+   "line": "leave",
+   "dur": 1.8,
+   "gain": 0.25
+  },
+  {
+   "type": "whoosh",
+   "word": "runs"
+  },
+  {
+   "type": "riser",
+   "line": "sun",
+   "dur": 1.6,
+   "gain": 0.2
+  },
+  {
+   "type": "alert",
+   "word": "buzzes",
+   "dur": 1.0
+  },
+  {
+   "type": "ding",
+   "word": "clear",
+   "freq": 1568
+  },
+  {
+   "type": "drone",
+   "word": "honey",
+   "dur": 2.4,
+   "gain": 0.4
+  },
+  {
+   "type": "scratch",
+   "line": "never",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "honey",
+   "nth": 1
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "total",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "everyone's",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Total blackout",
+  "B": "Everyone's gone"
+ }
+}

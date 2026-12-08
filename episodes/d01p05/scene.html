@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tRead = S('read'), tMorning = S('morning'), tTyler = S('tyler'), tGloat = S('gloat'), tLaugh = S('laugh'), tJake = S('jake'), tText = S('text'), tTyping = S('typing'), tCta = S('cta');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const pill = `<g filter="url(#sh)"><rect x="360" y="60" width="380" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="550" y="112" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PROM IN 3 DAYS</text></g>`;
+const tTwelve = WL('hook', 'twelve'), tPanic = WL('vote', 'so'), tWow = WL('read', 'wow'), tOk = WL('read', 'ok'), tGives = WL('tyler', 'gives'), tFilmed = WL('tyler', 'the'), tThanks = WL('gloat', 'thanks'), tFumbled = WL('jake', 'fumbled'), tUnless = WL('typing', 'unless');
+// clock spinning 9:00 PM -> 9:00 AM during the hook
+const clock = (t) => { const k = E.easeInOut(E.cl((t - 0.4) / 1.6)), m = Math.round(E.lerp(21 * 60, 33 * 60, k)), h24 = Math.floor(m / 60) % 24, hh = ((h24 + 11) % 12) + 1, mm = String(m % 60).padStart(2, '0'), ap = h24 < 12 ? 'AM' : 'PM';
+  return `<g filter="url(#sh)"><rect x="660" y="430" width="360" height="160" rx="26" fill="#0b0d16" stroke="#2b3354" stroke-width="7"/><text x="820" y="550" text-anchor="middle" font-family="Anton" font-size="110" fill="#ff2d55">${hh}:${mm}</text><text x="990" y="470" text-anchor="end" font-family="Anton" font-size="30" fill="#8fa3d9">${ap}</text></g>`; };
+const mayaMsgs = [{ from: 'MAYA', text: 'call me', at: 0, color: '#e0457b' }, { from: 'MAYA', text: 'now', at: 0, color: '#e0457b' }, { from: 'MAYA', text: 'you get ONE chance', at: 0, color: '#e0457b' }];
+// spare ticket: from Maya's hand (x 600) to Tyler's hand (x 850)
+const handoff = (t) => { const k = E.easeInOut(E.cl((t - tGives) / 0.8)); return E.ticket(E.lerp(640, 770, k), E.lerp(1330, 1480, k) - 70 * Math.sin(k * Math.PI), 0.42, k > 0.5 ? 'TYLER' : '', { rot: E.lerp(-8, 12, k) }); };
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tTwelve, tGives],
+  shots: [
+    // 0 hook: Noah frozen staring at his phone, clock spins 12 hours
+    { from: 0, to: tVote, bg: 'bedroomNight', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      kevin: noah('shock', { x: 420, y: 1760, s: 0.78, arms: 'phone', sweat: true }), extra: (t) => clock(t) },
+    // 1 nobody voted: he panicked
+    { from: tVote, to: tRead, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.12, 1.22], cy: 1150, cx: 480 },
+      kevin: noah('sad', { x: 420, y: 1760, s: 0.78, arms: 'phone', sweat: true }) },
+    // 2 the chat: read 9:01 PM, wow, ok
+    { from: tRead, to: tMorning, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+    // 3 next morning: Maya walks in with the spare ticket
+    { from: tMorning, to: tTyler, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => { const x = E.lerp(900, 420, E.easeOut(E.cl((t - tMorning) / 1.8))); return E.girl(x, 1720, 0.9, t, { look: 'neutral', hold: true }) + E.ticket(x + 230, 1330, 0.42, '', { rot: -8 }); } },
+    // 4 she gives it to Tyler, Noah watching
+    { from: tTyler, to: tGloat, bg: 'schoolHall', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1150 },
+      kevin: noah('shock', { x: 150, y: 1780, s: 0.55 }), extra: (t) => E.girl(420, 1720, 0.9, t, { look: 'neutral', hold: t < tGives + 0.5 }) + E.tyler({ expr: 'smug', x: 880, y: 1760, s: 0.66, flip: true }, t) + handoff(t) },
+    // 5 Tyler waves it in Noah's face
+    { from: tGloat, to: tLaugh, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.1, 1.18], cy: 1150, cx: 560 },
+      kevin: noah('sad', { x: 300, y: 1760, s: 0.7, sweat: true }), extra: (t) => E.tyler({ expr: 'happy', x: 790, y: 1760, s: 0.7, flip: true, arms: 'up' }, t) + E.ticket(560 + Math.sin(t * 12) * 40, 1060, 0.42, 'TYLER', { rot: Math.sin(t * 12) * 14 }) },
+    // 5b the whole hallway laughs
+    { from: tLaugh, to: tJake, bg: 'schoolHall', trans: 'glitch', cam: { zoom: [1.0, 1.08], cy: 1000 }, dim: 0.25, extra: (t) => E.crowdStare(t, tLaugh) },
+    // 6 Jake whispers: you fumbled
+    { from: tJake, to: tText, bg: 'schoolHall', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 1150, cx: 560 },
+      kevin: noah('sad', { x: 330, y: 1760, s: 0.7 }), extra: (t) => E.jake({ expr: 'smug', x: 790, y: 1760, s: 0.7, flip: true }, t) },
+    // 7 10 PM: Maya texts
+    { from: tText, to: tCta, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1000 }, dof: true },
+    // 8 choice
+    { from: tCta, to: T + 1, bg: 'bedroomNight', cam: { zoom: [1.0, 1.03], cy: 1000 }, dof: true, extra: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:00 PM', y: 640, s: 0.45, msgs: [{ from: 'MAYA', text: 'you had one chance', at: 0, color: '#e0457b' }, { from: 'MAYA', text: 'unless you have something to say', at: 0, color: '#e0457b' }] }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 5/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => pill },
+    { type: 'bigTitle', from: 0.05, to: tVote - 0.05, y: 300, size: 100, lines: ['LEFT HER', 'ON READ'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'sticker', from: tTwelve - 0.1, to: tVote - 0.05, x: 300, y: 640, text: '12 HOURS', size: 100, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tVote, to: tPanic - 0.05, y: 300, size: 100, lines: ["YOU DIDN'T", 'VOTE...'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tPanic - 0.05, to: tRead - 0.05, y: 300, size: 110, lines: ['SO HE', 'PANICKED'], colors: ['#fff', '#ff2d55'], rot: -3, glitch: true },
+    { type: 'sticker', from: WL('vote', 'never') - 0.1, to: tRead - 0.05, x: 560, y: 600, text: 'NO CALL', size: 100, rot: 5, color: '#ff7a1a' },
+    { type: 'custom', from: tRead, to: tMorning - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '9:01 PM', y: 1010, s: 0.95, msgs: mayaMsgs.concat([
+      { from: 'MAYA', text: 'wow', at: tWow - 0.1, color: '#e0457b' },
+      { from: 'MAYA', text: 'ok', at: tOk - 0.1, color: '#e0457b' } ]) }) },
+    { type: 'sticker', from: tRead, to: tMorning - 0.05, x: 540, y: 1430, text: 'READ 9:01 PM', size: 90, rot: -3, color: '#ffe14a' },
+    { type: 'bigTitle', from: tMorning, to: tTyler - 0.05, y: 330, size: 110, lines: ['NEXT MORNING'], colors: ['#fff'], rot: 0 },
+    { type: 'sticker', from: WL('morning', 'spare') - 0.1, to: tTyler - 0.05, x: 540, y: 520, text: 'THE SPARE TICKET', size: 80, rot: -4, color: '#ffe14a' },
+    { type: 'bigTitle', from: tGives - 0.05, to: tGloat - 0.05, y: 300, size: 110, lines: ['TO TYLER'], colors: ['#ff7a1a'], rot: -3 },
+    { type: 'sticker', from: tFilmed - 0.1, to: tGloat - 0.05, x: 560, y: 480, text: 'THE GUY WHO FILMED IT ALL', size: 58, rot: 3, color: '#ff2d55' },
+    { type: 'bubble', from: tThanks - 0.1, to: tLaugh - 0.05, x: 560, y: 420, text: 'Thanks, Ticket Boy.', tail: 'right' },
+    { type: 'bigTitle', from: tLaugh, to: tJake - 0.05, y: 300, size: 105, lines: ['THE WHOLE', 'HALLWAY LAUGHS'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bubble', from: WL('jake', 'bro') - 0.1, to: tText - 0.05, x: 560, y: 420, text: 'bro. you fumbled.', tail: 'right' },
+    { type: 'bigTitle', from: tFumbled - 0.05, to: tText - 0.05, y: 640, size: 120, lines: ['FUMBLED'], colors: ['#ff2d55'], rot: -4, glitch: true },
+    { type: 'custom', from: tText, to: tCta - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:00 PM', y: 1010, s: 0.95, typingAt: tTyping, typingEnd: tUnless - 0.1, typingName: 'maya', msgs: [
+      { from: 'MAYA', text: 'you had one chance', at: WL('text', 'you') - 0.1, color: '#e0457b' },
+      { from: 'MAYA', text: 'unless you have something to say', at: tUnless - 0.1, color: '#e0457b' } ] }) },
+    { type: 'bigTitle', from: tUnless - 0.05, to: tCta - 0.05, y: 1480, size: 110, lines: ['UNLESS...'], colors: ['#ffe14a'], rot: -3 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Tell the truth', b: 'Make her jealous', hiA: WL('cta', 'tell'), hiB: WL('cta', 'make'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 6', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tTwelve, tPanic, tWow, tOk, tGives, tThanks, tFumbled, WL('text', 'chance'), tUnless],
+  shakes: [{ t: tTwelve, d: 0.3, a: 10 }, { t: tPanic, d: 0.3, a: 10 }, { t: tGives, d: 0.35, a: 12 }, { t: tFumbled, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tGives, '#fff'), (t) => E.flash(t, tUnless, '#fff'), (t) => [0, 1, 2, 3, 4].map(i => E.fx.icon('skull', 180 + i * 180, 860 - (i % 2) * 60, t, tFumbled + i * 0.08, 0.8)).join('') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
