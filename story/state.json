@@ -1,616 +1,616 @@
 {
- "series": {
-  "D": {
-   "name": "Noah: 7 days to prom",
-   "family": "fix-his-life / relationship comedy-drama",
-   "prefix": "d01",
-   "part_total": 7,
-   "last_part": 4,
-   "post_time": "19:00",
-   "last_choice": {
-    "A": "Call Maya",
-    "B": "Leave her on read"
-   },
-   "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake).",
-   "history": [
-    {
-     "part": 1,
-     "folder": "d01p01",
-     "date": "2026-12-02",
-     "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops.",
-     "choice": {
-      "A": "Say he got hacked",
-      "B": "Own it and ask her to prom"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 1
+  "series": {
+    "D": {
+      "name": "Noah: 7 days to prom",
+      "family": "fix-his-life / relationship comedy-drama",
+      "prefix": "d01",
+      "part_total": 7,
+      "last_part": 4,
+      "post_time": "19:00",
+      "last_choice": {
+        "A": "Call Maya",
+        "B": "Leave her on read"
       },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "TIE 1-1 -> B (more dramatic): own it"
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake).",
+      "history": [
+        {
+          "part": 1,
+          "folder": "d01p01",
+          "date": "2026-12-02",
+          "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops.",
+          "choice": {
+            "A": "Say he got hacked",
+            "B": "Own it and ask her to prom"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "TIE 1-1 -> B (more dramatic): own it"
+        },
+        {
+          "part": 2,
+          "folder": "d01p02",
+          "date": "2026-12-03",
+          "summary": "Tie 1-1 so Noah owned it: 'yes it was for you maya. prom?' in the class chat. Seen by 47, 12 skulls; Tyler: 'she already said no to 3 guys'. Maya posts a story with two prom tickets, caption 'guess who...', then DMs: 'meet me at my locker, 7:45, come alone'. Jake: 'bro DON'T go, I know who the 2nd ticket is for'.",
+          "buffer_posts": {
+            "youtube": "6b10f388f2ff418fa8ad35f1",
+            "instagram": "6b10f3886393f7b525ddaf6c",
+            "tiktok": "6b10f389f2ff418fa8ad3641",
+            "dueAt": "2026-12-03T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 1
+            },
+            "instagram": {
+              "A": 7,
+              "B": 0
+            },
+            "note": "TikTok not counted; IG usernames not visible"
+          },
+          "result": "A 7 / B 1 -> A: go meet Maya alone"
+        },
+        {
+          "part": 3,
+          "folder": "d01p03",
+          "date": "2026-12-04",
+          "summary": "7-1 so Noah went alone to Maya's locker at 7:45 with flowers. She pulls out the 2nd prom ticket: it says JAKE. 'Can you give this to him? And maybe delete that message, it's kinda weird.' Tyler filmed it and posted 'POV: he thought it was for him' (300 views in 10 min). Jake texts: 'bro, i was gonna say no to her. for you.'",
+          "choice": {
+            "A": "Give Jake the ticket",
+            "B": "Rip it up"
+          },
+          "buffer_posts": {
+            "youtube": "6b12470cbc85def9b1ac34e1",
+            "instagram": "6b12470dbc85def9b1ac350c",
+            "tiktok": "6b12470df33bf60cfdaca006",
+            "dueAt": "2026-12-04T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 4,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 4 / B 1 -> A: give Jake the ticket"
+        },
+        {
+          "part": 4,
+          "folder": "d01p04",
+          "date": "2026-12-07",
+          "summary": "4-1 so Noah gave Jake the ticket. Jake ('bro... you sure?') walks to Maya's table at lunch and says no in front of everyone: 'You should have asked Noah.' 200 people stare at Noah; Maya, red, asks him 'Did you tell him to say that?'. Tyler posts 'TICKET BOY part 2' (12,000 views). 9 PM Maya texts: 'call me. now. you get ONE chance'.",
+          "choice": {
+            "A": "Call Maya",
+            "B": "Leave her on read"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b44c54b0ff2c986893f",
+            "instagram": "6b163b44c706e62d56327d80",
+            "tiktok": "6b163b4533eb5c4cdc735f5b",
+            "dueAt": "2026-12-07T23:00:00+01:00"
+          }
+        }
+      ]
     },
-    {
-     "part": 2,
-     "folder": "d01p02",
-     "date": "2026-12-03",
-     "summary": "Tie 1-1 so Noah owned it: 'yes it was for you maya. prom?' in the class chat. Seen by 47, 12 skulls; Tyler: 'she already said no to 3 guys'. Maya posts a story with two prom tickets, caption 'guess who...', then DMs: 'meet me at my locker, 7:45, come alone'. Jake: 'bro DON'T go, I know who the 2nd ticket is for'.",
-     "buffer_posts": {
-      "youtube": "6b10f388f2ff418fa8ad35f1",
-      "instagram": "6b10f3886393f7b525ddaf6c",
-      "tiktok": "6b10f389f2ff418fa8ad3641",
-      "dueAt": "2026-12-03T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 1
+    "S": {
+      "name": "Don't Look Outside",
+      "family": "what-if survival / mystery, second person (YOU)",
+      "prefix": "s01",
+      "part_total": 5,
+      "last_part": 4,
+      "post_time": "23:00",
+      "last_choice": {
+        "A": "Scream a warning",
+        "B": "Text her"
       },
-      "instagram": {
-       "A": 7,
-       "B": 0
-      },
-      "note": "TikTok not counted; IG usernames not visible"
-     },
-     "result": "A 7 / B 1 -> A: go meet Maya alone"
-    },
-    {
-     "part": 3,
-     "folder": "d01p03",
-     "date": "2026-12-04",
-     "summary": "7-1 so Noah went alone to Maya's locker at 7:45 with flowers. She pulls out the 2nd prom ticket: it says JAKE. 'Can you give this to him? And maybe delete that message, it's kinda weird.' Tyler filmed it and posted 'POV: he thought it was for him' (300 views in 10 min). Jake texts: 'bro, i was gonna say no to her. for you.'",
-     "choice": {
-      "A": "Give Jake the ticket",
-      "B": "Rip it up"
-     },
-     "buffer_posts": {
-      "youtube": "6b12470cbc85def9b1ac34e1",
-      "instagram": "6b12470dbc85def9b1ac350c",
-      "tiktok": "6b12470df33bf60cfdaca006",
-      "dueAt": "2026-12-04T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 4,
-       "B": 1
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 4 / B 1 -> A: give Jake the ticket"
-    },
-    {
-     "part": 4,
-     "folder": "d01p04",
-     "date": "2026-12-07",
-     "summary": "4-1 so Noah gave Jake the ticket. Jake ('bro... you sure?') walks to Maya's table at lunch and says no in front of everyone: 'You should have asked Noah.' 200 people stare at Noah; Maya, red, asks him 'Did you tell him to say that?'. Tyler posts 'TICKET BOY part 2' (12,000 views). 9 PM Maya texts: 'call me. now. you get ONE chance'.",
-     "choice": {
-      "A": "Call Maya",
-      "B": "Leave her on read"
-     },
-     "buffer_posts": {
-      "youtube": "6b163b44c54b0ff2c986893f",
-      "instagram": "6b163b44c706e62d56327d80",
-      "tiktok": "6b163b4533eb5c4cdc735f5b",
-      "dueAt": "2026-12-07T23:00:00+01:00"
-     }
+      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock.",
+      "history": [
+        {
+          "part": 1,
+          "folder": "s01p01",
+          "date": "2026-12-02",
+          "summary": "Midnight alert, lights out, neighbor turns toward your window.",
+          "choice": {
+            "A": "Close the curtains and hide",
+            "B": "Wave at him"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "NO VOTES -> B (more dramatic): you waved"
+        },
+        {
+          "part": 2,
+          "folder": "s01p02",
+          "date": "2026-12-03",
+          "summary": "Nobody voted so you waved. He waved back too slowly; you blink and he's gone, his door wide open: it saw you. Dog shaking. Three knocks downstairs, Mom's voice: 'Honey, it's Mom. Open the door.' Mom never says honey. Real Mom texts: stuck at work until 6, whatever is at the door is NOT me.",
+          "buffer_posts": {
+            "youtube": "6b10f393d3dcc50e9515b8bf",
+            "instagram": "6b10f3935b599d9ceaaa9dc3",
+            "tiktok": "6b10f3945b599d9ceaaa9e1d",
+            "dueAt": "2026-12-03T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 1
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 9 / A 0 -> B: hide in the closet"
+        },
+        {
+          "part": 3,
+          "folder": "s01p03",
+          "date": "2026-12-04",
+          "summary": "9-0 so you hid in the closet with your dog. The knocking stops; the front door creaks open by itself; slow footsteps on the stairs. Phone lights up: ALERT 3 OF 3 'It is inside a home on your street. Turn off every screen.' Light attracts it and your screen is the only light. Footsteps stop outside your door; a whisper through the slats in YOUR own voice: 'I know you're in there.'",
+          "choice": {
+            "A": "Throw the phone out",
+            "B": "Stay silent"
+          },
+          "buffer_posts": {
+            "youtube": "6b124718a18c5738a015dcae",
+            "instagram": "6b124719a18c5738a015dceb",
+            "tiktok": "6b124719a18c5738a015dd1a",
+            "dueAt": "2026-12-04T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 8 / A 1 -> B: stay silent"
+        },
+        {
+          "part": 4,
+          "folder": "s01p04",
+          "date": "2026-12-07",
+          "summary": "8-1 so you stayed silent, phone pressed to your chest. It whispered in your voice, then Mom's, then left the slats. Silent for hours. 5:58 AM: Mom's car headlights; Mom texts 'i'm home. so tired / coming in'. Through the slats you see it standing at the front door, waiting. Her keys are in the lock.",
+          "choice": {
+            "A": "Scream a warning",
+            "B": "Text her"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b36214dac02093e3c7c",
+            "instagram": "6b163b37c54b0ff2c9868686",
+            "tiktok": "6b163b381a952c2c384f8b1e",
+            "dueAt": "2026-12-07T19:00:00+01:00"
+          }
+        }
+      ]
     }
-   ]
   },
-  "S": {
-   "name": "Don't Look Outside",
-   "family": "what-if survival / mystery, second person (YOU)",
-   "prefix": "s01",
-   "part_total": 5,
-   "last_part": 4,
-   "post_time": "23:00",
-   "last_choice": {
-    "A": "Scream a warning",
-    "B": "Text her"
-   },
-   "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock.",
-   "history": [
-    {
-     "part": 1,
-     "folder": "s01p01",
-     "date": "2026-12-02",
-     "summary": "Midnight alert, lights out, neighbor turns toward your window.",
-     "choice": {
-      "A": "Close the curtains and hide",
-      "B": "Wave at him"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "NO VOTES -> B (more dramatic): you waved"
-    },
-    {
-     "part": 2,
-     "folder": "s01p02",
-     "date": "2026-12-03",
-     "summary": "Nobody voted so you waved. He waved back too slowly; you blink and he's gone, his door wide open: it saw you. Dog shaking. Three knocks downstairs, Mom's voice: 'Honey, it's Mom. Open the door.' Mom never says honey. Real Mom texts: stuck at work until 6, whatever is at the door is NOT me.",
-     "buffer_posts": {
-      "youtube": "6b10f393d3dcc50e9515b8bf",
-      "instagram": "6b10f3935b599d9ceaaa9dc3",
-      "tiktok": "6b10f3945b599d9ceaaa9e1d",
-      "dueAt": "2026-12-03T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 8
-      },
-      "instagram": {
-       "A": 0,
-       "B": 1
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "B 9 / A 0 -> B: hide in the closet"
-    },
-    {
-     "part": 3,
-     "folder": "s01p03",
-     "date": "2026-12-04",
-     "summary": "9-0 so you hid in the closet with your dog. The knocking stops; the front door creaks open by itself; slow footsteps on the stairs. Phone lights up: ALERT 3 OF 3 'It is inside a home on your street. Turn off every screen.' Light attracts it and your screen is the only light. Footsteps stop outside your door; a whisper through the slats in YOUR own voice: 'I know you're in there.'",
-     "choice": {
-      "A": "Throw the phone out",
-      "B": "Stay silent"
-     },
-     "buffer_posts": {
-      "youtube": "6b124718a18c5738a015dcae",
-      "instagram": "6b124719a18c5738a015dceb",
-      "tiktok": "6b124719a18c5738a015dd1a",
-      "dueAt": "2026-12-04T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 8
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "B 8 / A 1 -> B: stay silent"
-    },
-    {
-     "part": 4,
-     "folder": "s01p04",
-     "date": "2026-12-07",
-     "summary": "8-1 so you stayed silent, phone pressed to your chest. It whispered in your voice, then Mom's, then left the slats. Silent for hours. 5:58 AM: Mom's car headlights; Mom texts 'i'm home. so tired / coming in'. Through the slats you see it standing at the front door, waiting. Her keys are in the lock.",
-     "choice": {
-      "A": "Scream a warning",
-      "B": "Text her"
-     },
-     "buffer_posts": {
-      "youtube": "6b163b36214dac02093e3c7c",
-      "instagram": "6b163b37c54b0ff2c9868686",
-      "tiktok": "6b163b381a952c2c384f8b1e",
-      "dueAt": "2026-12-07T19:00:00+01:00"
-     }
-    }
-   ]
-  }
- },
- "last_episode": 3,
- "day": 3,
- "days_left": 27,
- "last_choice": {
-  "A": "Open the door",
-  "B": "Wake the raccoon first"
- },
- "publish_time_local": "19:00 Europe/Madrid",
- "buffer": {
-  "organizationId": "6b09c7a9b321ca00430542ea",
-  "channels": {
-   "tiktok": "6b09d0ab8541f09ecbc5f47f",
-   "instagram": "6b09c8748541f09ecbc554cf",
-   "youtube": "6b09c8338541f09ecbc55128"
-  }
- },
- "history": [
-  {
-   "episode": 0,
-   "day": 0,
-   "file": "episodes/ep000_v4.mp4",
-   "summary": "Chad must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 1,067 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Chad's wallet; the chat decides how he spends it and what he does. Wallet $0, greasy hair, 3h sleep, smells like a biohazard.",
-   "choice": {
-    "A": "Take a shower",
-    "B": "Find a job"
-   },
-   "result": "A: Take a shower",
-   "votes": {
-    "A": 7,
-    "B": 2,
-    "source": "YouTube 6/2 + Instagram 1/0 (05:10 count; TikTok not counted)"
-   }
-  },
-  {
-   "episode": 1,
-   "day": 1,
-   "file": "episodes/ep001.mp4",
-   "summary": "Chad finds out he's an NPC inside a game; goal 1,000,000 aura by Day 30. The chat chose the shower (A 7 / B 2), but NPCs can't take clothes off, so he showered in his hoodie: -500 aura. Chaos Wheel: a raccoon boss steals his phone.",
-   "choice": {
-    "A": "Fight the raccoon",
-    "B": "Make a deal"
-   },
-   "votes": {
-    "A": 2,
-    "B": 0,
-    "source": "YouTube 2/0 + Instagram 0/0 (05:13 count; TikTok not counted)"
-   },
-   "result": "A: Fight the raccoon",
-   "built_from": "episodes/ep001_A (prebuilt)",
-   "buffer_posts": {
-    "tiktok": "6b0bac165d4376bde303afc4",
-    "instagram": "6b0bac175e276ead9ffd7ede",
-    "youtube": "6b0bac176deb644351053e5f",
-    "dueAt": "2026-11-29T19:00:00+01:00"
-   }
-  },
-  {
-   "episode": 2,
-   "day": 2,
-   "file": "episodes/ep002.mp4",
-   "summary": "The chat voted A 2/0: fight the raccoon. NPCs only have one attack ('Nice weather today'): 0 damage. The raccoon hit back: -1 heart (HP 2), -300 aura. Chaos Wheel: FREE PIZZA. The raccoon dropped the phone for it (+200 aura), now won't leave and is camera shy. Unlock teaser: 67 followers = Chad gets a pet.",
-   "choice": {
-    "A": "Share the pizza",
-    "B": "Eat it all"
-   },
-   "votes": {
-    "A": 2,
-    "B": 0,
-    "source": "YouTube 2/0 + Instagram 0/0 (05:14 count, episode + booster, one per user; TikTok not counted)"
-   },
-   "result": "A: Share the pizza",
-   "buffer_posts": {
-    "tiktok": "6b0cfe833e3c740122180ac6",
-    "instagram": "6b0cfe83ccd88670285e70c3",
-    "youtube": "6b0cfe84fdca5b489433116d",
-    "dueAt": "2026-11-30T19:00:00+01:00"
-   }
-  },
-  {
-   "episode": 3,
-   "day": 3,
-   "file": "episodes/ep003.mp4",
-   "summary": "The chat voted A 2/0: share the pizza. NPCs repeat every action, so Chad gave the raccoon all 8 slices (+400 aura, food for Chad: 0); the raccoon fell into a food-coma 'loaf'. Chaos Wheel: GLITCH -> a secret DEV ONLY door appeared in the basement, it smells like pizza. Mystery clue 1: DEV_NOTE 'KEEP NPC #0042 (CHAD) OUT.' Unlock teaser: 67 followers = pet raccoon.",
-   "choice": {
+  "last_episode": 3,
+  "day": 3,
+  "days_left": 27,
+  "last_choice": {
     "A": "Open the door",
     "B": "Wake the raccoon first"
-   },
-   "votes": null,
-   "result": null,
-   "buffer_posts": {
-    "tiktok": "6b0e513ecf30ce2bf03e9dd0",
-    "instagram": "6b0e513fea667602cb89902e",
-    "youtube": "6b0e513fd9c179bf35532e01",
-    "dueAt": "2026-12-01T19:00:00+01:00"
-   },
-   "booster": {
-    "file": "episodes/vb003.mp4",
-    "buffer_posts": {
-     "tiktok": "6b0e514b48bc0a8b6ede86f2",
-     "instagram": "6b0e514cea667602cb89939c",
-     "youtube": "6b0e514c10c83b182a9039b9",
-     "dueAt": "2026-12-01T23:00:00+01:00"
+  },
+  "publish_time_local": "19:00 Europe/Madrid",
+  "buffer": {
+    "organizationId": "6b09c7a9b321ca00430542ea",
+    "channels": {
+      "tiktok": "6b09d0ab8541f09ecbc5f47f",
+      "instagram": "6b09c8748541f09ecbc554cf",
+      "youtube": "6b09c8338541f09ecbc55128"
     }
-   }
-  }
- ],
- "trends_used": [
-  {
-   "date": "2026-11-30",
-   "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
-   "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
   },
-  {
-   "date": "2026-12-01",
-   "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
-   "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
-  },
-  {
-   "date": "2026-12-03",
-   "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
-   "how": "no specific trend"
-  },
-  {
-   "date": "2026-12-04",
-   "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
-   "how": "Tyler posts the clip with a POV caption + view counter"
-  },
-  {
-   "date": "2026-12-07",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
-   "how": "no specific trend"
-  }
- ],
- "goal_day30": {
-  "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
-  "fail": "stays a background NPC forever",
-  "aura_rule": "aura = aura_story + 100 per real follower (3 platforms)"
- },
- "bank_followers": 0,
- "character": "Chad",
- "unlocks": [
-  {
-   "followers": 67,
-   "unlock": "Chad gets a pet (the chat names it)",
-   "done": false
-  },
-  {
-   "followers": 250,
-   "unlock": "Haircut episode: the chat picks Chad's new look",
-   "done": false
-  },
-  {
-   "followers": 670,
-   "unlock": "Mystery text: a new character enters Chad's life",
-   "done": false
-  },
-  {
-   "followers": 1000,
-   "unlock": "Road trip: the chat picks a big city to visit",
-   "done": false
-  },
-  {
-   "followers": 2500,
-   "unlock": "Mom comes back with a secret",
-   "done": false
-  },
-  {
-   "followers": 6700,
-   "unlock": "Aunt Linda visits (11 cats invade the basement)",
-   "done": false
-  },
-  {
-   "followers": 10000,
-   "unlock": "Chad's first date (the chat writes the texts)",
-   "done": false
-  },
-  {
-   "followers": 25000,
-   "unlock": "Apartment hunt in a big city (city vs city votes)",
-   "done": false
-  },
-  {
-   "followers": 67000,
-   "unlock": "FINALE: Chad moves into his dream apartment",
-   "done": false
-  }
- ],
- "vote_counts": {
-  "0": {
-   "youtube": {
-    "A": 6,
-    "B": 2
-   },
-   "instagram": {
-    "A": 1,
-    "B": 0
-   },
-   "counted_at": "2026-11-29T05:14:42+01:00",
-   "detail": "YouTube: typed A 2, typed B 1, old seed-comment likes A 4 / B 1. Instagram: no typed votes, seed-comment likes A 1 / B 0. TikTok not counted.",
-   "top_comments": [
-    "Take a shower before getting a job",
-    "Capital a",
-    "67 is not funny"
-   ]
-  },
-  "1": {
-   "youtube": {
-    "A": 2,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-11-30T05:13:13+01:00",
-   "detail": "YouTube short yvKFNffrtq4: 3 comments, typed A 2, B 0 (one comment said 'C', not counted); no seed comments. Instagram reel DgVbQV3hIJO: no comments. TikTok not counted.",
-   "top_comments": [
-    "A we need to see him throw hands",
-    "C"
-   ]
-  },
-  "2": {
-   "youtube": {
-    "A": 2,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-01T05:14:21+01:00",
-   "detail": "Day 2 vote (Share the pizza / Eat it all), counted on the episode + its 23:00 vote booster (same vote), one per user. YouTube Day 2 short UIKUTsK5rtk: @MasaLavender A, @aarnauett A; booster 97E1nqvU-gE: @MasaLavender A again (not double counted). No pending/held comments. @aarnauett may be Arnau's personal account (counted, not the channel account). Instagram reels DgYAVoIBTel + booster DgYbkh1RpS9: no comments. TikTok not counted.",
-   "top_comments": []
-  },
-  "d01p01": {
-   "youtube": {
-    "A": 1,
-    "B": 1
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-03T05:14:26+01:00",
-   "detail": "D Day 1/7 (A Say he got hacked / B Own it and ask her to prom). YouTube short qxV6pifkYUE: 3 comments: typed A 1, typed B 1, one sticker-only comment (no vote). No pending/held comments. Instagram reel DgdKIavSAwn: no comments. TikTok not counted. Result: TIE 1-1.",
-   "top_comments": []
-  },
-  "s01p01": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-03T05:14:26+01:00",
-   "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
-   "top_comments": []
-  },
-  "d01p02": {
-   "youtube": {
-    "A": 0,
-    "B": 1
-   },
-   "instagram": {
-    "A": 7,
-    "B": 0
-   },
-   "counted_at": "2026-12-04T05:45:00+01:00",
-   "detail": "Counted by the 05:31 production run (05:10 task had not written d01p02/s01p02) via vidIQ. YouTube short m7zcA0EvqvU: @MasaLavender B (twice, counted once). Instagram reel DgfuoC3StUi (1.4K plays, 8 comments): 'A' x5, 'meet maya', 'yeah meet maya it cant be any harm' = A 7 (usernames not visible, cannot dedupe); 1 off-topic comment not counted. TikTok not counted. Result A 7 / B 1.",
-   "top_comments": [
-    "yeah meet maya it cant be any harm",
-    "meet maya"
-   ]
-  },
-  "s01p02": {
-   "youtube": {
-    "A": 0,
-    "B": 8
-   },
-   "instagram": {
-    "A": 0,
-    "B": 1
-   },
-   "counted_at": "2026-12-04T05:45:00+01:00",
-   "detail": "Counted by the 05:31 production run via vidIQ. YouTube short k8B17aijxv8: B from 8 unique users (@DorannyVentura-p8u posted b 8 times, counted once; @vortremmein 'B don't listen to strangers'). Instagram reel DggJ_M9tL1v: 1 comment 'B'. TikTok not counted. Late Part 1 comments (A x3) not relevant. Result B 9 / A 0.",
-   "top_comments": [
-    "B don't listen to strangers"
-   ]
-  },
-  "d01p03": {
-   "youtube": {
-    "A": 4,
-    "B": 1
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-07T05:40:00+01:00",
-   "detail": "Counted by the 07 Dec production run via vidIQ (05:10 task had not written it). YouTube short upPyNU67suE: A @vortremmein, @MakenizeVedia-y1x, @stone1085, @AmyahJade-o8b; B @MasaLavender; 1 empty comment not counted. Instagram reel DgiTeU-hC-X: 0 comments. TikTok not counted. Result A 4 / B 1.",
-   "top_comments": []
-  },
-  "s01p03": {
-   "youtube": {
-    "A": 1,
-    "B": 8
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-07T05:40:00+01:00",
-   "detail": "Counted by the 07 Dec production run via vidIQ. YouTube short hElGrZ9IUBM: B from 8 unique users (@BAKUGOThegreat, @TylerRidley-c5k, @Rosalita-s8i6m, @Zugmss, @CashousTrejo-t9c, @PatrickKnox-ey7xz 'B HURRY UP MAKE MORE POSTS', @Renren123-i2s, @stephanieellis1532); A @MakenizeVedia-y1x. Instagram reel Dgiuz5gR6G3: 0 comments. TikTok not counted. Result B 8 / A 1.",
-   "top_comments": [
-    "B HURRY UP MAKE MORE POSTS",
-    "B CLEARLY?!?!?!"
-   ]
-  },
-  "d01p04": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-08T05:13:02+01:00",
-   "detail": "YouTube short jmY_JrSOT1c: 0 comments (22 views). Instagram reel DgqdL-NNqdZ: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. NO VOTES.",
-   "top_comments": []
-  },
-  "s01p04": {
-   "youtube": {
-    "A": 1,
-    "B": 6
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-08T05:13:02+01:00",
-   "detail": "YouTube short yuz4PFQ82z4: 7 comments from 7 unique users, all bare letters: B x6, A x1. Instagram reel DgqB6j3hyCd: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. Result B 6 / A 1.",
-   "top_comments": []
-  }
- },
- "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
- "aura_story": -200,
- "level": 1,
- "hp": 2,
- "events_used": [
-  {
-   "day": 1,
-   "event": "raccoon boss (steals Chad's phone)"
-  },
-  {
-   "day": 2,
-   "event": "free pizza (raccoon drops the phone for it)"
-  },
-  {
-   "day": 3,
-   "event": "glitch: secret DEV ONLY door appears (smells like pizza)"
-  }
- ],
- "metrics_notes": [
-  {
-   "date": "2026-11-30",
-   "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
-  },
-  {
-   "date": "2026-12-04",
-   "note": "Instagram D Day 2 reel 1.4K plays / 18 likes / 8 comments (best IG so far); S Part 2 reel 219 plays. YouTube S Part 2 got 8 unique B voters overnight vs 1 on D Day 2: S drives YT comments, D drives IG."
-  }
- ],
- "mystery_clues": [
-  {
-   "day": 3,
-   "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
-  }
- ],
- "chad_archived": {
-  "last_episode": 3,
-  "note": "Chad the NPC series stopped; do not continue"
- },
- "ab_test": {
-  "start": "2026-12-02",
-  "end": "2026-12-08",
-  "swap_times_on": [
-   "2026-12-05",
-   "2026-12-06",
-   "2026-12-07"
+  "history": [
+    {
+      "episode": 0,
+      "day": 0,
+      "file": "episodes/ep000_v4.mp4",
+      "summary": "Chad must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 1,067 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Chad's wallet; the chat decides how he spends it and what he does. Wallet $0, greasy hair, 3h sleep, smells like a biohazard.",
+      "choice": {
+        "A": "Take a shower",
+        "B": "Find a job"
+      },
+      "result": "A: Take a shower",
+      "votes": {
+        "A": 7,
+        "B": 2,
+        "source": "YouTube 6/2 + Instagram 1/0 (05:10 count; TikTok not counted)"
+      }
+    },
+    {
+      "episode": 1,
+      "day": 1,
+      "file": "episodes/ep001.mp4",
+      "summary": "Chad finds out he's an NPC inside a game; goal 1,000,000 aura by Day 30. The chat chose the shower (A 7 / B 2), but NPCs can't take clothes off, so he showered in his hoodie: -500 aura. Chaos Wheel: a raccoon boss steals his phone.",
+      "choice": {
+        "A": "Fight the raccoon",
+        "B": "Make a deal"
+      },
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:13 count; TikTok not counted)"
+      },
+      "result": "A: Fight the raccoon",
+      "built_from": "episodes/ep001_A (prebuilt)",
+      "buffer_posts": {
+        "tiktok": "6b0bac165d4376bde303afc4",
+        "instagram": "6b0bac175e276ead9ffd7ede",
+        "youtube": "6b0bac176deb644351053e5f",
+        "dueAt": "2026-11-29T19:00:00+01:00"
+      }
+    },
+    {
+      "episode": 2,
+      "day": 2,
+      "file": "episodes/ep002.mp4",
+      "summary": "The chat voted A 2/0: fight the raccoon. NPCs only have one attack ('Nice weather today'): 0 damage. The raccoon hit back: -1 heart (HP 2), -300 aura. Chaos Wheel: FREE PIZZA. The raccoon dropped the phone for it (+200 aura), now won't leave and is camera shy. Unlock teaser: 67 followers = Chad gets a pet.",
+      "choice": {
+        "A": "Share the pizza",
+        "B": "Eat it all"
+      },
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:14 count, episode + booster, one per user; TikTok not counted)"
+      },
+      "result": "A: Share the pizza",
+      "buffer_posts": {
+        "tiktok": "6b0cfe833e3c740122180ac6",
+        "instagram": "6b0cfe83ccd88670285e70c3",
+        "youtube": "6b0cfe84fdca5b489433116d",
+        "dueAt": "2026-11-30T19:00:00+01:00"
+      }
+    },
+    {
+      "episode": 3,
+      "day": 3,
+      "file": "episodes/ep003.mp4",
+      "summary": "The chat voted A 2/0: share the pizza. NPCs repeat every action, so Chad gave the raccoon all 8 slices (+400 aura, food for Chad: 0); the raccoon fell into a food-coma 'loaf'. Chaos Wheel: GLITCH -> a secret DEV ONLY door appeared in the basement, it smells like pizza. Mystery clue 1: DEV_NOTE 'KEEP NPC #0042 (CHAD) OUT.' Unlock teaser: 67 followers = pet raccoon.",
+      "choice": {
+        "A": "Open the door",
+        "B": "Wake the raccoon first"
+      },
+      "votes": null,
+      "result": null,
+      "buffer_posts": {
+        "tiktok": "6b0e513ecf30ce2bf03e9dd0",
+        "instagram": "6b0e513fea667602cb89902e",
+        "youtube": "6b0e513fd9c179bf35532e01",
+        "dueAt": "2026-12-01T19:00:00+01:00"
+      },
+      "booster": {
+        "file": "episodes/vb003.mp4",
+        "buffer_posts": {
+          "tiktok": "6b0e514b48bc0a8b6ede86f2",
+          "instagram": "6b0e514cea667602cb89939c",
+          "youtube": "6b0e514c10c83b182a9039b9",
+          "dueAt": "2026-12-01T23:00:00+01:00"
+        }
+      }
+    }
   ],
-  "decide_on": "2026-12-09"
- },
- "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
- "run_notes": [
-  {
-   "date": "2026-12-07",
-   "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
-  }
- ]
+  "trends_used": [
+    {
+      "date": "2026-11-30",
+      "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
+      "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
+    },
+    {
+      "date": "2026-12-01",
+      "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
+      "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
+    },
+    {
+      "date": "2026-12-03",
+      "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
+      "how": "no specific trend"
+    },
+    {
+      "date": "2026-12-04",
+      "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
+      "how": "Tyler posts the clip with a POV caption + view counter"
+    },
+    {
+      "date": "2026-12-07",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
+      "how": "no specific trend"
+    }
+  ],
+  "goal_day30": {
+    "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
+    "fail": "stays a background NPC forever",
+    "aura_rule": "aura = aura_story + 100 per real follower (3 platforms)"
+  },
+  "bank_followers": 0,
+  "character": "Chad",
+  "unlocks": [
+    {
+      "followers": 67,
+      "unlock": "Chad gets a pet (the chat names it)",
+      "done": false
+    },
+    {
+      "followers": 250,
+      "unlock": "Haircut episode: the chat picks Chad's new look",
+      "done": false
+    },
+    {
+      "followers": 670,
+      "unlock": "Mystery text: a new character enters Chad's life",
+      "done": false
+    },
+    {
+      "followers": 1000,
+      "unlock": "Road trip: the chat picks a big city to visit",
+      "done": false
+    },
+    {
+      "followers": 2500,
+      "unlock": "Mom comes back with a secret",
+      "done": false
+    },
+    {
+      "followers": 6700,
+      "unlock": "Aunt Linda visits (11 cats invade the basement)",
+      "done": false
+    },
+    {
+      "followers": 10000,
+      "unlock": "Chad's first date (the chat writes the texts)",
+      "done": false
+    },
+    {
+      "followers": 25000,
+      "unlock": "Apartment hunt in a big city (city vs city votes)",
+      "done": false
+    },
+    {
+      "followers": 67000,
+      "unlock": "FINALE: Chad moves into his dream apartment",
+      "done": false
+    }
+  ],
+  "vote_counts": {
+    "0": {
+      "youtube": {
+        "A": 6,
+        "B": 2
+      },
+      "instagram": {
+        "A": 1,
+        "B": 0
+      },
+      "counted_at": "2026-11-29T05:14:42+01:00",
+      "detail": "YouTube: typed A 2, typed B 1, old seed-comment likes A 4 / B 1. Instagram: no typed votes, seed-comment likes A 1 / B 0. TikTok not counted.",
+      "top_comments": [
+        "Take a shower before getting a job",
+        "Capital a",
+        "67 is not funny"
+      ]
+    },
+    "1": {
+      "youtube": {
+        "A": 2,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-11-30T05:13:13+01:00",
+      "detail": "YouTube short yvKFNffrtq4: 3 comments, typed A 2, B 0 (one comment said 'C', not counted); no seed comments. Instagram reel DgVbQV3hIJO: no comments. TikTok not counted.",
+      "top_comments": [
+        "A we need to see him throw hands",
+        "C"
+      ]
+    },
+    "2": {
+      "youtube": {
+        "A": 2,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-01T05:14:21+01:00",
+      "detail": "Day 2 vote (Share the pizza / Eat it all), counted on the episode + its 23:00 vote booster (same vote), one per user. YouTube Day 2 short UIKUTsK5rtk: @MasaLavender A, @aarnauett A; booster 97E1nqvU-gE: @MasaLavender A again (not double counted). No pending/held comments. @aarnauett may be Arnau's personal account (counted, not the channel account). Instagram reels DgYAVoIBTel + booster DgYbkh1RpS9: no comments. TikTok not counted.",
+      "top_comments": []
+    },
+    "d01p01": {
+      "youtube": {
+        "A": 1,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "D Day 1/7 (A Say he got hacked / B Own it and ask her to prom). YouTube short qxV6pifkYUE: 3 comments: typed A 1, typed B 1, one sticker-only comment (no vote). No pending/held comments. Instagram reel DgdKIavSAwn: no comments. TikTok not counted. Result: TIE 1-1.",
+      "top_comments": []
+    },
+    "s01p01": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
+      "top_comments": []
+    },
+    "d01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 1
+      },
+      "instagram": {
+        "A": 7,
+        "B": 0
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run (05:10 task had not written d01p02/s01p02) via vidIQ. YouTube short m7zcA0EvqvU: @MasaLavender B (twice, counted once). Instagram reel DgfuoC3StUi (1.4K plays, 8 comments): 'A' x5, 'meet maya', 'yeah meet maya it cant be any harm' = A 7 (usernames not visible, cannot dedupe); 1 off-topic comment not counted. TikTok not counted. Result A 7 / B 1.",
+      "top_comments": [
+        "yeah meet maya it cant be any harm",
+        "meet maya"
+      ]
+    },
+    "s01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 1
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run via vidIQ. YouTube short k8B17aijxv8: B from 8 unique users (@DorannyVentura-p8u posted b 8 times, counted once; @vortremmein 'B don't listen to strangers'). Instagram reel DggJ_M9tL1v: 1 comment 'B'. TikTok not counted. Late Part 1 comments (A x3) not relevant. Result B 9 / A 0.",
+      "top_comments": [
+        "B don't listen to strangers"
+      ]
+    },
+    "d01p03": {
+      "youtube": {
+        "A": 4,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ (05:10 task had not written it). YouTube short upPyNU67suE: A @vortremmein, @MakenizeVedia-y1x, @stone1085, @AmyahJade-o8b; B @MasaLavender; 1 empty comment not counted. Instagram reel DgiTeU-hC-X: 0 comments. TikTok not counted. Result A 4 / B 1.",
+      "top_comments": []
+    },
+    "s01p03": {
+      "youtube": {
+        "A": 1,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ. YouTube short hElGrZ9IUBM: B from 8 unique users (@BAKUGOThegreat, @TylerRidley-c5k, @Rosalita-s8i6m, @Zugmss, @CashousTrejo-t9c, @PatrickKnox-ey7xz 'B HURRY UP MAKE MORE POSTS', @Renren123-i2s, @stephanieellis1532); A @MakenizeVedia-y1x. Instagram reel Dgiuz5gR6G3: 0 comments. TikTok not counted. Result B 8 / A 1.",
+      "top_comments": [
+        "B HURRY UP MAKE MORE POSTS",
+        "B CLEARLY?!?!?!"
+      ]
+    },
+    "d01p04": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-08T05:13:02+01:00",
+      "detail": "YouTube short jmY_JrSOT1c: 0 comments (22 views). Instagram reel DgqdL-NNqdZ: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. NO VOTES.",
+      "top_comments": []
+    },
+    "s01p04": {
+      "youtube": {
+        "A": 1,
+        "B": 6
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-08T05:13:02+01:00",
+      "detail": "YouTube short yuz4PFQ82z4: 7 comments from 7 unique users, all bare letters: B x6, A x1. Instagram reel DgqB6j3hyCd: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. Result B 6 / A 1.",
+      "top_comments": []
+    }
+  },
+  "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
+  "aura_story": -200,
+  "level": 1,
+  "hp": 2,
+  "events_used": [
+    {
+      "day": 1,
+      "event": "raccoon boss (steals Chad's phone)"
+    },
+    {
+      "day": 2,
+      "event": "free pizza (raccoon drops the phone for it)"
+    },
+    {
+      "day": 3,
+      "event": "glitch: secret DEV ONLY door appears (smells like pizza)"
+    }
+  ],
+  "metrics_notes": [
+    {
+      "date": "2026-11-30",
+      "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Instagram D Day 2 reel 1.4K plays / 18 likes / 8 comments (best IG so far); S Part 2 reel 219 plays. YouTube S Part 2 got 8 unique B voters overnight vs 1 on D Day 2: S drives YT comments, D drives IG."
+    }
+  ],
+  "mystery_clues": [
+    {
+      "day": 3,
+      "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
+    }
+  ],
+  "chad_archived": {
+    "last_episode": 3,
+    "note": "Chad the NPC series stopped; do not continue"
+  },
+  "ab_test": {
+    "start": "2026-12-02",
+    "end": "2026-12-08",
+    "swap_times_on": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "decide_on": "2026-12-09"
+  },
+  "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
+  "run_notes": [
+    {
+      "date": "2026-12-07",
+      "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
+    }
+  ]
 }
