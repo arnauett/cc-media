@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tStorm = S('storm'), tPhone = S('phone'), tWindow = S('window'), tLight = S('light'), tDoors = S('doors'), tWalk = S('walk'), tToward = S('toward'), tBrother = S('brother'), tWhisper = S('whisper'), tCta = S('cta');
+const tSame = WL('hook', 'same'), tBlack = WL('storm', 'black'), tEleven = WL('storm', 'eleven'), tExcept = WL('light', 'except'), tEvery = WL('light', 'every'), tOpen = WL('doors', 'open'), tOneBy = WL('doors', 'one');
+const tBare = WL('walk', 'barefoot'), tEyes = WL('walk', 'eyes'), tCreak = WL('brother', 'creaks'), tLittle = WL('brother', 'your'), tEyes2 = WL('brother', 'eyes'), tCalling = WL('whisper', 'it');
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+// open doors of houses 1 and 3 on streetNight (dark gaps), with sleepwalkers standing in them
+const doorsOpen = (t) => { const k1 = E.cl((t - tOpen) / 0.4), k2 = E.cl((t - tOneBy) / 0.4);
+  return `<rect x="230" y="950" width="${100 * k1}" height="220" fill="#3a3550"/><rect x="${1000}" y="950" width="${100 * k2}" height="220" fill="#3a3550"/>`
+    + (k1 > 0.5 ? E.sleepwalker(280, 1180, 0.28, t, { pj: '#8fd18f' }) : '') + (k2 > 0.5 ? E.sleepwalker(1050, 1180, 0.28, t, { pj: '#d8a0ff', ph: 2 }) : ''); };
+// walkers converging on the lit house door (700, 1180) from the foreground and the sides (back view)
+const walkers = (t, t0) => [[60, 1820, 0.62, '#8fd18f', 0], [960, 1860, 0.66, '#d8a0ff', 1.5], [-80, 1500, 0.45, '#ffb36b', 3], [1160, 1460, 0.42, '#7aa6ff', 4], [500, 1990, 0.75, '#ff8fb1', 5]].map(([x, y, s, pj, ph]) => {
+  const k = E.cl((t - t0) / 6.5), yy = E.lerp(y, 1210, k); return { yy, svg: E.sleepwalker(E.lerp(x, 700 + (x - 540) * 0.12, k), yy, E.lerp(s, 0.24, k), t, { back: true, arms: true, pj, ph }) }; })
+  .sort((a, b) => a.yy - b.yy).map(o => o.svg).join('');
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tSame, tBlack, tCalling],
+  shots: [
+    // 0 hook: the night side of Earth, every light dies at once
+    { from: 0, to: tVote, bg: 'black', cam: { zoom: [1.0, 1.08], cy: 900 }, extra: (t) => E.globeLights(t, tSame) },
+    // 1 vote result
+    { from: tVote, to: tStorm, bg: 'black', trans: 'whip', cam: { zoom: [1.1, 1.14], cy: 900 }, dim: 0.35, extra: (t) => E.globeLights(t, -1) },
+    // 2 winter storm, 11:59, streetlights die -> black
+    { from: tStorm, to: tPhone, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 },
+      extra: (t) => E.snowGround() + E.streetlights(t, [-120, 300, 720, 1140], [tBlack, tBlack, tBlack, tBlack]) + E.snow(t, 90, { wind: 120 }) + (t >= tBlack ? dark(0.55) : '') },
+    // 3 your phone: no signal, 9%
+    { from: tPhone, to: tWindow, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true, extra: () => dark(0.5) },
+    // 4 the whole city is dark (window POV)
+    { from: tWindow, to: tLight, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 960 },
+      extra: (t) => E.snowGround() + E.streetlights(t, [-120, 300, 720, 1140], [0, 0, 0, 0]) + dark(0.5) + E.snow(t, 60) + E.windowPOV(t, 0) },
+    // 5 except one house: every light is on
+    { from: tLight, to: tDoors, bg: 'streetNight', cam: { zoom: [1.04, 1.18], cy: 960, cx: 640 },
+      extra: (t) => E.snowGround() + E.streetlights(t, [-120, 300, 720, 1140], [0, 0, 0, 0]) + dark(0.5) + E.litHouse(t, E.cl((t - tExcept) / 0.5)) + E.snow(t, 60) + E.windowPOV(t, 0) },
+    // 6 neighbors' doors open, one by one
+    { from: tDoors, to: tWalk, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1000 },
+      extra: (t) => E.snowGround() + dark(0.45) + E.litHouse(t) + doorsOpen(t) + E.snow(t, 60) },
+    // 7 close-up: a neighbor in pajamas, barefoot, eyes closed
+    { from: tWalk, to: tToward, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => E.snowGround() + dark(0.35) + E.litHouse(t) + E.sleepwalker(540, 1780, 1.05, t, { pj: '#8fd18f', arms: true }) + E.snow(t, 70) },
+    // 8 all of them toward the one lit house
+    { from: tToward, to: tBrother, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1050 },
+      extra: (t) => E.snowGround() + dark(0.45) + E.litHouse(t) + walkers(t, tToward - 1.5) + E.snow(t, 60) },
+    // 9 your little brother walks past you in the hallway
+    { from: tBrother, to: tWhisper, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1100 },
+      extra: (t) => { const k = E.easeOut(E.cl((t - tLittle + 0.3) / 2.5)); return t < tLittle - 0.3 ? '' : E.sleepwalker(E.lerp(1250, 600, k), 1880, 1.05, t, { pj: '#7aa6ff', hair: '#5a3a24' }); } },
+    // 10 close-up whisper
+    { from: tWhisper, to: tCta, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.55, 1.7], cy: 1150, cx: 600 },
+      extra: (t) => E.sleepwalker(600, 1880, 1.05, t, { pj: '#7aa6ff', hair: '#5a3a24', talk: t > tCalling && t < tCta - 0.4 }) },
+    // 11 choice: he reaches the front door (light under it)
+    { from: tCta, to: T + 1, bg: 'hallNight', cam: { zoom: [1.0, 1.03], cy: 1000 },
+      extra: (t) => E.sleepwalker(540, 1395, 0.55, t, { pj: '#7aa6ff', hair: '#5a3a24', back: true, arms: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 1' },
+    { type: 'bigTitle', from: 0.05, to: tVote - 0.05, y: 300, size: 110, lines: ['EVERY LIGHT', 'ON EARTH'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'bigTitle', from: tSame - 0.05, to: tVote - 0.05, y: 1440, size: 140, lines: ['OFF.'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tStorm - 0.05, y: 330, size: 110, lines: ['YOU CHOSE'], colors: ['#fff'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.2, to: tStorm - 0.05, y: 560, a: 'Total blackout', b: "Everyone's gone", ca: 3, cb: 0, winner: 'A' },
+    { type: 'sticker', from: tStorm, to: tBlack - 0.05, x: 540, y: 330, text: 'WINTER STORM', size: 100, rot: -4, color: '#bfe6ff' },
+    { type: 'bigTitle', from: tEleven - 0.05, to: tBlack - 0.05, y: 560, size: 150, lines: ['11:59 PM'], colors: ['#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: tBlack - 0.03, to: tPhone - 0.05, y: 820, size: 160, lines: ['BLACKOUT'], colors: ['#fff'], rot: -3, glitch: true },
+    { type: 'custom', from: tPhone, to: tWindow - 0.02, draw: (t) => E.phoneStatus(t, { clock: '12:00', pct: 9, y: 1000, s: 0.95 }) },
+    { type: 'bigTitle', from: WL('window', 'the') - 0.05, to: tLight - 0.05, y: 230, size: 95, lines: ['THE WHOLE CITY', 'IS DARK'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tExcept - 0.05, to: tDoors - 0.05, y: 230, size: 105, lines: ['EXCEPT', 'ONE HOUSE'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'sticker', from: tEvery - 0.1, to: tDoors - 0.05, x: 540, y: 1400, text: 'EVERY LIGHT IS ON', size: 80, rot: 3, color: '#ffe14a' },
+    { type: 'bigTitle', from: tOneBy - 0.05, to: tWalk - 0.05, y: 300, size: 110, lines: ['ONE BY ONE'], colors: ['#fff'], rot: 0 },
+    { type: 'sticker', from: tBare - 0.1, to: tToward - 0.05, x: 320, y: 420, text: 'BAREFOOT', size: 100, rot: -6, color: '#bfe6ff' },
+    { type: 'bigTitle', from: tEyes - 0.05, to: tToward - 0.05, y: 300, size: 100, lines: ['EYES CLOSED'], colors: ['#ff2d55'], rot: 2 },
+    { type: 'bigTitle', from: tToward, to: tBrother - 0.05, y: 300, size: 100, lines: ['ALL OF THEM', 'TOWARD THAT HOUSE'], colors: ['#fff', '#ffe14a'], rot: 0, stagger: 0.6 },
+    { type: 'sticker', from: tCreak - 0.1, to: tLittle - 0.1, x: 540, y: 420, text: '*CREAK*', size: 110, rot: -5, color: '#fff' },
+    { type: 'bigTitle', from: tLittle - 0.05, to: tWhisper - 0.05, y: 300, size: 100, lines: ['YOUR LITTLE', 'BROTHER'], colors: ['#fff', '#7aa6ff'], rot: 0 },
+    { type: 'sticker', from: tEyes2 - 0.1, to: tWhisper - 0.05, x: 540, y: 560, text: 'EYES CLOSED', size: 90, rot: 4, color: '#ff2d55' },
+    { type: 'bubble', from: tCalling - 0.1, to: tCta - 0.05, x: 540, y: 380, text: "it's calling us.", tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Grab him', b: 'Follow him', hiA: WL('cta', 'grab'), hiB: WL('cta', 'follow'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 2', followAt: WL('cta', 'follow', 1) },
+  ],
+  punches: [tSame, tBlack, WL('phone', 'nine'), tExcept, tOpen, tEyes, tCreak, tCalling],
+  shakes: [{ t: tSame, d: 0.3, a: 10 }, { t: tBlack, d: 0.4, a: 14 }, { t: tCreak, d: 0.3, a: 8 }, { t: tCalling, d: 0.35, a: 10 }],
+  fx: [ (t) => E.flash(t, tSame, '#fff'), (t) => E.flash(t, tBlack, '#000'), (t) => E.flash(t, tExcept, '#ffe7a0') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

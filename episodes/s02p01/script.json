@@ -1,0 +1,188 @@
+{
+ "episode": "s02p01",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Imagine every light on Earth goes out. At the same second.",
+   "gap": 0.2
+  },
+  {
+   "key": "vote",
+   "text": "You chose total blackout. Three to zero.",
+   "gap": 0.2
+  },
+  {
+   "key": "storm",
+   "text": "A winter storm. Eleven fifty nine PM. Then... black.",
+   "gap": 0.25
+  },
+  {
+   "key": "phone",
+   "text": "Your phone: no signal. Nine percent battery.",
+   "gap": 0.2
+  },
+  {
+   "key": "window",
+   "text": "You look outside. The whole city is dark.",
+   "gap": 0.15
+  },
+  {
+   "key": "light",
+   "text": "Except one house. Across the street. Every light is on.",
+   "gap": 0.25
+  },
+  {
+   "key": "doors",
+   "text": "Then your neighbors' doors open. One by one.",
+   "gap": 0.15
+  },
+  {
+   "key": "walk",
+   "text": "They walk out into the snow. Barefoot. Eyes closed.",
+   "gap": 0.15
+  },
+  {
+   "key": "toward",
+   "text": "All of them... toward that one house.",
+   "gap": 0.3
+  },
+  {
+   "key": "brother",
+   "text": "Behind you, a door creaks. Your little brother walks past you. Eyes closed.",
+   "gap": 0.2
+  },
+  {
+   "key": "whisper",
+   "text": "He whispers: it's calling us.",
+   "gap": 0.35
+  },
+  {
+   "key": "cta",
+   "text": "A: grab him and hold on. B: follow him outside. Comment A or B, and follow for part two."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "sfx": [
+  {
+   "type": "drone",
+   "at": 0.0,
+   "dur": 2.5,
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "word": "same"
+  },
+  {
+   "type": "coin",
+   "word": "three",
+   "gain": 0.35
+  },
+  {
+   "type": "whoosh",
+   "line": "storm",
+   "offset": -0.05
+  },
+  {
+   "type": "glitch",
+   "word": "black",
+   "nth": 1
+  },
+  {
+   "type": "thud",
+   "word": "black",
+   "nth": 1
+  },
+  {
+   "type": "buzz",
+   "word": "phone"
+  },
+  {
+   "type": "error",
+   "word": "percent"
+  },
+  {
+   "type": "whoosh",
+   "line": "window",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "except",
+   "freq": 880
+  },
+  {
+   "type": "riser",
+   "line": "light",
+   "dur": 2.0,
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "word": "doors"
+  },
+  {
+   "type": "heartbeat",
+   "line": "walk",
+   "dur": 4.0,
+   "gain": 0.5
+  },
+  {
+   "type": "drone",
+   "word": "toward",
+   "dur": 2.0,
+   "gain": 0.35
+  },
+  {
+   "type": "scratch",
+   "word": "creaks",
+   "gain": 0.35
+  },
+  {
+   "type": "heartbeat",
+   "line": "brother",
+   "dur": 4.0,
+   "gain": 0.6
+  },
+  {
+   "type": "glitch",
+   "word": "calling"
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "grab",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "follow",
+   "nth": 0,
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "nth": 1,
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Grab him",
+  "B": "Follow him"
+ }
+}
