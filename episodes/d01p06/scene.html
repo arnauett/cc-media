@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart, W = E.wordTime;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tText = S('text'), tSeen = S('seen'), tWhy = S('why'), tTicket = S('ticket'), tDare = S('dare'), tLunch = S('lunch'), tMaya = S('maya'), tTyler = S('tyler'), tCta = S('cta');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const pill = `<g filter="url(#sh)"><rect x="360" y="60" width="380" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="550" y="112" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PROM IN 2 DAYS</text></g>`;
+const tTruth = WL('hook', 'truth'), tTyped = WL('vote', 'so'), tNever = WL('text', 'i'), tMsg = WL('text', 'the'), tStill = WL('text', 'still'), tStops = WL('seen', 'stops'), tTyping = WL('seen', 'maya');
+const tIf = WL('dare', 'if'), tPerson = WL('dare', 'ask'), tTomorrow = WL('dare', 'tomorrow'), tEveryone = WL('dare', 'everyone'), tFilming = WL('lunch', 'tyler'), tWon = WL('tyler', 'you');
+const myMsgs = [
+  { from: 'YOU', text: 'i never told jake to say no', at: tNever - 0.1, me: true },
+  { from: 'YOU', text: 'the message was real', at: tMsg - 0.1, me: true },
+  { from: 'YOU', text: 'i still like you', at: tStill - 0.1, me: true } ];
+const mayaReplies = [
+  { from: 'MAYA', text: "why didn't you just SAY that", at: tWhy - 0.05, color: '#e0457b' },
+  { from: 'MAYA', text: 'tyler has my ticket now', at: tTicket - 0.05, color: '#e0457b' },
+  { from: 'MAYA', text: 'if you mean it, ask me in person', at: tIf - 0.05, color: '#e0457b' },
+  { from: 'MAYA', text: 'tomorrow. lunch. in front of everyone', at: tTomorrow - 0.05, color: '#e0457b' } ];
+// REC badge for Tyler filming
+const rec = (t) => `<g filter="url(#sh)"><rect x="780" y="170" width="250" height="80" rx="16" fill="#111"/><circle cx="830" cy="210" r="20" fill="#ff2d55" opacity="${Math.floor(t * 3) % 2 ? 1 : 0.3}"/><text x="990" y="228" text-anchor="end" font-family="Anton" font-size="52" fill="#fff">REC</text></g>`;
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tTruth, tStops, tWon],
+  shots: [
+    // 0 hook: Noah typing at night, determined
+    { from: 0, to: tVote, bg: 'bedroomNight', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      kevin: noah('determined', { x: 420, y: 1760, s: 0.78, arms: 'phone' }) },
+    // 1 vote result
+    { from: tVote, to: tText, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.08, 1.14], cy: 1150, cx: 480 }, dim: 0.3,
+      kevin: noah('determined', { x: 420, y: 1760, s: 0.78, arms: 'phone', sweat: true }) },
+    // 2 the truth text
+    { from: tText, to: tSeen, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+    // 3 seen... typing... stops: Noah frozen
+    { from: tSeen, to: tWhy, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.15, 1.3], cy: 1100, cx: 460 },
+      kevin: noah('shock', { x: 420, y: 1760, s: 0.78, arms: 'phone', sweat: true }) },
+    // 4 Maya's replies
+    { from: tWhy, to: tLunch, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: true },
+    // 5 next day lunch, 200 people, Tyler filming
+    { from: tLunch, to: tMaya, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      kevin: noah('shock', { x: 330, y: 1780, s: 0.66, sweat: true }), extra: (t) => E.tyler({ expr: 'smug', x: 840, y: 1780, s: 0.62, flip: true, arms: 'phone' }, t) },
+    // 6 Maya waiting
+    { from: tMaya, to: tTyler, bg: 'cafeteria', trans: 'zoom', cam: { zoom: [1.05, 1.15], cy: 1150 },
+      extra: (t) => E.girl(540, 1760, 0.95, t, { look: 'neutral' }) },
+    // 7 Tyler taunts with the ticket
+    { from: tTyler, to: tCta, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.1, 1.18], cy: 1150, cx: 560 },
+      kevin: noah('sad', { x: 300, y: 1760, s: 0.7, sweat: true }), extra: (t) => E.tyler({ expr: 'happy', x: 790, y: 1760, s: 0.7, flip: true, arms: 'up' }, t) + E.ticket(560 + Math.sin(t * 12) * 40, 1060, 0.42, 'TYLER', { rot: Math.sin(t * 12) * 14 }) },
+    // 8 choice: Noah stands up, everyone watching
+    { from: tCta, to: T + 1, bg: 'cafeteria', cam: { zoom: [1.0, 1.03], cy: 1150 }, dim: 0.2,
+      kevin: noah('determined', { x: 540, y: 1800, s: 0.62 }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 6/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => pill },
+    { type: 'bigTitle', from: 0.05, to: tVote - 0.05, y: 300, size: 105, lines: ['HE TOLD HER', 'EVERYTHING'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'sticker', from: tTruth - 0.1, to: tVote - 0.05, x: 300, y: 640, text: 'THE TRUTH', size: 100, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tVote, to: tText - 0.05, y: 300, size: 100, lines: ['MOST OF YOU', 'SAID...'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.3, to: tText - 0.05, y: 560, a: 'Tell the truth', b: 'Make her jealous', ca: 2, cb: 1, winner: 'A' },
+    { type: 'custom', from: tText, to: tSeen - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:01 PM', y: 1010, s: 0.95, msgs: myMsgs }) },
+    { type: 'custom', from: tSeen, to: tWhy - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:02 PM', x: 790, y: 640, s: 0.42, msgs: myMsgs, seen: { at: tSeen, text: 'Seen 10:02 PM' }, typingAt: tTyping, typingEnd: tStops, typingName: 'maya' }) },
+    { type: 'sticker', from: tSeen, to: tWhy - 0.05, x: 300, y: 420, text: 'SEEN', size: 120, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tStops - 0.05, to: tWhy - 0.05, y: 1180, size: 110, lines: ['...SHE STOPS'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'custom', from: tWhy, to: tIf - 0.07, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:04 PM', y: 1010, s: 0.95, msgs: mayaReplies.slice(0, 2) }) },
+    { type: 'custom', from: tIf - 0.05, to: tLunch - 0.02, draw: (t) => E.bigPhone(t, { kind: 'chat', title: 'MAYA', members: '10:05 PM', y: 900, s: 0.8, msgs: mayaReplies.slice(2) }) },
+    { type: 'bigTitle', from: tEveryone - 0.05, to: tLunch - 0.05, y: 1590, size: 100, lines: ['IN FRONT OF EVERYONE'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tLunch, to: tFilming - 0.05, y: 300, size: 110, lines: ['NEXT DAY', 'LUNCH'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'sticker', from: WL('lunch', 'two') - 0.1, to: tMaya - 0.05, x: 540, y: 560, text: '200 PEOPLE', size: 100, rot: -4, color: '#ffe14a' },
+    { type: 'custom', from: tFilming - 0.1, to: tMaya - 0.05, draw: rec },
+    { type: 'bigTitle', from: WL('maya', 'she') - 0.05, to: tTyler - 0.05, y: 300, size: 110, lines: ["SHE'S WAITING"], colors: ['#ff7aa8'], rot: -2 },
+    { type: 'bubble', from: tWon - 0.1, to: tCta - 0.05, x: 560, y: 420, text: "You won't do it, Ticket Boy.", tail: 'right' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Big promposal', b: 'Steal the ticket', hiA: WL('cta', 'big'), hiB: WL('cta', 'steal'), cta: WL('cta', 'comment'), feature: false, follow: 'FINALE', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tTruth, tTyped, tNever, tStill, tStops, tWhy, tTicket, tEveryone, tFilming, tWon],
+  shakes: [{ t: tTruth, d: 0.3, a: 10 }, { t: tStops, d: 0.3, a: 10 }, { t: tEveryone, d: 0.35, a: 12 }, { t: tWon, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tLunch, '#fff'), (t) => E.flash(t, tEveryone, '#fff') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
