@@ -5,13 +5,13 @@
       "family": "fix-his-life / relationship comedy-drama",
       "prefix": "d01",
       "part_total": 7,
-      "last_part": 5,
+      "last_part": 6,
       "post_time": "19:00",
       "last_choice": {
-        "A": "Tell the truth",
-        "B": "Make her jealous"
+        "A": "Big promposal",
+        "B": "Steal the ticket"
       },
-      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5.",
+      "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5. Day 6: 2-1 tell the truth: Noah texted Maya the truth; she replied Tyler has her ticket and dared him to ask her in person at lunch in front of everyone. Lunch (cafeteria), 200 people, Tyler filming and waving her ticket ('You won't do it, Ticket Boy.'). Prom in 2 days on Day 6. Day 7 = FINALE: resolve the A/B (big promposal vs steal the ticket back) AND show prom night; end card should tease the next D story (vote between two new 7-day premises).",
       "history": [
         {
           "part": 1,
@@ -129,23 +129,58 @@
             "instagram": "6b178bcb2b7208a76148afbc",
             "tiktok": "6b178bcc633bd0885bb27a44",
             "dueAt": "2026-12-08T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 2,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 2 / B 1 -> A: tell the truth"
+        },
+        {
+          "part": 6,
+          "folder": "d01p06",
+          "date": "2026-12-09",
+          "summary": "2-1 so Noah texted Maya the truth ('i never told jake to say no / the message was real / i still like you'). Seen, typing, stops. Maya: 'why didn't you just SAY that', 'tyler has my ticket now', 'if you mean it, ask me in person', 'tomorrow. lunch. in front of everyone'. Next day at lunch: 200 people, Tyler filming (REC), Maya waiting; Tyler waves her ticket: 'You won't do it, Ticket Boy.'",
+          "choice": {
+            "A": "Big promposal",
+            "B": "Steal the ticket"
+          },
+          "buffer_posts": {
+            "youtube": "6b18dc0c03621d50716a28ed",
+            "instagram": "6b18dc146c8b830c75fbf0fc",
+            "tiktok": "6b18dc159deff8d778e96e99",
+            "dueAt": "2026-12-09T19:00:00+01:00"
           }
         }
       ]
     },
     "S": {
-      "name": "Don't Look Outside",
+      "name": "Total Blackout",
       "family": "what-if survival / mystery, second person (YOU)",
-      "prefix": "s01",
+      "prefix": "s02",
       "part_total": 5,
-      "last_part": 5,
+      "last_part": 1,
       "post_time": "23:00",
       "last_choice": {
-        "A": "Total blackout",
-        "B": "Everyone's gone"
+        "A": "Grab him",
+        "B": "Follow him"
       },
-      "bible": "Every phone on Earth gets the alert 'DON'T LOOK OUTSIDE' at midnight. Streetlights die one by one, the dog growls, alert 2 of 3: 'It is already in your street. Do not let it see you.' The neighbor opens his door, looks at the sky, smiles (wide grin, tiny pale eyes) and turns toward your window. Rules to keep: it hunts people who are SEEN looking; light attracts it; alert 3 of 3 not yet received (save for part 3-4). Part 5 = ending. Part 2 rule added: it can imitate voices of people you know (but gets details wrong, e.g. Mom never says 'honey'). Real Mom is at work until 6 AM. Part 3: alert 3 of 3 used ('It is inside a home on your street. Turn off every screen.'); it entered the house (door opened by itself) and now imitates YOUR voice; tall silhouette with tiny pale eyes outside the closet slats. Parts 4-5: resolve; sunrise could be the escape clock. Part 4: you stayed silent until 5:58 AM; it left your room and now waits at the front door as Mom (real, home from work) unlocks it. Dilemma for part 5 (FINAL): scream (sound/being noticed) vs text (screen light attracts it). Part 5 must resolve the story; sunrise ~7 AM is the natural end clock. Part 5 (FINAL): you texted Mom ('MOM DON'T COME IN. IT'S AT THE DOOR'); keys stopped; it turned toward your phone light, climbed the stairs, opened your bedroom door; Mom's high beams + horn (brightest light) drew it outside; sunrise melted it; ALL CLEAR alert at 7:12; you open the closet and 'Mom' smiles: 'Honey, it's over.' Mom never says honey (twist ending). End card vote picks the NEXT S story: A Total blackout / B Everyone's gone.",
-      "history": [
+      "bible": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story.",
+      "next_story_vote": {
+        "folder": "s01p05",
+        "A": "Total blackout (every power grid goes dark; winter-storm news hook)",
+        "B": "Everyone's gone (you wake up and everyone has vanished)",
+        "start": "2026-12-09 as s02p01",
+        "result": "A 3 / B 0 -> Total blackout"
+      },
+      "history_s01": [
         {
           "part": 1,
           "folder": "s01p01",
@@ -263,15 +298,47 @@
             "instagram": "6b178bcd8f7a00e624f57d2c",
             "tiktok": "6b178bcefefd84487b426ba0",
             "dueAt": "2026-12-08T23:00:00+01:00"
-          }
+          },
+          "votes": {
+            "youtube": {
+              "A": 3,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 3 / B 0 -> next story: Total blackout (s02)"
         }
       ],
-      "next_story_vote": {
-        "folder": "s01p05",
-        "A": "Total blackout (every power grid goes dark; winter-storm news hook)",
-        "B": "Everyone's gone (you wake up and everyone has vanished)",
-        "start": "2026-12-09 as s02p01"
-      }
+      "completed_stories": [
+        {
+          "prefix": "s01",
+          "name": "Don't Look Outside",
+          "parts": 5,
+          "ended": "2026-12-08"
+        }
+      ],
+      "history": [
+        {
+          "part": 1,
+          "folder": "s02p01",
+          "date": "2026-12-09",
+          "summary": "You chose Total Blackout (3-0). Winter storm, 11:59 PM: every light on Earth goes out. Phone: no signal, 9%. The whole city is dark except one house across the street. Neighbors walk out barefoot into the snow, eyes closed, toward it. Your little brother walks past you, eyes closed: 'it's calling us.'",
+          "choice": {
+            "A": "Grab him",
+            "B": "Follow him"
+          },
+          "buffer_posts": {
+            "youtube": "6b18dca6ee4647a4ea5a8f42",
+            "instagram": "6b18dca703621d50716a5984",
+            "tiktok": "6b18dca76c8b830c75fc1e36",
+            "dueAt": "2026-12-09T23:00:00+01:00"
+          }
+        }
+      ]
     }
   },
   "last_episode": 3,
@@ -410,6 +477,11 @@
       "date": "2026-12-08",
       "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news) gave nothing specific; US winter-storm coverage noted as hook for the 'Total blackout' next-story option. D used evergreen 'left on read' / 'you fumbled' slang.",
       "how": "blackout option on S finale end card; 'bro. you fumbled.' line in D"
+    },
+    {
+      "date": "2026-12-09",
+      "trend": "Trend scan gave nothing specific/usable this week (December TikTok trend pages generic); used the evergreen US winter-storm blackout hook (big storm outages in the news earlier in 2026) for S s02 and the 'tell the truth by text / ask me in person' dilemma for D.",
+      "how": "S: 'A winter storm. 11:59 PM' + snow; D: no specific trend"
     }
   ],
   "goal_day30": {
@@ -624,6 +696,32 @@
       "counted_at": "2026-12-08T05:13:02+01:00",
       "detail": "YouTube short yuz4PFQ82z4: 7 comments from 7 unique users, all bare letters: B x6, A x1. Instagram reel DgqB6j3hyCd: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. Result B 6 / A 1.",
       "top_comments": []
+    },
+    "d01p05": {
+      "youtube": {
+        "A": 2,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-09T05:35:00+01:00",
+      "detail": "Counted by the 9 Dec production run via vidIQ (05:10 task had not written it). YouTube short t0ePS_TQ2-k: A @Ben-f7k, @Darcy-q5u; B @KevinLeonard-g6s. Instagram reel DgsmtMmhZXi: 0 comments. TikTok not counted. Result A 2 / B 1.",
+      "top_comments": []
+    },
+    "s01p05": {
+      "youtube": {
+        "A": 3,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-09T05:35:00+01:00",
+      "detail": "Counted by the 9 Dec production run via vidIQ. Next-story vote (A Total blackout / B Everyone's gone). YouTube short OiuT4SAbk5I: A @Toninovr-c3r, @Austin-p1d1m, @Toby360-r6j. Instagram reel DgtB8uCqBQW: 0 comments. TikTok not counted. Result A 3 / B 0.",
+      "top_comments": []
     }
   },
   "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
@@ -672,7 +770,28 @@
       "2026-12-06",
       "2026-12-07"
     ],
-    "decide_on": "2026-12-09"
+    "decide_on": "2026-12-09",
+    "result": {
+      "date": "2026-12-09",
+      "youtube_avg_views": {
+        "S": 994,
+        "D": 619
+      },
+      "youtube_comments": {
+        "S": 42,
+        "D": 17
+      },
+      "instagram_avg_plays": {
+        "S": 144,
+        "D": 400
+      },
+      "instagram_median_plays": {
+        "S": 143,
+        "D": 156
+      },
+      "note": "Views via vidIQ public data on 9 Dec ~05:35 (parts 5 only ~7-11 h old). In the swapped slot (7 Dec) S at 19:00 got 985 YT views vs D at 23:00 65, so S wins on YT regardless of time. IG D average is inflated by one outlier (Day 2, 1.4K); otherwise even.",
+      "verdict": "S wins on YouTube (views x1.6, comments x2.5); IG is even. Proposed: keep both series (D finishes d01 tomorrow), S stays the priority; Arnau to decide whether to start d02."
+    }
   },
   "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
   "run_notes": [
@@ -683,6 +802,10 @@
     {
       "date": "2026-12-08",
       "note": "Back to normal slots: D 19:00, S 23:00. S01 finished (part 5). d01p04 had 0 votes -> B (more dramatic)."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Buffer upload_asset needs extra connector permissions; attached videos by URL in create_post assets ({video:{url}}) instead, works. Votes counted via vidIQ (05:10 task had not written d01p05/s01p05)."
     }
   ]
 }
