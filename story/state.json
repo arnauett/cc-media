@@ -722,6 +722,34 @@
       "counted_at": "2026-12-09T05:35:00+01:00",
       "detail": "Counted by the 9 Dec production run via vidIQ. Next-story vote (A Total blackout / B Everyone's gone). YouTube short OiuT4SAbk5I: A @Toninovr-c3r, @Austin-p1d1m, @Toby360-r6j. Instagram reel DgtB8uCqBQW: 0 comments. TikTok not counted. Result A 3 / B 0.",
       "top_comments": []
+    },
+    "d01p06": {
+      "youtube": {
+        "A": 3,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": false,
+      "counted_at": "2026-12-10T05:15:00+01:00",
+      "top_comments": [],
+      "detail": "YouTube short a8YvJojicAU (Day 6/7, 4 comments): A x3 (@liyahA13, @patriciobamaca8749, @juliegarrick7481); 1 comment 'S' ignored (not A/B). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
+    },
+    "s02p01": {
+      "youtube": {
+        "A": 1,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": false,
+      "counted_at": "2026-12-10T05:15:00+01:00",
+      "top_comments": [],
+      "detail": "YouTube short 6gshbEKNf1k (Part 1, 1 comment): A x1 (@AmongUs-sm3lr). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
     }
   },
   "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
