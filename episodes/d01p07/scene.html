@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tSign = S('sign'), tSilence = S('silence'), tCringe = S('cringe'), tJake = S('jake'), tMaya = S('maya'), tYes = S('yes'), tProm = S('prom'), tViews = S('views'), tNext = S('next'), tCta = S('cta');
+const tTable = WL('hook', 'table'), tAllIn = WL('vote', 'so'), tMeant = WL('sign', 'i', 1), tZoom = WL('silence', 'tyler'), tWhole = WL('jake', 'then', 1), tTakes = WL('maya', 'and'), tHands = WL('yes', 'she'), tYesW = WL('yes', 'yes'), tTwo = WL('views', 'two'), tNobody = WL('views', 'nobody'), tTicketBoy = WL('views', 'ticket'), tWho = WL('next', 'who');
+const noah = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, hoodie: '#2f6fd6', blush: 1 } }, extra);
+const noahSuit = (expr, extra = {}) => Object.assign({ expr, outfit: { greasy: 0, headset: false, shirt: true, tie: '#ff4f9a', clean: true, blush: 1 } }, extra);
+const pill = `<g filter="url(#sh)"><rect x="380" y="60" width="300" height="74" rx="37" fill="#ff7aa8" stroke="#fff" stroke-width="5"/><text x="530" y="112" text-anchor="middle" font-family="Anton" font-size="44" fill="#fff">FINALE</text></g>`;
+const rec = (t) => `<g filter="url(#sh)"><rect x="780" y="170" width="250" height="80" rx="16" fill="#111"/><circle cx="830" cy="210" r="20" fill="#ff2d55" opacity="${Math.floor(t * 3) % 2 ? 1 : 0.3}"/><text x="990" y="228" text-anchor="middle" font-family="Anton" font-size="52" fill="#fff" dx="-40">REC</text></g>`;
+const signLines = ['SENT IT TO 47.', 'MEANT IT FOR 1.', 'MAYA, PROM?'];
+// Noah on the table (feet at y=1430), table drawn under him
+const TOP = 1430;
+const onTable = (t) => E.cafTable(540, TOP, 980);
+// ticket path: Tyler's hand -> Maya's hand during "takes her ticket back"
+const ticketMaya = (t) => { const k = E.easeOut(E.cl((t - tTakes) / 0.6)); return E.ticket(E.lerp(820, 330, k), E.lerp(1060, 1180, k) - Math.sin(k * Math.PI) * 160, 0.4, 'MAYA', { rot: E.lerp(14, -8, k) }); };
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tTable, tCringe],
+  shots: [
+    // 0 hook: Noah standing on a cafeteria table
+    { from: 0, to: tVote, bg: 'cafeteria', cam: { zoom: [1.0, 1.06], cy: 1150 }, under: onTable,
+      kevin: noah('determined', { x: 540, y: TOP, s: 0.62, arms: 'hips', sweat: true }) },
+    // 1 vote result
+    { from: tVote, to: tSign, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.08, 1.12], cy: 1150 }, dim: 0.35, under: onTable,
+      kevin: noah('determined', { x: 540, y: TOP, s: 0.62, arms: 'hips' }) },
+    // 2 the sign, held over his head
+    { from: tSign, to: tSilence, bg: 'cafeteria', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1050 }, under: onTable,
+      kevin: noah('determined', { x: 540, y: TOP, s: 0.62, arms: 'up', sweat: true }),
+      extra: (t) => E.sign(540, 690, 0.78, signLines, { hl: 2, size: 64, rot: Math.sin(t * 3) * 2 }) },
+    // 3 total silence: 200 people staring, Tyler filming
+    { from: tSilence, to: tCringe, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 }, dof: false,
+      extra: (t) => E.crowdStare(t, tSilence + 0.2) + (t > tZoom - 0.1 ? E.tyler({ expr: 'smug', x: 820, y: 1960, s: 0.6, flip: true, arms: 'phone' }, t) : '') },
+    // 4 Tyler yells cringe
+    { from: tCringe, to: tJake, bg: 'cafeteria', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 1150, cx: 600 },
+      extra: (t) => E.tyler({ expr: 'happy', x: 600, y: 1780, s: 0.72, flip: true, arms: 'phone', mouth: Math.abs(Math.sin(t * 14)) * 0.8 }, t) },
+    // 5 Jake starts clapping, then everyone
+    { from: tJake, to: tMaya, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => (t > tWhole - 0.1 ? E.crowdStare(t, tWhole, { cheer: true }) : '') + E.jake({ expr: 'happy', x: 540, y: 1900, s: 0.7, arms: (Math.floor(t * 6) % 2 ? 'up' : 'hips') }, t) },
+    // 6 Maya walks up to Tyler and takes her ticket back
+    { from: tMaya, to: tYes, bg: 'cafeteria', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => E.tyler({ expr: t > tTakes + 0.3 ? 'shock' : 'smug', x: 820, y: 1780, s: 0.62, flip: true, arms: 'up' }, t) + E.girl(300, 1780, 0.85, t, { look: 'neutral', hold: t > tTakes + 0.5 }) + ticketMaya(t) },
+    // 7 she hands it to Noah: yes, obviously
+    { from: tYes, to: tProm, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.05, 1.12], cy: 1150 },
+      kevin: noah((t) => t > tYesW ? 'happy' : 'shock', { x: 780, y: 1800, s: 0.66, flip: true }),
+      extra: (t) => E.girl(300, 1790, 0.85, t, { look: 'smile', hold: true }) + E.ticket(E.lerp(430, 560, E.easeOut(E.cl((t - tHands) / 0.5))), 1330, 0.4, 'MAYA + NOAH', { rot: -6 }) + E.fx.confetti(t, tYesW, 60) },
+    // 8 prom night, slow dance
+    { from: tProm, to: tViews, bg: 'promNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      kevin: noahSuit('happy', { x: 700, y: 1800, s: 0.64, flip: true }),
+      extra: (t) => E.girl(400, 1790, 0.84, t, { look: 'smile', hold: true }) + E.discoSpots(t) },
+    // 9 Tyler posts it anyway: 2 million views
+    { from: tViews, to: tNext, bg: 'promNight', trans: 'whip', cam: { zoom: [1.0, 1.03], cy: 1000 }, dof: true, dim: 0.25,
+      extra: (t) => E.discoSpots(t) },
+    // 10 story over, who's next
+    { from: tNext, to: tCta, bg: 'promNight', trans: 'zoom', cam: { zoom: [1.1, 1.0], cy: 1150 }, dim: 0.45,
+      kevin: noahSuit('happy', { x: 700, y: 1800, s: 0.64, flip: true }),
+      extra: (t) => E.girl(400, 1790, 0.84, t, { look: 'smile', hold: true }) + E.discoSpots(t) },
+    // 11 choice for the next story
+    { from: tCta, to: T + 1, bg: 'promNight', cam: { zoom: [1.0, 1.02], cy: 1150 }, dim: 0.55, extra: (t) => E.discoSpots(t, 8) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 7/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => pill },
+    { type: 'bigTitle', from: 0.05, to: tVote - 0.05, y: 300, size: 105, lines: ["HE'S ON", 'THE TABLE'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'sticker', from: WL('hook', 'two') - 0.1, to: tVote - 0.05, x: 300, y: 560, text: '200 PEOPLE', size: 90, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tVote, to: tSign - 0.05, y: 300, size: 100, lines: ['MOST OF YOU', 'SAID...'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.3, to: tSign - 0.05, y: 560, a: 'Big promposal', b: 'Steal the ticket', ca: 3, cb: 0, winner: 'A' },
+    { type: 'sticker', from: tAllIn - 0.05, to: tSign - 0.05, x: 540, y: 860, text: 'ALL IN', size: 120, rot: -5, color: '#ff7aa8' },
+    { type: 'sticker', from: tSilence + 0.1, to: tCringe - 0.05, x: 300, y: 300, text: 'SILENCE...', size: 100, rot: -5, color: '#fff' },
+    { type: 'custom', from: tZoom - 0.1, to: tCringe - 0.05, draw: rec },
+    { type: 'bubble', from: tCringe + 0.25, to: tJake - 0.05, x: 520, y: 420, text: 'CRINGE!', tail: 'right' },
+    { type: 'bigTitle', from: tWhole - 0.05, to: tMaya - 0.05, y: 300, size: 100, lines: ['THE WHOLE', 'CAFETERIA'], colors: ['#fff', '#3ee07a'], rot: -2 },
+    { type: 'sticker', from: tJake + 0.2, to: tWhole - 0.1, x: 540, y: 420, text: '*CLAP*', size: 120, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tTakes - 0.05, to: tYes - 0.05, y: 300, size: 100, lines: ['TICKET', 'TAKEN BACK'], colors: ['#fff', '#ff7aa8'], rot: 2 },
+    { type: 'bubble', from: tYesW - 0.1, to: tProm - 0.05, x: 360, y: 420, text: 'Yes. Obviously.', tail: 'left' },
+    { type: 'sticker', from: WL('prom', 'slow') - 0.05, to: tViews - 0.05, x: 540, y: 330, text: 'SLOW DANCE', size: 110, rot: -4, color: '#ffe14a' },
+    { type: 'custom', from: tViews, to: tNext - 0.02, draw: (t) => E.videoPost(t, { y: 980, s: 0.88, title: 'TICKET BOY: THE FINALE', views: t < tTwo ? 1200 + (t - tViews) * 9000 : Math.min(2000000, 20000 + Math.pow(E.cl((t - tTwo) / 1.2), 2) * 1980000), likes: t < tTwo ? '312' : '418K', label: 'posted 1h ago',
+        inner: E.girl(-150, 180, 0.42, t, { look: 'smile', hold: true }) + E.kevin(noahSuit('happy', { x: 150, y: 190, s: 0.36, flip: true }), t) }) },
+    { type: 'sticker', from: tNobody - 0.1, to: tNext - 0.05, x: 540, y: 300, text: "NOBODY'S LAUGHING", size: 80, rot: -3, color: '#3ee07a' },
+    { type: 'bigTitle', from: tNext, to: tCta - 0.05, y: 330, size: 120, lines: ['THE END'], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: tWho - 0.05, to: tCta - 0.05, y: 560, size: 100, lines: ["WHO'S NEXT?"], colors: ['#ffe14a'], rot: -3 },
+    { type: 'bigTitle', from: tCta, to: T + 5, y: 330, size: 90, lines: ['NEXT 7-DAY STORY', 'YOU PICK'], colors: ['#fff', '#ff7aa8'], rot: 0 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Fake BF for Xmas', b: 'Reply-all fail', hiA: WL('cta', 'fake'), hiB: WL('cta', 'reply'), cta: WL('cta', 'comment'), feature: false, follow: 'NEW STORY', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tTable, tAllIn, tMeant, tZoom, tCringe, tWhole, tTakes, tYesW, tTwo, tWho],
+  shakes: [{ t: tTable, d: 0.3, a: 10 }, { t: tCringe, d: 0.3, a: 10 }, { t: tWhole, d: 0.4, a: 12 }, { t: tYesW, d: 0.3, a: 8 }],
+  fx: [ (t) => E.flash(t, tYesW, '#fff'), (t) => E.flash(t, tProm, '#ffd1e0') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

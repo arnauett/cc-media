@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tGrab = S('grab'), tStrong = S('strong'), tHug = S('hug'), tWake = S('wake'), tRule = S('rule'), tOutside = S('outside'), tTurn = S('turn'), tEyes = S('eyes'), tKnock = S('knock'), tVoice = S('voice'), tCta = S('cta');
+const tCold = WL('hook', 'ice'), tDrags = WL('grab', 'he', 1), tNine = WL('strong', "he's"), tPull = WL('hug', 'pull'), tOpen = WL('wake', 'his'), tCry = WL('wake', "he's"), tWhere = WL('wake', 'where'), tTouch = WL('rule', 'if'), tStopped = WL('outside', 'every'), tToward = WL('turn', 'toward'), tOneBy = WL('eyes', 'one'), tGive = WL('voice', 'you');
+const KD = TL.lines.find(l => l.key === 'knock'), tK = [0, 0.33, 0.66].map(f => KD.start + f * KD.dur);
+const BRO = { pj: '#7aa6ff', hair: '#5a3a24' };
+const bro = (o) => Object.assign({}, BRO, o);
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const frost = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#9fd3ff" opacity="${0.18 * k}"/>`;
+// sleepwalkers standing still in the snowy street (mid-ground). mode: 'back' | 'front' | 'stare' (eyes open one by one from tStare)
+const crowd = [[60, 1330, 0.34, '#8fd18f', 0], [330, 1420, 0.42, '#d8a0ff', 1], [700, 1300, 0.3, '#ffb36b', 2], [930, 1450, 0.46, '#ff8fb1', 3], [520, 1560, 0.55, '#7aa6ff', 4], [1120, 1340, 0.34, '#bfe6ff', 5], [-120, 1500, 0.48, '#ffe14a', 6]];
+const streetCrowd = (t, mode, tStare) => crowd.slice().sort((a, b) => a[1] - b[1]).map(([x, y, s, pj, i]) => {
+  const opened = mode === 'stare' && t > tStare + i * 0.22;
+  return E.sleepwalker(x, y, s, t, { pj, ph: i, back: mode === 'back', arms: true, stare: opened });
+}).join('');
+const street = (t) => E.snowGround() + dark(0.45) + E.litHouse(t);
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tCold, tOneBy + 0.6, tGive],
+  shots: [
+    // 0 hook: you grab your little brother; he is ice cold
+    { from: 0, to: tVote, bg: 'hallNight', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => E.sleepwalker(560, 1900, 1.05, t, bro({})) + E.povGrab(t, 560, 1420, E.easeOut(E.cl((t - 0.2) / 0.5)), { shake: 1 }) + frost(E.cl((t - tCold) / 0.4)) },
+    // 1 vote result
+    { from: tVote, to: tGrab, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.08, 1.12], cy: 1150 }, dim: 0.4,
+      extra: (t) => E.sleepwalker(560, 1900, 1.05, t, bro({})) + E.povGrab(t, 560, 1420, 1) },
+    // 2 he doesn't stop: drags you toward the front door (back view)
+    { from: tGrab, to: tStrong, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1200 },
+      extra: (t) => { const k = E.cl((t - tGrab) / (tStrong - tGrab)); const y = E.lerp(1950, 1650, k), s = E.lerp(0.95, 0.75, k);
+        return E.sleepwalker(560, y, s, t, bro({ back: true, arms: true })) + E.povGrab(t, 640, y - 420 * s, 1, { shake: 1 }); } },
+    // 3 he's nine; he shouldn't be this strong
+    { from: tStrong, to: tHug, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.35, 1.5], cy: 1200, cx: 560 },
+      extra: (t) => E.sleepwalker(560, 1900, 1.05, t, bro({})) + E.povGrab(t, 700, 1430, 1, { shake: 2 }) },
+    // 4 you wrap both arms around him and pull
+    { from: tHug, to: tWake, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1250 },
+      extra: (t) => E.sleepwalker(560, 1800 + E.cl((t - tPull) / 0.4) * 60, 0.9, t, bro({ back: true })) + E.povGrab(t, 560, 1350, E.easeOut(E.cl((t - tHug) / 0.5)), { shake: t > tPull ? 3 : 1 }) },
+    // 5 his eyes open, crying: where am I?
+    { from: tWake, to: tRule, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.3, 1.4], cy: 1200, cx: 560 },
+      extra: (t) => E.sleepwalker(560, 1900, 1.05, t, bro({ open: t > tOpen + 0.1, tears: t > tCry, talk: t > tWhere && t < tRule - 0.3 })) },
+    // 6 the rule: touch them and they wake up
+    { from: tRule, to: tOutside, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1150 }, dim: 0.35,
+      extra: (t) => E.sleepwalker(560, 1900, 1.05, t, bro({ open: true, tears: true })) + E.povGrab(t, 560, 1420, 1) },
+    // 7 outside: every sleepwalker on the street has stopped (back view)
+    { from: tOutside, to: tTurn, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1050 },
+      extra: (t) => street(t) + streetCrowd(t, 'back') + E.snow(t, 60) + E.windowPOV(t, 0) },
+    // 8 they all turn toward your house
+    { from: tTurn, to: tEyes, bg: 'streetNight', cam: { zoom: [1.06, 1.14], cy: 1150 },
+      extra: (t) => street(t) + streetCrowd(t, t > tToward - 0.15 ? 'front' : 'back') + E.snow(t, 60) + E.windowPOV(t, 0) },
+    // 9 one by one they open their eyes
+    { from: tEyes, to: tKnock, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.2, 1.32], cy: 1300, cx: 560 },
+      extra: (t) => street(t) + streetCrowd(t, 'stare', tOneBy) + E.snow(t, 60) },
+    // 10 knock knock knock (feet under the door)
+    { from: tKnock, to: tVoice, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1050 },
+      extra: (t) => E.feetUnderDoor(t, 1) + tK.map(k => E.knock(t, k, 540, 900)).join('') },
+    // 11 the neighbor's voice through the door
+    { from: tVoice, to: tCta, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.25, 1.4], cy: 1150 },
+      extra: (t) => E.feetUnderDoor(t, 1) },
+    // 12 choice: your brother, awake, behind you; the door
+    { from: tCta, to: T + 1, bg: 'hallNight', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => E.feetUnderDoor(t, 1) + E.sleepwalker(900, 2010, 0.7, t, bro({ open: true, tears: true })) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 2' },
+    { type: 'bigTitle', from: 0.05, to: tCold - 0.05, y: 300, size: 105, lines: ['YOU GRAB HIM'], colors: ['#fff'], rot: 0 },
+    { type: 'bigTitle', from: tCold - 0.05, to: tVote - 0.05, y: 300, size: 140, lines: ['ICE COLD'], colors: ['#9fd3ff'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tGrab - 0.05, y: 330, size: 110, lines: ['YOU CHOSE'], colors: ['#fff'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.2, to: tGrab - 0.05, y: 560, a: 'Grab him', b: 'Follow him', ca: 1, cb: 0, winner: 'A' },
+    { type: 'bigTitle', from: WL('grab', 'he') - 0.05, to: tStrong - 0.05, y: 300, size: 100, lines: ["HE DOESN'T", 'STOP'], colors: ['#fff', '#ff2d55'], rot: 2 },
+    { type: 'bigTitle', from: tNine - 0.05, to: tHug - 0.05, y: 300, size: 110, lines: ["HE'S 9."], colors: ['#fff'], rot: 0 },
+    { type: 'sticker', from: WL('strong', 'he', 1) - 0.1, to: tHug - 0.05, x: 540, y: 520, text: 'THIS STRONG?!', size: 100, rot: -5, color: '#ff2d55' },
+    { type: 'sticker', from: tPull - 0.05, to: tWake - 0.05, x: 540, y: 380, text: 'PULL!', size: 150, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tOpen - 0.05, to: tWhere - 0.05, y: 300, size: 100, lines: ['EYES OPEN'], colors: ['#3ee07a'], rot: 0 },
+    { type: 'bubble', from: tWhere - 0.1, to: tRule - 0.05, x: 540, y: 380, text: 'Where am I?', tail: 'left' },
+    { type: 'bigTitle', from: tRule, to: tOutside - 0.05, y: 300, size: 100, lines: ['IT WORKED'], colors: ['#3ee07a'], rot: 0 },
+    { type: 'sticker', from: tTouch - 0.1, to: tOutside - 0.05, x: 540, y: 560, text: 'TOUCH THEM = THEY WAKE UP', size: 66, rot: -3, color: '#ffe14a' },
+    { type: 'bigTitle', from: tStopped - 0.05, to: tTurn - 0.05, y: 230, size: 100, lines: ['THEY ALL', 'STOPPED'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: tToward - 0.05, to: tEyes - 0.05, y: 300, size: 100, lines: ['TOWARD', 'YOUR HOUSE'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tOneBy - 0.05, to: tKnock - 0.05, y: 300, size: 100, lines: ['EYES', 'OPEN'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'sticker', from: tK[0] - 0.05, to: tVoice - 0.05, x: 300, y: 420, text: 'KNOCK', size: 110, rot: -8, color: '#fff' },
+    { type: 'sticker', from: tK[1] - 0.05, to: tVoice - 0.05, x: 780, y: 560, text: 'KNOCK', size: 110, rot: 6, color: '#fff' },
+    { type: 'sticker', from: tK[2] - 0.05, to: tVoice - 0.05, x: 420, y: 1560, text: 'KNOCK', size: 130, rot: -4, color: '#ff2d55' },
+    { type: 'bubble', from: tGive - 0.1, to: tCta - 0.05, x: 540, y: 420, text: 'You woke him up. Give him back.', tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Block the door', b: 'Run out the back', hiA: WL('cta', 'block'), hiB: WL('cta', 'run'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 3', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tCold, tDrags, tNine, tPull, tOpen, tTouch, tToward, tOneBy, tK[0], tK[1], tK[2], tGive],
+  shakes: [{ t: tCold, d: 0.3, a: 10 }, { t: tPull, d: 0.4, a: 12 }, { t: tK[0], d: 0.25, a: 10 }, { t: tK[1], d: 0.25, a: 10 }, { t: tK[2], d: 0.3, a: 14 }, { t: tGive, d: 0.35, a: 10 }],
+  fx: [ (t) => E.flash(t, tOpen, '#fff'), (t) => E.flash(t, tOneBy + 0.6, '#000') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
