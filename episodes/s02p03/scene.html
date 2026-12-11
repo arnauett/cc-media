@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tPush = S('push'), tSilence = S('silence'), tTap = S('tap'), tFaces = S('faces'), tWhisper = S('whisper'), tWait = S('wait'), tBattery = S('battery'), tYawn = S('yawn'), tCta = S('cta');
+const tKnocking = WL('hook', 'knocking'), tStops = WL('push', 'the', 0), tTapW = WL('tap', 'tap'), tEvery2 = WL('faces', 'every', 1), tHands = WL('faces', 'hands'), tStaring = WL('faces', 'staring'),
+  tNot = WL('whisper', "they're"), tAsleep = WL('wait', 'asleep'), tFive = WL('battery', 'five'), tSunrise = WL('battery', 'sunrise'), tYawned = WL('yawn', 'just');
+const BRO = { pj: '#7aa6ff', hair: '#5a3a24' };
+const bro = (o) => Object.assign({}, BRO, o);
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const street = (t) => E.snowGround() + dark(0.45) + E.litHouse(t);
+// couch slides from the camera to the front door during the hook
+const couchAt = (t) => { const k = E.easeOut(E.cl((t - 0.3) / 2.6)); return { y: E.lerp(1900, 1520, k), s: E.lerp(0.95, 0.5, k), k }; };
+const couch = (t, shake = 0) => { const c = couchAt(t); return E.couch(540 + Math.sin(t * 40) * shake, c.y, c.s, { tilt: Math.sin(t * 9) * 1.5 * (1 - c.k) }); };
+// knocks on the door before the couch is in place
+const knocks = [0.6, 1.2, 1.8, tKnocking];
+// faces pressed against the window (behind the glass): [x, y, s, pj, ph]
+const faces = [[300, 2050, 1.2, '#8fd18f', 1], [790, 2120, 1.35, '#ffb36b', 2]];
+const palms = [[165, 1120, 0.75, 0, -14], [465, 1100, 0.75, 0, 12], [610, 1130, 0.8, 0, -10], [935, 1090, 0.8, 0, 14]];
+const behindGlass = (t, tStart) => E.extraBG.streetNight() + street(t) + dark(0.3) +
+  faces.map(([x, y, s, pj, ph], i) => t > tStart + i * 0.35 ? E.sleepwalker(x, y, s, t, { pj, ph, stare: true }) : '').join('') +
+  E.palms(t, palms.map((p, i) => [p[0], p[1], p[2], tStart + 0.2 + i * 0.25, p[4]])) + E.snow(t, 40) + E.windowPOV(t, 0);
+const yawnMouth = (x, y, s) => `<ellipse cx="${x}" cy="${y - 585 * s}" rx="${24 * s}" ry="${34 * s}" fill="#5a1d17"/>`;
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tEvery2, tAsleep],
+  shots: [
+    // 0 hook: shoving the couch toward the front door while it knocks
+    { from: 0, to: tVote, bg: 'hallNight', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => E.feetUnderDoor(t, 1) + knocks.map(k => E.knock(t, k, 540, 900)).join('') + couch(t, 2) + E.povGrab(t, 540, couchAt(t).y - 300 * couchAt(t).s, 1, { spread: 380 * couchAt(t).s, shake: 1 }) },
+    // 1 vote result
+    { from: tVote, to: tPush, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.06, 1.1], cy: 1150 }, dim: 0.4,
+      extra: (t) => E.feetUnderDoor(t, 1) + E.couch(540, 1520, 0.5) },
+    // 2 you and your brother push; the knocking stops
+    { from: tPush, to: tSilence, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 1350 },
+      extra: (t) => E.feetUnderDoor(t, t < tStops ? 1 : 0) + E.couch(540 + Math.sin(t * 40) * (t < tStops ? 3 : 0), 1520, 0.5) + E.sleepwalker(830, 1780, 0.55, t, bro({ back: true, arms: true })) + E.povGrab(t, 460, 1400, 1, { spread: 120, shake: t < tStops ? 2 : 0 }) },
+    // 3 silence
+    { from: tSilence, to: tTap, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1150 }, dim: 0.25,
+      extra: (t) => E.couch(540, 1520, 0.5) + E.sleepwalker(860, 1980, 0.75, t, bro({ open: true })) },
+    // 4 a tap on the living room window (one palm)
+    { from: tTap, to: tFaces, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => street(t) + dark(0.3) + E.palms(t, [[700, 1150, 1.0, tTapW, -8]]) + E.snow(t, 40) + E.windowPOV(t, 0) + (t > tTapW && t < tTapW + 0.5 ? E.knock(t, tTapW, 700, 1120) : '') },
+    // 5 every window: neighbors pressed against the glass, staring
+    { from: tFaces, to: tWhisper, bg: 'black', trans: 'whip', cam: { zoom: [1.0, 1.1], cy: 1100 },
+      extra: (t) => behindGlass(t, tEvery2 - 0.1) },
+    // 6 brother whispers: they're not trying to get in
+    { from: tWhisper, to: tWait, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.3, 1.4], cy: 1200, cx: 540 },
+      extra: (t) => E.sleepwalker(540, 1900, 1.05, t, bro({ open: true, talk: t > tNot && t < tWait - 0.2 })) },
+    // 7 they're waiting for us to fall asleep
+    { from: tWait, to: tBattery, bg: 'hallNight', cam: { zoom: [1.45, 1.6], cy: 1200, cx: 540 }, dim: 0.2,
+      extra: (t) => E.sleepwalker(540, 1900, 1.05, t, bro({ open: true, talk: t < tBattery - 0.4 })) },
+    // 8 phone: 5%, 2:14 AM, sunrise in 5 hours
+    { from: tBattery, to: tYawn, bg: 'black', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => E.phoneStatus(t, { pct: 5, clock: '2:14', date: 'Thursday, December 10', y: 1050, s: 0.92 }) },
+    // 9 your little brother just yawned
+    { from: tYawn, to: tCta, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.3, 1.45], cy: 1200, cx: 540 },
+      extra: (t) => t < tYawned ? E.sleepwalker(540, 1900, 1.05, t, bro({ open: true })) : E.sleepwalker(540, 1900, 1.05, t, bro({})) + yawnMouth(540, 1900, 1.05) },
+    // 10 choice: the lit house across the street, the staring neighbors
+    { from: tCta, to: T + 1, bg: 'black', cam: { zoom: [1.0, 1.03], cy: 1100 },
+      extra: (t) => behindGlass(t, -10) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 3' },
+    { type: 'bigTitle', from: 0.05, to: tKnocking - 0.1, y: 300, size: 100, lines: ['BLOCK', 'THE DOOR'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'sticker', from: tKnocking - 0.1, to: tVote - 0.05, x: 540, y: 380, text: 'KNOCK KNOCK', size: 110, rot: -5, color: '#fff' },
+    { type: 'bigTitle', from: tVote, to: tPush - 0.05, y: 330, size: 110, lines: ['YOU CHOSE'], colors: ['#fff'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.2, to: tPush - 0.05, y: 560, a: 'Block the door', b: 'Run out the back', ca: 1, cb: 0, winner: 'A' },
+    { type: 'sticker', from: WL('push', 'push') - 0.05, to: tStops - 0.1, x: 540, y: 400, text: 'PUSH!', size: 150, rot: -6, color: '#ffe14a' },
+    { type: 'bigTitle', from: tStops - 0.05, to: tSilence - 0.05, y: 300, size: 100, lines: ['KNOCKING', 'STOPS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tSilence, to: tTap - 0.05, y: 300, size: 120, lines: ['SILENCE...'], colors: ['#9fd3ff'], rot: 0 },
+    { type: 'sticker', from: tTapW - 0.05, to: tFaces - 0.05, x: 300, y: 260, text: 'TAP.', size: 130, rot: -8, color: '#fff' },
+    { type: 'bigTitle', from: tEvery2 - 0.05, to: tHands - 0.05, y: 230, size: 100, lines: ['EVERY', 'WINDOW'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tStaring - 0.05, to: tWhisper - 0.05, y: 230, size: 120, lines: ['STARING'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bubble', from: tNot - 0.1, to: tWait - 0.05, x: 540, y: 400, text: "They're not trying to get in.", tail: 'left' },
+    { type: 'bubble', from: tWait - 0.05, to: tBattery - 0.05, x: 540, y: 400, text: "They're waiting for us to fall asleep.", tail: 'left' },
+    { type: 'sticker', from: tAsleep - 0.05, to: tBattery - 0.05, x: 540, y: 640, text: 'DON\'T SLEEP', size: 110, rot: -4, color: '#ff2d55' },
+    { type: 'bigTitle', from: tSunrise - 0.05, to: tYawn - 0.05, y: 230, size: 90, lines: ['SUNRISE IN', '5 HOURS'], colors: ['#fff', '#ffb36b'], rot: 0 },
+    { type: 'bigTitle', from: tYawned - 0.05, to: tCta - 0.05, y: 300, size: 130, lines: ['*YAWN*'], colors: ['#ffe14a'], rot: -4, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Wait for dawn', b: 'Go to the house', hiA: WL('cta', 'wait'), hiB: WL('cta', 'go'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 4', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tKnocking, tStops, tTapW, tEvery2, tHands, tStaring, tAsleep, tFive, tYawned],
+  shakes: [{ t: tKnocking, d: 0.25, a: 10 }, { t: tTapW, d: 0.2, a: 8 }, { t: tEvery2, d: 0.3, a: 12 }, { t: tStaring, d: 0.3, a: 10 }, { t: tYawned, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tEvery2 - 0.1, '#000'), (t) => E.flash(t, tYawned, '#fff') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

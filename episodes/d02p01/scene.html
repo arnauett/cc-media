@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tGrandma = S('grandma'), tPanic = S('panic'), tEthan = S('ethan'), tPost = S('post'), tHearts = S('hearts'), tStock = S('stocking'), tPic = S('pic'), tClock = S('clock'), tCta = S('cta');
+const tDoesnt = WL('hook', 'she', 1), tStill = WL('grandma', 'still'), tActually = WL('panic', 'actually'), tHis = WL('panic', 'his'), tEthanW = WL('panic', 'ethan'),
+  tLily = WL('post', 'lily'), tBring = WL('post', 'bring'), tHearts2 = WL('hearts', 'thirty', 1), tName = WL('stocking', 'with'), tSend = WL('pic', 'send'), tTonight = WL('pic', 'tonight'),
+  tSix = WL('clock', 'ethan');
+// Lily: auburn hair, green sweater. Grandma: gray bun, glasses, purple cardigan.
+const lily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#b8612a', top: '#2fae66' }, o));
+const days = (n) => `<g filter="url(#sh)"><rect x="370" y="60" width="330" height="74" rx="37" fill="#d6283c" stroke="#fff" stroke-width="5"/><text x="535" y="112" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">XMAS IN ${n} DAYS</text></g>`;
+const FAM = [
+  { from: 'GRANDMA', text: 'LILY HAS A BOYFRIEND!!!', color: '#7c4fb0' },
+  { from: 'GRANDMA', text: 'Bring him to Christmas!', color: '#7c4fb0' },
+];
+const chat = (t, msgs, o = {}) => E.bigPhone(t, Object.assign({ kind: 'chat', title: 'THE FAMILY', members: '32 members', y: 1010, s: 0.92, msgs }, o));
+const names = ['MOM', 'DAD', 'LILY', 'MAX', 'GRAN', 'ETHAN'];
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tDoesnt, tSix],
+  shots: [
+    // 0 hook: Lily in the Christmas living room, everyone staring; "she doesn't"
+    { from: 0, to: tVote, bg: 'livingXmas', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => E.grandma(860, 1760, 0.8, t, { look: 'smile', flip: true }) + lily(420, 1800, 1.0, t, { look: t > tDoesnt ? 'awkward' : 'smile', sweat: t > tDoesnt }) },
+    // 1 vote result
+    { from: tVote, to: tGrandma, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.08, 1.12], cy: 1150 }, dim: 0.4,
+      extra: (t) => lily(420, 1800, 1.0, t, { look: 'awkward' }) },
+    // 2 grandma: still single, sweetie?
+    { from: tGrandma, to: tPanic, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.15, 1.25], cy: 1150, cx: 700 },
+      extra: (t) => lily(300, 1800, 0.95, t, { look: 'neutral' }) + E.grandma(800, 1760, 0.95, t, { look: 'smile', flip: true }) },
+    // 3 panic: "I have a boyfriend. His name is... Ethan."
+    { from: tPanic, to: tEthan, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.3, 1.45], cy: 1100, cx: 480 },
+      extra: (t) => lily(480, 1800, 1.0, t, { look: t > tActually ? 'smile' : 'shock', sweat: true }) },
+    // 4 there is no Ethan
+    { from: tEthan, to: tPost, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 },
+      extra: (t) => E.nobody(540, 1500, 1.25, t) },
+    // 5 grandma posts in the family chat
+    { from: tPost, to: tHearts, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.5,
+      extra: (t) => chat(t, [Object.assign({ at: tLily - 0.1 }, FAM[0]), Object.assign({ at: tBring - 0.1 }, FAM[1])]) },
+    // 6 31 relatives, 31 hearts
+    { from: tHearts, to: tStock, bg: 'livingXmas', cam: { zoom: [1.02, 1.06], cy: 1000 }, dim: 0.5,
+      extra: (t) => chat(t, [Object.assign({ at: 0 }, FAM[0]), Object.assign({ at: 0 }, FAM[1])]) + E.heartRain(t, tHearts, 31, { step: 0.05, y: 1650 }) },
+    // 7 mom already bought him a stocking
+    { from: tStock, to: tPic, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 },
+      extra: (t) => E.stockings(t, names, 5, WL('stocking', 'stocking') - 0.1) + (t > tName - 0.1 ? `<g transform="translate(540 1150) scale(${E.back(E.cl((t - tName + 0.1) / 0.35))}) translate(-540 -1150)">${E.stocking(500, 1000, 1.5, 'ETHAN', { fill: '#1f7a46', rot: Math.sin(t * 3) * 3 })}</g>` : '') },
+    // 8 aunt Linda: send us a pic of you two. tonight.
+    { from: tPic, to: tClock, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.5,
+      extra: (t) => chat(t, [Object.assign({ at: 0 }, FAM[1]), { from: 'MOM', text: 'Got him a stocking!', at: 0, color: '#d6283c' }, { from: 'AUNT LINDA', text: 'Send us a pic of you two!', at: tSend - 0.1, color: '#1f7a46' }, { from: 'AUNT LINDA', text: 'TONIGHT', at: tTonight - 0.1, color: '#1f7a46' }]) },
+    // 9 christmas in 7 days; Ethan has 6 hours to exist
+    { from: tClock, to: tCta, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.2, 1.3], cy: 1150, cx: 540 },
+      extra: (t) => lily(540, 1800, 1.0, t, { look: 'shock', sweat: true }) },
+    // 10 choice
+    { from: tCta, to: T + 1, bg: 'livingXmas', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => lily(540, 1950, 0.9, t, { look: 'awkward', sweat: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 1/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => days(7) },
+    { type: 'bigTitle', from: 0.05, to: tDoesnt - 0.05, y: 330, size: 92, lines: ['"I HAVE A', 'BOYFRIEND"'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'bigTitle', from: tDoesnt - 0.05, to: tVote - 0.05, y: 330, size: 130, lines: ["SHE", "DOESN'T"], colors: ['#fff', '#ff2d55'], rot: 3, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tGrandma - 0.05, y: 330, size: 100, lines: ['YOU CHOSE'], colors: ['#fff'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.2, to: tGrandma - 0.05, y: 560, a: 'Fake BF for Xmas', b: 'Reply-all fail', ca: 1, cb: 0, winner: 'A' },
+    { type: 'bubble', from: tStill - 0.1, to: tPanic - 0.05, x: 640, y: 420, text: 'Still single, sweetie?', tail: 'right' },
+    { type: 'sticker', from: WL('grandma', 'again') - 0.05, to: tStill - 0.1, x: 760, y: 360, text: 'AGAIN', size: 110, rot: 6, color: '#ffe14a' },
+    { type: 'bubble', from: tActually - 0.1, to: tHis - 0.05, x: 540, y: 400, text: 'Actually, I have a boyfriend!', tail: 'left' },
+    { type: 'bubble', from: tHis - 0.05, to: tEthan - 0.05, x: 540, y: 400, text: 'His name is... Ethan.', tail: 'left' },
+    { type: 'sticker', from: WL('panic', 'lily') - 0.05, to: tActually - 0.1, x: 540, y: 360, text: 'PANIC', size: 140, rot: -6, color: '#ff2d55' },
+    { type: 'bigTitle', from: tEthan, to: tPost - 0.05, y: 330, size: 110, lines: ['THERE IS', 'NO ETHAN'], colors: ['#fff', '#ff2d55'], rot: -2, glitch: true },
+    { type: 'sticker', from: tHearts2 - 0.1, to: tStock - 0.05, x: 540, y: 300, text: '31 HEARTS', size: 120, rot: -5, color: '#ff7aa8' },
+    { type: 'sticker', from: WL('stocking', 'mom') - 0.05, to: tPic - 0.05, x: 540, y: 330, text: 'MOM BOUGHT HIM A STOCKING', size: 64, rot: -3, color: '#ffe14a' },
+    { type: 'bigTitle', from: tClock, to: tSix - 0.05, y: 330, size: 105, lines: ['CHRISTMAS', 'IN 7 DAYS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tSix - 0.05, to: tCta - 0.05, y: 330, size: 92, lines: ['ETHAN HAS 6H', 'TO EXIST'], colors: ['#ffe14a', '#ff2d55'], rot: -2, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Fake the photo', b: 'Ask a real guy', hiA: WL('cta', 'fake'), hiB: WL('cta', 'ask'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 2', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tDoesnt, tStill, tEthanW, tEthan, tLily, tHearts2, tName, tTonight, tSix],
+  shakes: [{ t: tDoesnt, d: 0.3, a: 10 }, { t: tEthanW, d: 0.3, a: 10 }, { t: tTonight, d: 0.3, a: 12 }, { t: tSix, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tEthan, '#fff'), (t) => E.fx.confetti(t, tLily, 30) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
