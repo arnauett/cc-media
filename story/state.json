@@ -1,18 +1,33 @@
 {
  "series": {
   "D": {
-   "name": "Noah: 7 days to prom",
+   "name": "Lily: a fake boyfriend for Christmas",
    "family": "fix-his-life / relationship comedy-drama",
-   "prefix": "d01",
+   "prefix": "d02",
    "part_total": 7,
-   "last_part": 7,
+   "last_part": 1,
    "post_time": "19:00",
    "last_choice": {
-    "A": "Fake BF for Xmas",
-    "B": "Reply-all fail"
+    "A": "Fake the photo",
+    "B": "Ask a real guy"
    },
-   "bible": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5. Day 6: 2-1 tell the truth: Noah texted Maya the truth; she replied Tyler has her ticket and dared him to ask her in person at lunch in front of everyone. Lunch (cafeteria), 200 people, Tyler filming and waving her ticket ('You won't do it, Ticket Boy.'). Prom in 2 days on Day 6. Day 7 = FINALE: resolve the A/B (big promposal vs steal the ticket back) AND show prom night; end card should tease the next D story (vote between two new 7-day premises). FINISHED on 10 Dec (d01p07): big promposal on the cafeteria table, Maya said yes, prom slow dance, Tyler's finale clip 2M views. Next D story = d02 per next_story_vote.",
-   "history": [
+   "bible": "d02 'Fake boyfriend for Christmas' (chat chose it 1-0 on d01p07). Lily (young adult, auburn long hair '#b8612a', green sweater '#2fae66', E.girl), Grandma (E.grandma: gray bun, glasses, purple cardigan), Mom, Aunt Linda (family chat 'THE FAMILY', 32 members). Day 1: at dinner Grandma asked 'Still single, sweetie?' again; Lily panicked and invented a boyfriend: 'Ethan'. There is no Ethan. Grandma posted in the family chat 'LILY HAS A BOYFRIEND!!! Bring him to Christmas!' (31 relatives, 31 hearts). Mom already bought him a green stocking with ETHAN on it. Aunt Linda: 'Send us a pic of you two! TONIGHT'. Ethan has 6 hours to exist. Countdown pill 'XMAS IN N DAYS': Day N = Christmas in 8-N days (Day 7 = Christmas finale). Assets: E.extraBG.livingXmas (fireplace + tree), E.stocking/E.stockings, E.grandma, E.nobody (dashed '?' silhouette = Ethan), E.heartRain. Day 7 = Christmas dinner finale + vote for the next D story.",
+   "next_story_vote": {
+    "folder": "d01p07",
+    "A": "Fake boyfriend for Christmas (a teen/young adult told the family she has a boyfriend; family Christmas in 7 days)",
+    "B": "Reply-all disaster (accidentally replied-all to the whole school/company; holiday party in 7 days)",
+    "start": "2026-12-11 as d02p01 (if Arnau keeps series D; A/B verdict left it to him)",
+    "result": "A 1 / B 0 -> Fake boyfriend for Christmas"
+   },
+   "completed_stories": [
+    {
+     "prefix": "d01",
+     "name": "Noah: 7 days to prom",
+     "parts": 7,
+     "ended": "2026-12-10"
+    }
+   ],
+   "history_d01": [
     {
      "part": 1,
      "folder": "d01p01",
@@ -185,21 +200,38 @@
       "instagram": "6b1a2df0263843d08b3f6fc1",
       "tiktok": "6b1a2df1563a660e279ac615",
       "dueAt": "2026-12-10T19:00:00+01:00"
-     }
+     },
+     "votes": {
+      "youtube": {
+       "A": 0,
+       "B": 0
+      },
+      "instagram": {
+       "A": 1,
+       "B": 0
+      },
+      "note": "TikTok not counted"
+     },
+     "result": "A 1 / B 0 -> next story: Fake boyfriend for Christmas (d02)"
     }
    ],
-   "next_story_vote": {
-    "folder": "d01p07",
-    "A": "Fake boyfriend for Christmas (a teen/young adult told the family she has a boyfriend; family Christmas in 7 days)",
-    "B": "Reply-all disaster (accidentally replied-all to the whole school/company; holiday party in 7 days)",
-    "start": "2026-12-11 as d02p01 (if Arnau keeps series D; A/B verdict left it to him)"
-   },
-   "completed_stories": [
+   "bible_d01": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5. Day 6: 2-1 tell the truth: Noah texted Maya the truth; she replied Tyler has her ticket and dared him to ask her in person at lunch in front of everyone. Lunch (cafeteria), 200 people, Tyler filming and waving her ticket ('You won't do it, Ticket Boy.'). Prom in 2 days on Day 6. Day 7 = FINALE: resolve the A/B (big promposal vs steal the ticket back) AND show prom night; end card should tease the next D story (vote between two new 7-day premises). FINISHED on 10 Dec (d01p07): big promposal on the cafeteria table, Maya said yes, prom slow dance, Tyler's finale clip 2M views. Next D story = d02 per next_story_vote.",
+   "history": [
     {
-     "prefix": "d01",
-     "name": "Noah: 7 days to prom",
-     "parts": 7,
-     "ended": "2026-12-10"
+     "part": 1,
+     "folder": "d02p01",
+     "date": "2026-12-11",
+     "summary": "Lily panicked when Grandma asked 'still single?' and invented a boyfriend, Ethan. Grandma told the family chat (31 hearts), Mom bought him a stocking, Aunt Linda wants a pic of them tonight. Ethan has 6 hours to exist.",
+     "choice": {
+      "A": "Fake the photo",
+      "B": "Ask a real guy"
+     },
+     "buffer_posts": {
+      "youtube": "6b1b7f8af8a960ad80ea0332",
+      "instagram": "6b1b7f99d26164b7b9e78f4e",
+      "tiktok": "6b1b7f9a661563a3c283c717",
+      "dueAt": "2026-12-11T19:00:00+01:00"
+     }
     }
    ]
   },
@@ -208,13 +240,13 @@
    "family": "what-if survival / mystery, second person (YOU)",
    "prefix": "s02",
    "part_total": 5,
-   "last_part": 2,
+   "last_part": 3,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Block the door",
-    "B": "Run out the back"
+    "A": "Wait for dawn",
+    "B": "Go to the house"
    },
-   "bible": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare.",
+   "bible": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house.",
    "next_story_vote": {
     "folder": "s01p05",
     "A": "Total blackout (every power grid goes dark; winter-storm news hook)",
@@ -406,6 +438,34 @@
       "instagram": "6b1a2dfcdaef79825d7b304b",
       "tiktok": "6b1a2dfddaef79825d7b3053",
       "dueAt": "2026-12-10T23:00:00+01:00"
+     },
+     "votes": {
+      "youtube": {
+       "A": 1,
+       "B": 0
+      },
+      "instagram": {
+       "A": 0,
+       "B": 0
+      },
+      "note": "TikTok not counted"
+     },
+     "result": "A 1 / B 0 -> A: block the door"
+    },
+    {
+     "part": 3,
+     "folder": "s02p03",
+     "date": "2026-12-11",
+     "summary": "You chose block the door (1-0). Couch against the door, knocking stops, silence. A tap on the window: every neighbor pressed against the glass, staring. Brother: 'They're not trying to get in. They're waiting for us to fall asleep.' 5% battery, 2:14 AM, sunrise in 5 hours. Your brother just yawned.",
+     "choice": {
+      "A": "Wait for dawn",
+      "B": "Go to the house"
+     },
+     "buffer_posts": {
+      "youtube": "6b1b7f9b623bb2854048f6bc",
+      "instagram": "6b1b7f9b623bb2854048f6bd",
+      "tiktok": "6b1b7f9c8bef3245b357a9aa",
+      "dueAt": "2026-12-11T23:00:00+01:00"
      }
     }
    ]
@@ -557,6 +617,11 @@
    "date": "2026-12-10",
    "trend": "Trend scan (virlo/socialpilot Dec 2026 pages, US winter-storm news) gave nothing new/specific; noted 'In this town everyone gets a sweater on December 3rd' format (not used). D finale used the evergreen promposal-sign trope + 'the clip went viral' ending; next-story options use Christmas-season hooks (fake boyfriend for the family Christmas, reply-all before the holiday party). S kept the winter-storm blackout.",
    "how": "D next-story vote options are holiday-themed"
+  },
+  {
+   "date": "2026-12-11",
+   "trend": "Trend scan (virlo/socialpilot Dec 2026, US news) gave nothing new/specific; used Christmas-season hooks: family group chat + 'still single?' holiday question (D d02), winter-storm blackout continues (S).",
+   "how": "D: Grandma's family-chat post + Christmas stocking; S: no specific trend"
   }
  ],
  "goal_day30": {
@@ -825,6 +890,36 @@
    "counted_at": "2026-12-10T05:15:00+01:00",
    "top_comments": [],
    "detail": "YouTube short 6gshbEKNf1k (Part 1, 1 comment): A x1 (@AmongUs-sm3lr). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
+  },
+  "d01p07": {
+   "youtube": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram": {
+    "A": 1,
+    "B": 0
+   },
+   "instagram_counted": true,
+   "counted_at": "2026-12-11T05:35:00+01:00",
+   "top_comments": [
+    "Fake boyfriend"
+   ],
+   "detail": "Counted by the 05:31 production run via vidIQ (05:10 task had not written it). YouTube short wU0n1Lqq15s: 0 comments. Instagram reel DgxwMr3KWqc: 1 comment 'Fake boyfriend' = A (username not visible). TikTok not counted. Result A 1 / B 0 -> next D story: Fake boyfriend for Christmas."
+  },
+  "s02p02": {
+   "youtube": {
+    "A": 1,
+    "B": 0
+   },
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram_counted": true,
+   "counted_at": "2026-12-11T05:35:00+01:00",
+   "top_comments": [],
+   "detail": "Counted by the 05:31 production run via vidIQ. YouTube short LVo-5X1vgho: 1 comment 'A' (@patriciobamaca8749). Instagram reel DgyLni-hqLI: no comments. TikTok not counted. Result A 1 / B 0 -> block the door."
   }
  },
  "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
@@ -913,6 +1008,10 @@
   {
    "date": "2026-12-10",
    "note": "Built d01p07 (D finale, 46.2 s) + s02p02 (41.7 s); scheduled 19:00/23:00. Votes from 05:15 vote-count (YouTube only; Instagram still blocked by the Meta consent wall). No add_repo tool in this session: repo was already attached/cloned and pushing worked."
+  },
+  {
+   "date": "2026-12-11",
+   "note": "Built d02p01 (new D story, 42.8 s) + s02p03 (41.4 s); scheduled 19:00/23:00. 05:10 vote task had not written d01p07/s02p02: counted via vidIQ (IG comments readable via vidiq_instagram_comment_list). No add_repo tool in this session; repo was already cloned and push worked."
   }
  ]
 }
