@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tContacts = S('contacts'), tBarista = S('barista'), tAsk = S('ask'), tStare = S('stare'), tPhoto = S('photo'), tHearts = S('hearts'), tTag = S('tag'), tMiddle = S('middle'), tDeal = S('deal'), tClock = S('clock'), tCta = S('cta');
+const tOne = WL('hook', 'for'), tEx = WL('contacts', 'ex'), tCousin = WL('contacts', 'cousin'), tDentist = WL('contacts', 'dentist'),
+  tSam1 = WL('barista', 'sam'), tSpells = WL('barista', 'spells'), tEvery = WL('barista', 'every'), tSingle = WL('barista', 'single'), tDay = WL('barista', 'day'),
+  tCan = WL('ask', 'can'), tFive = WL('stare', 'five'), tSmile = WL('stare', 'smile'), tClick = WL('photo', 'click'), tGran = WL('hearts', 'grandma'),
+  tWhy = WL('tag', 'why'), tSamTag = WL('tag', 'sam'), tIll = WL('deal', "i'll"), tBut = WL('deal', 'but'), tAt = WL('deal', 'at'), tTomorrow = WL('deal', 'tomorrow'),
+  tTwo = WL('clock', 'and');
+// Lily: auburn hair, green sweater. Sam: barista, dark tee + apron with SAM name tag.
+const lily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#b8612a', top: '#2fae66' }, o));
+const sam = (t, o = {}) => E.sam(Object.assign({ expr: 'happy', x: 780, y: 1760, s: 0.72, flip: true, outfit: { greasy: 0, headset: false, clean: 1, hoodie: '#2b2f3a' } }, o), t);
+const days = (n) => `<g filter="url(#sh)"><rect x="370" y="60" width="330" height="74" rx="37" fill="#d6283c" stroke="#fff" stroke-width="5"/><text x="535" y="112" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">XMAS IN ${n} DAYS</text></g>`;
+// counter in front of the barista (customer side)
+const counterFG = `<rect x="430" y="1440" width="1100" height="40" rx="8" fill="#3a2a1e"/><rect x="450" y="1480" width="1060" height="520" fill="#8a5a3a"/><rect x="480" y="1510" width="1000" height="460" rx="12" fill="#7a4e30"/>`;
+const photoInner = (t) => E.extraBG.coffeeShop() + lily(380, 1800, 1.0, t, { look: 'smile' }) + E.sam({ expr: 'happy', x: 720, y: 1720, s: 0.95, flip: true, outfit: { greasy: 0, headset: false, clean: 1, hoodie: '#2b2f3a' } }, t);
+const photo = (t, x, y, s, rot = -3, id = 'p1') => E.polaroid(x, y, s, t, photoInner, { id, rot, dy: -700, caption: 'me + Ethan' });
+const FAM = 'THE FAMILY';
+const chat = (t, msgs, o = {}) => E.bigPhone(t, Object.assign({ kind: 'chat', title: FAM, members: '32 members', y: 1010, s: 0.92, msgs }, o));
+const M = {
+  lily: { from: 'LILY', text: 'Meet Ethan!! (photo)', me: true },
+  gran: { from: 'GRANDMA', text: "He's so handsome!!", color: '#7c4fb0' },
+  linda: { from: 'AUNT LINDA', text: 'Why does his name tag say SAM?', color: '#1f7a46' },
+  mid: { from: 'LILY', text: "It's his middle name.", me: true },
+};
+const at = (m, a) => Object.assign({ at: a }, m);
+// red circle around the name tag on the photo inset
+const tagCircle = (t, t0, x, y, r) => t > t0 ? `<circle cx="${x}" cy="${y}" r="${r * E.back(E.cl((t - t0) / 0.25))}" fill="none" stroke="#ff2d55" stroke-width="10"/>` : '';
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tOne, tTwo],
+  shots: [
+    // 0 hook: Lily asks the barista across the counter
+    { from: 0, to: tVote, bg: 'coffeeShop', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => sam(t, { expr: t > tOne ? 'shock' : 'happy' }) + counterFG + lily(330, 1830, 0.95, t, { look: 'awkward', sweat: true }) },
+    // 1 vote result
+    { from: tVote, to: tContacts, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.08, 1.12], cy: 1150 }, dim: 0.4,
+      extra: (t) => lily(540, 1850, 0.95, t, { look: 'awkward' }) },
+    // 2 contacts: ex, cousin, dentist
+    { from: tContacts, to: tBarista, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.03], cy: 1000 }, dim: 0.55,
+      extra: (t) => E.contacts(t, { y: 1030, s: 0.9, list: [
+        { name: 'Kyle', sub: 'ex. blocked.', xAt: tEx - 0.05, shirt: '#ff7a1a', bg: '#ffe3cc' },
+        { name: 'Cousin Max', sub: 'family', xAt: tCousin - 0.05, shirt: '#17a84d', bg: '#d6f5df' },
+        { name: 'Dr. Bob', sub: 'dentist', xAt: tDentist - 0.05, shirt: '#f4f4f4', bg: '#e3e5ec' },
+        { name: 'Mom', sub: 'no', shirt: '#d6283c', bg: '#ffd1e0' } ] }) },
+    // 3 the barista who spells her name wrong every day
+    { from: tBarista, to: tAsk, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.05, 1.12], cy: 1150, cx: 620 },
+      extra: (t) => sam(t, { expr: 'happy', x: 720, s: 0.78 }) + counterFG + (t > tSpells - 0.1 ? `<g transform="translate(330 1420) scale(${E.back(E.cl((t - tSpells + 0.1) / 0.3))})">${E.cup(0, 0, 0.9, 'LILLY', { rot: -6 })}</g>` : '') },
+    // 4 the ask: Lily close-up
+    { from: tAsk, to: tStare, bg: 'coffeeShop', trans: 'zoom', cam: { zoom: [1.3, 1.4], cy: 1150, cx: 420 },
+      extra: (t) => sam(t, { expr: 'shock', x: 880, s: 0.72 }) + counterFG + lily(380, 1830, 0.95, t, { look: t > tCan ? 'awkward' : 'smile', sweat: t > tCan }) },
+    // 5 Sam stares five seconds... then "Smile."
+    { from: tStare, to: tPhoto, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.35, 1.5], cy: 1100, cx: 600 },
+      extra: (t) => sam(t, { expr: t > tSmile ? 'smug' : 'shock', x: 600, s: 0.8, flip: false, noBlink: t < tSmile }) + counterFG },
+    // 6 click: the photo
+    { from: tPhoto, to: tHearts, bg: 'coffeeShop', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 }, dim: 0.55,
+      extra: (t) => (t > tClick - 0.05 ? `<g transform="translate(540 1000) scale(${E.back(E.cl((t - tClick + 0.05) / 0.35))}) translate(-540 -1000)">${photo(t, 540, 980, 1.25, -3, 'p6')}</g>` : '') },
+    // 7 family chat: 31 hearts, grandma
+    { from: tHearts, to: tTag, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.5,
+      extra: (t) => chat(t, [at(M.lily, 0), at(M.gran, tGran - 0.1)]) + E.heartRain(t, tHearts, 31, { step: 0.04, y: 1650 }) },
+    // 8 aunt Linda: why does his name tag say SAM?
+    { from: tTag, to: tMiddle, bg: 'livingXmas', cam: { zoom: [1.02, 1.05], cy: 1000 }, dim: 0.5,
+      extra: (t) => chat(t, [at(M.lily, 0), at(M.gran, 0), at(M.linda, tWhy - 0.1)]) + photo(t, 830, 420, 0.42, 6, 'p8') + tagCircle(t, tSamTag - 0.1, 852, 404, 32) },
+    // 9 "it's his middle name."
+    { from: tMiddle, to: tDeal, bg: 'livingXmas', cam: { zoom: [1.05, 1.1], cy: 1050 }, dim: 0.5,
+      extra: (t) => chat(t, [at(M.gran, 0), at(M.linda, 0), at(M.mid, tMiddle + 0.15)]) },
+    // 10 Sam's text: the deal
+    { from: tDeal, to: tClock, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.55,
+      extra: (t) => E.bigPhone(t, { kind: 'chat', title: 'SAM (COFFEE GUY)', members: 'online', y: 1010, s: 0.92, msgs: [
+        { from: 'SAM', text: "I'll do your Christmas.", at: tIll - 0.1, color: '#8a5a3a' },
+        { from: 'SAM', text: 'But you have to be MY girlfriend', at: tBut - 0.1, color: '#8a5a3a' },
+        { from: 'SAM', text: "at MY family's party.", at: tAt - 0.1, color: '#8a5a3a' },
+        { from: 'SAM', text: 'TOMORROW.', at: tTomorrow - 0.1, color: '#8a5a3a' } ] }) },
+    // 11 two fake relationships: "Ethan" (who doesn't exist) and Sam
+    { from: tClock, to: tCta, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => (t > tTwo ? E.nobody(170, 1720, 0.6, t) + sam(t, { expr: 'smug', x: 900, y: 1770, s: 0.6 }) : '') + lily(540, 1830, 0.95, t, { look: 'shock', sweat: true }) },
+    // 12 choice: back at the counter
+    { from: tCta, to: T + 1, bg: 'coffeeShop', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => sam(t, { expr: 'smug', x: 800, y: 1900, s: 0.68 }) + counterFG + lily(300, 1980, 0.88, t, { look: 'awkward', sweat: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 2/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => days(6) },
+    { type: 'bigTitle', from: 0.05, to: tOne - 0.05, y: 330, size: 96, lines: ['"BE MY', 'BOYFRIEND?"'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'bigTitle', from: tOne - 0.05, to: tVote - 0.05, y: 330, size: 110, lines: ['FOR ONE', 'PHOTO'], colors: ['#fff', '#ffe14a'], rot: 3, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tContacts - 0.05, y: 330, size: 100, lines: ['YOU SAID'], colors: ['#fff'], rot: 0 },
+    { type: 'voteBar', from: tVote + 0.2, to: tContacts - 0.05, y: 560, a: 'Fake the photo', b: 'Ask a real guy', ca: 0, cb: 3, winner: 'B' },
+    { type: 'sticker', from: tEvery - 0.05, to: tSingle - 0.05, x: 760, y: 380, text: 'EVERY.', size: 120, rot: -6, color: '#ffe14a' },
+    { type: 'sticker', from: tSingle - 0.05, to: tDay - 0.05, x: 760, y: 380, text: 'SINGLE.', size: 120, rot: 5, color: '#ffe14a' },
+    { type: 'sticker', from: tDay - 0.05, to: tAsk - 0.05, x: 760, y: 380, text: 'DAY.', size: 140, rot: -4, color: '#ff2d55' },
+    { type: 'sticker', from: tSam1 - 0.05, to: tEvery - 0.1, x: 760, y: 380, text: 'SAM', size: 130, rot: -4, color: '#fff' },
+    { type: 'bubble', from: tAsk, to: tCan - 0.05, x: 540, y: 400, text: 'Weird question...', tail: 'left' },
+    { type: 'bubble', from: tCan - 0.05, to: tStare - 0.05, x: 540, y: 400, text: 'Can you pretend to be my boyfriend?', tail: 'left' },
+    { type: 'sticker', from: tFive - 0.05, to: tSmile - 0.05, x: 540, y: 360, text: '5 SECONDS...', size: 100, rot: -3, color: '#9fd3ff' },
+    { type: 'bigTitle', from: tSmile - 0.05, to: tPhoto - 0.05, y: 330, size: 130, lines: ['"SMILE."'], colors: ['#ffe14a'], rot: -3 },
+    { type: 'sticker', from: tClick - 0.05, to: tHearts - 0.05, x: 540, y: 270, text: 'CLICK!', size: 120, rot: -6, color: '#fff' },
+    { type: 'sticker', from: tHearts, to: tGran - 0.1, x: 540, y: 250, text: '31 HEARTS', size: 110, rot: -5, color: '#ff7aa8' },
+    { type: 'sticker', from: tSamTag - 0.05, to: tMiddle - 0.05, x: 330, y: 300, text: 'SAM?!', size: 120, rot: -6, color: '#ff2d55' },
+    { type: 'sticker', from: tMiddle + 0.6, to: tDeal - 0.05, x: 540, y: 300, text: 'NICE SAVE...?', size: 100, rot: -4, color: '#ffe14a' },
+    { type: 'bigTitle', from: tClock, to: tTwo - 0.05, y: 330, size: 105, lines: ['CHRISTMAS', 'IN 6 DAYS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tTwo - 0.05, to: tCta - 0.05, y: 330, size: 92, lines: ['2 FAKE', 'RELATIONSHIPS'], colors: ['#ffe14a', '#ff2d55'], rot: -2, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Accept his deal', b: 'Find another guy', hiA: WL('cta', 'accept'), hiB: WL('cta', 'find'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 3', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tOne, tEx, tCousin, tDentist, tDay, tSmile, tClick, tSamTag, tTomorrow, tTwo],
+  shakes: [{ t: tOne, d: 0.3, a: 10 }, { t: tSamTag, d: 0.3, a: 10 }, { t: tTomorrow, d: 0.3, a: 12 }, { t: tTwo, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tClick, '#fff'), (t) => E.fx.confetti(t, tHearts, 30) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

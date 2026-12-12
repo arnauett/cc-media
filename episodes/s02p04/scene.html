@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tDoor = S('door'), tWalk = S('walk'), tRule = S('rule'), tHouse = S('house'), tInside = S('inside'), tGirl = S('girl'), tBro = S('bro'), tShut = S('shut'), tWhisper = S('whisper'), tBattery = S('battery'), tCta = S('cta');
+const tEvery = WL('hook', 'every'), tSo = WL('vote', 'so'), tMove = WL('door', 'move'), tOpen = WL('door', 'open'), tSlowly = WL('walk', 'slowly'), tKeep2 = WL('rule', 'keep', 1),
+  tAlready = WL('house', 'already'), tNobody = WL('house', 'nobody'), tEvery2 = WL('inside', 'and'), tEleven = WL('inside', 'eleven'),
+  tAsleep = WL('girl', 'asleep'), tFloat = WL('girl', 'floating'), tGlow = WL('girl', 'glowing'), tShes = WL('bro', "she's"),
+  tSlams = WL('shut', 'slams'), tAll = WL('shut', 'all'), tDont = WL('whisper', "don't"), tWake = WL('whisper', 'wake'), tHer = WL('whisper', 'her'), tThree = WL('battery', 'three');
+const BRO = { pj: '#7aa6ff', hair: '#5a3a24' };
+const bro = (o) => Object.assign({}, BRO, o);
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const street = (t) => E.snowGround() + dark(0.45) + E.litHouse(t);
+// corridor of staring neighbors leading to the lit house: [x, y, s, pj, ph]
+const crowd = [[330, 1330, 0.36, '#d08fd1', 3], [790, 1330, 0.36, '#f2e27a', 4], [230, 1480, 0.55, '#8fd18f', 1], [900, 1480, 0.55, '#ffb36b', 2], [60, 1760, 0.85, '#f2e27a', 5], [1030, 1760, 0.85, '#d08fd1', 6]];
+const corridor = (t, t0) => street(t) + crowd.map(([x, y, s, pj, ph], i) => E.sleepwalker(x, y, s, t, { pj, ph, stare: t > t0 + i * 0.12 })).join('') +
+  E.sleepwalker(560, 1950, 0.95, t, bro({ back: true })) + E.snow(t, 50);
+// neighbors standing around the room (inside the lit house)
+const ring = [[90, 1700, 0.75, '#8fd18f', 1], [990, 1700, 0.75, '#ffb36b', 2], [240, 1560, 0.55, '#d08fd1', 3], [840, 1560, 0.55, '#f2e27a', 4]];
+const roomCrowd = (t, t0, step = 0.15) => ring.map(([x, y, s, pj, ph], i) => t > t0 + i * step ? E.sleepwalker(x, y, s, t, { pj, ph, stare: true }) : '').join('');
+const girl = (t, x = 540, y = 1560, s = 0.8) => E.glowGirl(x, y, s, t);
+// faces close-up for the whisper
+const faceRow = (t) => [[200, 2150, 1.5, '#8fd18f', 1], [880, 2150, 1.5, '#ffb36b', 2], [540, 2050, 1.25, '#d08fd1', 3]].map(([x, y, s, pj, ph]) => E.sleepwalker(x, y, s, t, { pj, ph, stare: true })).join('');
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tEvery, tAll, tHer],
+  shots: [
+    // 0 hook: walking through the corridor of staring neighbors
+    { from: 0, to: tVote, bg: 'streetNight', cam: { zoom: [1.0, 1.08], cy: 1150, cx: 560 },
+      extra: (t) => corridor(t, tEvery - 0.2) },
+    // 1 vote: nobody voted -> go to the lit house
+    { from: tVote, to: tDoor, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 }, dim: 0.4,
+      extra: (t) => E.couch(540, 1520, 0.5) },
+    // 2 move the couch, grab his hand, open the door
+    { from: tDoor, to: tWalk, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.1, 1.2], cy: 1300 },
+      extra: (t) => { const k = E.easeOut(E.cl((t - tMove) / 1.0)); const o = E.cl((t - tOpen) / 0.5);
+        return E.couch(E.lerp(540, 980, k), 1520, 0.5, { tilt: Math.sin(t * 9) * 2 * (1 - k) }) + (o > 0 ? `<rect x="${460}" y="${720}" width="${160 * o}" height="680" fill="#dfe6f5" opacity="0.9"/>` + E.snow(t, 20) : '') + E.sleepwalker(250, 1800, 0.6, t, bro({ open: true })); } },
+    // 3 they don't touch you, they just watch
+    { from: tWalk, to: tRule, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.08, 1.22], cy: 1250, cx: 560 },
+      extra: (t) => corridor(t, -10) },
+    // 4 keep your eyes open
+    { from: tRule, to: tHouse, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.3, 1.4], cy: 1200, cx: 540 },
+      extra: (t) => street(t) + E.sleepwalker(540, 1900, 1.05, t, bro({ open: true, tears: t > tKeep2 })) + E.snow(t, 50) },
+    // 5 the lit house: door already open, empty for years
+    { from: tHouse, to: tInside, bg: 'streetNight', trans: 'whip', cam: { zoom: [1.5, 1.7], cy: 950, cx: 700 },
+      extra: (t) => street(t) + E.snow(t, 50) },
+    // 6 inside: every lamp on, every clock stopped at 11:59
+    { from: tInside, to: tGirl, bg: 'litRoom', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1000 },
+      extra: (t) => t > tEleven - 0.2 ? E.stoppedClock(330, 420, 1 + 0.3 * E.back(E.cl((t - tEleven + 0.2) / 0.3))) : '' },
+    // 7 a little girl: asleep, floating, glowing
+    { from: tGirl, to: tBro, bg: 'litRoom', trans: 'whip', cam: { zoom: [1.1, 1.3], cy: 1200, cx: 540 },
+      extra: (t) => girl(t, 540, 1700, 1.0) },
+    // 8 brother: she's the one calling us
+    { from: tBro, to: tShut, bg: 'litRoom', trans: 'zoom', cam: { zoom: [1.3, 1.4], cy: 1200, cx: 540 },
+      extra: (t) => E.sleepwalker(540, 1900, 1.05, t, bro({ open: true, talk: t > tShes && t < tShut - 0.2 })) },
+    // 9 the door slams: neighbors are inside now
+    { from: tShut, to: tWhisper, bg: 'litRoom', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => girl(t, 540, 1560, 0.75) + roomCrowd(t, tAll - 0.4) },
+    // 10 don't. wake. her.
+    { from: tWhisper, to: tBattery, bg: 'litRoom', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1000 }, dim: 0.35,
+      extra: (t) => faceRow(t) },
+    // 11 phone: 3%
+    { from: tBattery, to: tCta, bg: 'black', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => E.phoneStatus(t, { pct: 3, clock: '2:31', date: 'Thursday, December 10', y: 1050, s: 0.92 }) },
+    // 12 choice: the glowing girl surrounded by staring neighbors
+    { from: tCta, to: T + 1, bg: 'litRoom', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.1,
+      extra: (t) => girl(t, 540, 1560, 0.75) + roomCrowd(t, -10) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 4' },
+    { type: 'bigTitle', from: 0.05, to: tEvery - 0.1, y: 300, size: 100, lines: ['WALK', 'THROUGH THEM'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tEvery - 0.1, to: tVote - 0.05, y: 300, size: 110, lines: ['EVERY HEAD', 'TURNS'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tSo - 0.05, y: 330, size: 100, lines: ["YOU DIDN'T", 'VOTE...'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tSo - 0.05, to: tDoor - 0.05, y: 330, size: 100, lines: ['GO TO THE', 'LIT HOUSE'], colors: ['#fff', '#ffe7a0'], rot: -2 },
+    { type: 'sticker', from: tOpen - 0.05, to: tWalk - 0.05, x: 540, y: 380, text: 'OPEN THE DOOR', size: 100, rot: -4, color: '#fff' },
+    { type: 'bigTitle', from: tWalk, to: tSlowly - 0.05, y: 300, size: 100, lines: ['THEY JUST', 'WATCH'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'sticker', from: tSlowly - 0.05, to: tRule - 0.05, x: 540, y: 340, text: 'SLOWLY...', size: 120, rot: -4, color: '#9fd3ff' },
+    { type: 'bigTitle', from: tRule, to: tHouse - 0.05, y: 300, size: 96, lines: ['KEEP YOUR', 'EYES OPEN'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'sticker', from: tAlready - 0.05, to: tNobody - 0.05, x: 540, y: 340, text: 'DOOR ALREADY OPEN', size: 84, rot: -3, color: '#ffe7a0' },
+    { type: 'bigTitle', from: tNobody - 0.05, to: tInside - 0.05, y: 300, size: 96, lines: ['EMPTY', 'FOR YEARS'], colors: ['#fff', '#ff2d55'], rot: 2 },
+    { type: 'bigTitle', from: tEleven - 0.05, to: tGirl - 0.05, y: 1000, size: 140, lines: ['11:59'], colors: ['#ff2d55'], rot: 0, glitch: true },
+    { type: 'sticker', from: tAsleep - 0.05, to: tFloat - 0.05, x: 540, y: 330, text: 'ASLEEP.', size: 130, rot: -5, color: '#fff' },
+    { type: 'sticker', from: tFloat - 0.05, to: tGlow - 0.05, x: 540, y: 330, text: 'FLOATING.', size: 130, rot: 4, color: '#9fd3ff' },
+    { type: 'sticker', from: tGlow - 0.05, to: tBro - 0.05, x: 540, y: 330, text: 'GLOWING.', size: 130, rot: -4, color: '#ffe14a' },
+    { type: 'bubble', from: tShes - 0.1, to: tShut - 0.05, x: 540, y: 400, text: "She's the one calling us.", tail: 'left' },
+    { type: 'sticker', from: tSlams - 0.05, to: tAll - 0.1, x: 540, y: 330, text: 'SLAM!', size: 150, rot: -6, color: '#ff2d55' },
+    { type: 'bigTitle', from: tAll - 0.1, to: tWhisper - 0.05, y: 300, size: 110, lines: ['ALL OF', 'THEM'], colors: ['#fff', '#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tDont - 0.05, to: tWake - 0.05, y: 600, size: 170, lines: ["DON'T."], colors: ['#fff'], rot: -3 },
+    { type: 'bigTitle', from: tWake - 0.05, to: tHer - 0.05, y: 600, size: 170, lines: ['WAKE.'], colors: ['#ffe14a'], rot: 3 },
+    { type: 'bigTitle', from: tHer - 0.05, to: tBattery - 0.05, y: 600, size: 190, lines: ['HER.'], colors: ['#ff2d55'], rot: -2, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Wake her up', b: 'Smash the lights', hiA: WL('cta', 'wake'), hiB: WL('cta', 'smash'), cta: WL('cta', 'comment'), feature: false, follow: 'FINAL PART', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tEvery, tOpen, tSlowly, tNobody, tEleven, tGlow, tSlams, tDont, tWake, tHer, tThree],
+  shakes: [{ t: tEvery, d: 0.3, a: 10 }, { t: tSlams, d: 0.35, a: 16 }, { t: tHer, d: 0.3, a: 12 }],
+  fx: [ (t) => E.flash(t, tOpen, '#dfe6f5'), (t) => E.flash(t, tSlams, '#000'), (t) => E.flash(t, tGirl, '#fff6c8') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

@@ -1,0 +1,238 @@
+{
+ "episode": "d02p02",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Lily just asked a total stranger to be her boyfriend. For one photo.",
+   "gap": 0.15
+  },
+  {
+   "key": "vote",
+   "text": "You said: ask a real guy. Three to zero.",
+   "gap": 0.2
+  },
+  {
+   "key": "contacts",
+   "text": "Her contacts: her ex. Her cousin. Her dentist.",
+   "gap": 0.2
+  },
+  {
+   "key": "barista",
+   "text": "So she ran to the coffee shop. Sam, the barista who spells her name wrong. Every. Single. Day.",
+   "gap": 0.2
+  },
+  {
+   "key": "ask",
+   "text": "Weird question. Can you pretend to be my boyfriend? Just for one photo?",
+   "gap": 0.25
+  },
+  {
+   "key": "stare",
+   "text": "Sam stared at her for five seconds. Then: Smile.",
+   "gap": 0.2
+  },
+  {
+   "key": "photo",
+   "text": "Click. The photo goes straight to the family chat.",
+   "gap": 0.15
+  },
+  {
+   "key": "hearts",
+   "text": "Thirty one hearts. Grandma: He's so handsome!",
+   "gap": 0.15
+  },
+  {
+   "key": "tag",
+   "text": "Then Aunt Linda: Why does his name tag say Sam?",
+   "gap": 0.2
+  },
+  {
+   "key": "middle",
+   "text": "Lily: It's his middle name.",
+   "gap": 0.25
+  },
+  {
+   "key": "deal",
+   "text": "Ten minutes later, Sam texts her: I'll do your Christmas. But you have to be my girlfriend at my family's party. Tomorrow.",
+   "gap": 0.2
+  },
+  {
+   "key": "clock",
+   "text": "Christmas is in six days. And now she has two fake relationships.",
+   "gap": 0.25
+  },
+  {
+   "key": "cta",
+   "text": "A: accept his deal. B: find another guy. Comment A or B, and follow for day three."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "scratch",
+   "word": "one",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "riser",
+   "line": "vote",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "coin",
+   "word": "three",
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "line": "contacts",
+   "offset": -0.05
+  },
+  {
+   "type": "thud",
+   "word": "ex"
+  },
+  {
+   "type": "thud",
+   "word": "cousin"
+  },
+  {
+   "type": "thud",
+   "word": "dentist"
+  },
+  {
+   "type": "whoosh",
+   "line": "barista",
+   "offset": -0.05
+  },
+  {
+   "type": "pop",
+   "word": "every"
+  },
+  {
+   "type": "pop",
+   "word": "single"
+  },
+  {
+   "type": "pop",
+   "word": "day"
+  },
+  {
+   "type": "drone",
+   "line": "ask",
+   "dur": 1.5,
+   "gain": 0.2
+  },
+  {
+   "type": "heartbeat",
+   "line": "stare",
+   "dur": 2.0,
+   "gain": 0.45
+  },
+  {
+   "type": "ding",
+   "word": "smile",
+   "freq": 1320
+  },
+  {
+   "type": "whoosh",
+   "line": "photo",
+   "offset": -0.05
+  },
+  {
+   "type": "pop",
+   "word": "click"
+  },
+  {
+   "type": "coin",
+   "line": "hearts",
+   "frac": 0.0,
+   "gain": 0.4
+  },
+  {
+   "type": "ding",
+   "word": "grandma",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "aunt",
+   "freq": 1320
+  },
+  {
+   "type": "scratch",
+   "word": "sam",
+   "nth": 2,
+   "gain": 0.45
+  },
+  {
+   "type": "glitch",
+   "word": "middle"
+  },
+  {
+   "type": "whoosh",
+   "line": "deal",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "sam",
+   "nth": 3,
+   "freq": 1568
+  },
+  {
+   "type": "thud",
+   "word": "tomorrow"
+  },
+  {
+   "type": "heartbeat",
+   "line": "clock",
+   "dur": 3.0,
+   "gain": 0.5
+  },
+  {
+   "type": "glitch",
+   "word": "two"
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "accept",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "find",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ],
+ "choice": {
+  "A": "Accept his deal",
+  "B": "Find another guy"
+ }
+}
