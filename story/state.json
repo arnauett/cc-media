@@ -253,6 +253,12 @@
      "choice": {
       "A": "Accept his deal",
       "B": "Find another guy"
+     },
+     "buffer_posts": {
+      "youtube": "6b1cd260eb81417f37ed083b",
+      "instagram": "6b1cd261669944ad5fb449ce",
+      "tiktok": "6b1cd261669944ad5fb449dd",
+      "dueAt": "2026-12-12T19:00:00+01:00"
      }
     }
    ]
@@ -511,6 +517,12 @@
      "choice": {
       "A": "Wake her up",
       "B": "Smash the lights"
+     },
+     "buffer_posts": {
+      "youtube": "6b1cd26ef30f22d706a7d729",
+      "instagram": "6b1cd26f6424bceeb2f988ca",
+      "tiktok": "6b1cd26fbc9ba00e324895d1",
+      "dueAt": "2026-12-12T23:00:00+01:00"
      }
     }
    ]
