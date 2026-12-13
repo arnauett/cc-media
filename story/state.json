@@ -5,13 +5,13 @@
    "family": "fix-his-life / relationship comedy-drama",
    "prefix": "d02",
    "part_total": 7,
-   "last_part": 2,
+   "last_part": 3,
    "post_time": "19:00",
    "last_choice": {
-    "A": "Accept his deal",
-    "B": "Find another guy"
+    "A": "Answer the call",
+    "B": "Kiss him first"
    },
-   "bible": "d02 'Fake boyfriend for Christmas' (chat chose it 1-0 on d01p07). Lily (young adult, auburn long hair '#b8612a', green sweater '#2fae66', E.girl), Grandma (E.grandma: gray bun, glasses, purple cardigan), Mom, Aunt Linda (family chat 'THE FAMILY', 32 members). Day 1: at dinner Grandma asked 'Still single, sweetie?' again; Lily panicked and invented a boyfriend: 'Ethan'. There is no Ethan. Grandma posted in the family chat 'LILY HAS A BOYFRIEND!!! Bring him to Christmas!' (31 relatives, 31 hearts). Mom already bought him a green stocking with ETHAN on it. Aunt Linda: 'Send us a pic of you two! TONIGHT'. Ethan has 6 hours to exist. Countdown pill 'XMAS IN N DAYS': Day N = Christmas in 8-N days (Day 7 = Christmas finale). Assets: E.extraBG.livingXmas (fireplace + tree), E.stocking/E.stockings, E.grandma, E.nobody (dashed '?' silhouette = Ethan), E.heartRain. Day 7 = Christmas dinner finale + vote for the next D story. Day 2 (d02p02): 3-0 ask a real guy -> Sam, the barista at the coffee shop (E.sam: Noah's body, dark tee, brown apron with SAM name tag; E.extraBG.coffeeShop; E.cup 'LILLY' = he always spells her name wrong). Photo 'me + Ethan' (E.polaroid) went to the family chat; Aunt Linda noticed the name tag SAM; Lily said 'It's his middle name' (family now thinks he's 'Ethan Sam'). Sam's deal: he does her Christmas if she is HIS fake girlfriend at HIS family's party tomorrow. Xmas in 6 days after Day 2.",
+   "bible": "d02 'Fake boyfriend for Christmas' (chat chose it 1-0 on d01p07). Lily (young adult, auburn long hair '#b8612a', green sweater '#2fae66', E.girl), Grandma (E.grandma: gray bun, glasses, purple cardigan), Mom, Aunt Linda (family chat 'THE FAMILY', 32 members). Day 1: at dinner Grandma asked 'Still single, sweetie?' again; Lily panicked and invented a boyfriend: 'Ethan'. There is no Ethan. Grandma posted in the family chat 'LILY HAS A BOYFRIEND!!! Bring him to Christmas!' (31 relatives, 31 hearts). Mom already bought him a green stocking with ETHAN on it. Aunt Linda: 'Send us a pic of you two! TONIGHT'. Ethan has 6 hours to exist. Countdown pill 'XMAS IN N DAYS': Day N = Christmas in 8-N days (Day 7 = Christmas finale). Assets: E.extraBG.livingXmas (fireplace + tree), E.stocking/E.stockings, E.grandma, E.nobody (dashed '?' silhouette = Ethan), E.heartRain. Day 7 = Christmas dinner finale + vote for the next D story. Day 2 (d02p02): 3-0 ask a real guy -> Sam, the barista at the coffee shop (E.sam: Noah's body, dark tee, brown apron with SAM name tag; E.extraBG.coffeeShop; E.cup 'LILLY' = he always spells her name wrong). Photo 'me + Ethan' (E.polaroid) went to the family chat; Aunt Linda noticed the name tag SAM; Lily said 'It's his middle name' (family now thinks he's 'Ethan Sam'). Sam's deal: he does her Christmas if she is HIS fake girlfriend at HIS family's party tomorrow. Xmas in 6 days after Day 2. Day 3 (d02p03): Sam's family party (E.extraBG.livingXmas reused as Sam's house; family = E.crowdStare; Sam in red sweater = E.kevin outfit hoodie '#c8283a'; Sam's mom = E.girl dark hair red top; grandpa = E.grandpa; little sister = E.girl blonde pink). Sam introduced her as 'Lilly with two L's'. How-did-you-meet mismatch (coffee shop / gym) saved by Sam. REVEAL: Sam has talked about 'the coffee shop girl' for a year (he really likes her). Mistletoe (E.mistletoe) + 30 chanting KISS + video call from THE FAMILY (E.callScreen), Grandma wants to see Ethan. Xmas in 5 days after Day 3.",
    "next_story_vote": {
     "folder": "d01p07",
     "A": "Fake boyfriend for Christmas (a teen/young adult told the family she has a boyfriend; family Christmas in 7 days)",
@@ -259,6 +259,32 @@
       "instagram": "6b1cd261669944ad5fb449ce",
       "tiktok": "6b1cd261669944ad5fb449dd",
       "dueAt": "2026-12-12T19:00:00+01:00"
+     },
+     "votes": {
+      "youtube": "2 comments, unread",
+      "instagram": {
+       "A": 0,
+       "B": 0
+      },
+      "tiktok": "2 comments, unread",
+      "note": "vidIQ out of credits"
+     },
+     "result": "UNREAD (4 comments on YT/TikTok could not be read) -> A: accept his deal (no vote claim in the video)"
+    },
+    {
+     "part": 3,
+     "folder": "d02p03",
+     "date": "2026-12-13",
+     "summary": "Lily took Sam's deal (votes unreadable, no vote claim). Sam's family party: 30 people, matching sweaters. Sam: 'this is my girlfriend, Lilly, with two L's' / 'It's one L.' Grandpa: how did you meet? Sam 'the coffee shop' + Lily 'the gym' at the same time; Sam saves it: 'she comes in after the gym, every day'. His mom whispers: he's never brought anyone home, he's talked about the coffee shop girl for a WHOLE YEAR. Lily looks at Sam, Sam looks at the floor (blush). Little sister points up: mistletoe; 30 people chant KISS. Lily's phone: video call from THE FAMILY, Grandma wants to meet Ethan. Xmas in 5 days.",
+     "choice": {
+      "A": "Answer the call",
+      "B": "Kiss him first"
+     },
+     "buffer_posts": {
+      "youtube": "6b1e25224e5641fbcc9fd025",
+      "instagram": "6b1e252374fb13340930edd4",
+      "tiktok": "6b1e25244e5641fbcc9fd034",
+      "dueAt": "2026-12-13T19:00:00+01:00"
      }
     }
    ]
@@ -268,19 +294,19 @@
    "family": "what-if survival / mystery, second person (YOU)",
    "prefix": "s02",
    "part_total": 5,
-   "last_part": 4,
+   "last_part": 5,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Wake her up",
-    "B": "Smash the lights"
+    "A": "Everyone's gone",
+    "B": "Your double"
    },
-   "bible": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house. Part 4 (s02p04): nobody voted -> you went to the lit house through a corridor of staring neighbors (they don't touch you). Inside (E.extraBG.litRoom: lamps E.lamp, wall clock frozen at 11:59 E.stoppedClock): a little girl, white nightgown, long brown hair, asleep, floating and glowing (E.glowGirl) = the one 'calling'. All neighbors followed you in, door slammed, they whisper 'Don't. Wake. Her.' Phone 3%, 2:31 AM. Part 5 = ending (wake her vs smash the lights; remember: touching a sleeper wakes them) + vote for the next S story.",
+   "bible": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house. Part 4 (s02p04): nobody voted -> you went to the lit house through a corridor of staring neighbors (they don't touch you). Inside (E.extraBG.litRoom: lamps E.lamp, wall clock frozen at 11:59 E.stoppedClock): a little girl, white nightgown, long brown hair, asleep, floating and glowing (E.glowGirl) = the one 'calling'. All neighbors followed you in, door slammed, they whisper 'Don't. Wake. Her.' Phone 3%, 2:31 AM. Part 5 = ending (wake her vs smash the lights; remember: touching a sleeper wakes them) + vote for the next S story. Part 5 (s02p05, FINAL): smashing a lamp wakes one neighbor (E.lampX breaks, E.extraBG.litRoomBare); the girl was the last light; touching her woke her ('Is it morning?'); clock to 12:00 (E.wallClock), city lights back (E.globeOn); twist: another house on the street lights up (E.houseLights).",
    "next_story_vote": {
-    "folder": "s01p05",
-    "A": "Total blackout (every power grid goes dark; winter-storm news hook)",
-    "B": "Everyone's gone (you wake up and everyone has vanished)",
-    "start": "2026-12-09 as s02p01",
-    "result": "A 3 / B 0 -> Total blackout"
+    "folder": "s02p05",
+    "A": "Everyone's gone (you wake up and everyone has vanished)",
+    "B": "Your double (a stranger with your face knocks on your door)",
+    "start": "2026-12-14 as s03p01",
+    "result": null
    },
    "history_s01": [
     {
@@ -421,6 +447,12 @@
      "name": "Don't Look Outside",
      "parts": 5,
      "ended": "2026-12-08"
+    },
+    {
+     "prefix": "s02",
+     "name": "Total Blackout",
+     "parts": 5,
+     "ended": "2026-12-13"
     }
    ],
    "history": [
@@ -523,6 +555,39 @@
       "instagram": "6b1cd26f6424bceeb2f988ca",
       "tiktok": "6b1cd26fbc9ba00e324895d1",
       "dueAt": "2026-12-12T23:00:00+01:00"
+     },
+     "votes": {
+      "youtube": {
+       "A": 0,
+       "B": 0
+      },
+      "instagram": {
+       "A": 0,
+       "B": 0
+      },
+      "tiktok": {
+       "A": 0,
+       "B": 0
+      },
+      "note": "0 comments on all 3"
+     },
+     "result": "NO VOTES -> B (more dramatic): smash the lights"
+    },
+    {
+     "part": 5,
+     "folder": "s02p05",
+     "date": "2026-12-13",
+     "summary": "FINAL. Nobody voted, so you smashed the lights. First lamp: crash, a neighbor falls, blinks, 'where am I?'. RULE: every light you break wakes someone up. Crash x3, one by one they wake. Phone 1%: only one light left, HER. Brother: 'you have to wake her up.' You touch her hand (touch wakes sleepers), her glow goes out: total darkness. A tiny voice: 'Is it morning?' The clock ticks to 12:00, every light in the city comes back on. Everyone goes home, brother asleep in your room, safe. Then across the street another house turns its lights on. THE END? + vote for the next S story.",
+     "choice": {
+      "A": "Everyone's gone",
+      "B": "Your double"
+     },
+     "choice_note": "vote picks the next S story (s03)",
+     "buffer_posts": {
+      "youtube": "6b1e2524cc218f1d97847ba0",
+      "instagram": "6b1e25254e5641fbcc9fd037",
+      "tiktok": "6b1e25262efac0defcf7f8c1",
+      "dueAt": "2026-12-13T23:00:00+01:00"
      }
     }
    ]
@@ -684,6 +749,11 @@
    "date": "2026-12-12",
    "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen 'barista spells your name wrong' + fake-dating 'you be my date at my family's party too' trope (Christmas season). S continued the winter-storm blackout.",
    "how": "D: coffee-cup name gag + Christmas; S: no specific trend"
+  },
+  {
+   "date": "2026-12-13",
+   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen holiday tropes: meeting the partner's family in matching Christmas sweaters, 'how did you meet' mismatch, mistletoe + family video call. S ended the winter-storm blackout.",
+   "how": "D: Christmas party + mistletoe; S: no specific trend"
   }
  ],
  "goal_day30": {
@@ -1012,6 +1082,36 @@
    "counted_at": "2026-12-12T05:40:00+01:00",
    "top_comments": [],
    "detail": "YouTube post of s02p03 FAILED in Buffer (error: 'The daily posting limit for this channel has been reached'), so it never reached YouTube. Instagram reel Dg0wWyBIfs7: 0 comments. TikTok 7718170006285995297: 0 comments. ZERO votes -> B (more dramatic): go to the lit house."
+  },
+  "d02p02": {
+   "youtube": null,
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "tiktok": null,
+   "instagram_counted": true,
+   "counted_at": "2026-12-13T05:40:00+01:00",
+   "top_comments": [],
+   "detail": "NOT READABLE: vidIQ ran out of credits (every paid vidIQ tool refused), YouTube/TikTok not reachable from the cloud sandbox. Public counts only: YouTube short sn9OoKmAb2w has 2 comments, TikTok 7718479405747555623 has 2 comments (content unknown), Instagram reel Dg25r2_BlH2 0 comments. No vote numbers used; story continued with A (accept the deal, the option that keeps the story going) without claiming a vote result."
+  },
+  "s02p04": {
+   "youtube": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "tiktok": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram_counted": true,
+   "counted_at": "2026-12-13T05:40:00+01:00",
+   "top_comments": [],
+   "detail": "Comment counts from public data (vidIQ channel/profile lists, before credits ran out): YouTube short -btNdjkj22U 0 comments, Instagram reel Dg3VFX9z-wq 0 comments, TikTok 7718541103410056481 0 comments. ZERO votes -> B (more dramatic): smash the lights."
   }
  },
  "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
@@ -1108,6 +1208,10 @@
   {
    "date": "2026-12-12",
    "note": "Built d02p02 (52.8 s) + s02p04 (51.5 s); scheduled 19:00/23:00. s02p03 YouTube post FAILED in Buffer on 11 Dec ('daily posting limit for this channel has been reached') -> first YouTube failure ever; left as is (not retried, to avoid a 3rd YouTube upload today); told Arnau. Votes counted via vidIQ. No add_repo tool in this session; repo already cloned."
+  },
+  {
+   "date": "2026-12-13",
+   "note": "Built d02p03 (52.0 s) + s02p05 (S02 finale, 52.9 s); scheduled 19:00/23:00 (6 posts). vidIQ OUT OF CREDITS: could not read the 4 comments on d02p02 (2 YT, 2 TikTok); s02p04 had 0 comments everywhere (public counts). D continued with A without claiming votes. Sunday compilation skipped: it would be a 3rd YouTube upload today (11 Dec hit YouTube's daily posting limit) and could block the S finale. No add_repo tool; repo already cloned, push worked."
   }
  ]
 }
