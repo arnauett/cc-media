@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tEx1 = S('ex1'), tEx2 = S('ex2'), tEx3 = S('ex3'), tMe = S('me'), tFriends = S('friends'), tNews = S('news'), tTry = S('try'), tDark = S('dark'), tLand = S('land'), tSanta = S('santa'), tDilemma = S('dilemma'), tCta = S('cta');
+const tLie = WL('hook', 'lie'), tOut = WL('hook', 'out'), tLove = WL('ex1', 'i'), tClick = WL('ex1', 'click'), tWorking = WL('ex2', 'working'), tHouse2 = WL('ex2', 'his'), tTwenty = WL('ex2', 'twenty'),
+  tMayor = WL('ex3', 'mayor'), tBecause = WL('me', 'because'), tSingle = WL('me', 'single'), tZero = WL('friends', 'zero'), tSantaW = WL('news', 'santa'),
+  tLasted = WL('try', 'they'), tNine = WL('try', 'nine'), tMidnight = WL('dark', 'midnight'), tExcept = WL('dark', 'except'), tRoof = WL('land', 'roof'),
+  tOne = WL('santa', 'one'), tWere = WL('santa', 'were'), tTruth = WL('dilemma', 'truth'), tIf2 = WL('dilemma', 'if', 1), tCant = WL('dilemma', "can't");
+// me: blocky kid, yellow hoodie. neighbors: other colors
+const ME = { shirt: '#ffd23f', pants: '#2b3550', hair: '#6b4426' };
+const me = (x, y, s, t, o = {}) => E.blocky(x, y, s, t, Object.assign({}, ME, o));
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const L = (k) => [k, k, k, k, k];
+const off = (t, t0) => E.offAt(t, t0);
+// street of houses: [x, wall, roof]
+const ROW = [[-160, '#5b7bb5', '#2a3a5a'], [210, '#b5654a', '#5a2f2a'], [580, '#e0c35a', '#7a5a22'], [950, '#6aa56a', '#2f5a2f'], [1320, '#a56aa5', '#5a2f5a']];
+// my house = index 2 (center). offs = per-house time its lights die (null = never)
+const street = (t, offs, s = 0.8, y = 1360) => ROW.map(([x, w, r], i) => { const k = offs[i] == null ? 1 : off(t, offs[i]); return E.townHouse(x, y, s, t, { lights: L(k), wall: w, roof: r, xmas: i === 2 }); }).join('');
+const nightOut = (t, k = 0.5) => street(t, [0, 0, null, 0, 0]) + dark(k) + E.townHouse(580, 1360, 0.8, t, { lights: L(1), wall: '#e0c35a', roof: '#7a5a22', xmas: true });
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tOut, tZero, tExcept],
+  shots: [
+    // 0 hook: a whole lit street... lights die one house after another, only one house stays lit
+    { from: 0, to: tEx1, bg: 'townNight', cam: { zoom: [1.0, 1.08], cy: 1050 },
+      extra: (t) => street(t, [tOut - 0.1, tOut + 0.15, null, tOut + 0.3, tOut + 0.45]) + E.snow(t, 50) },
+    // 1 neighbor: "I love your cooking." click: kitchen gone
+    { from: tEx1, to: tEx2, bg: 'townNight', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1100 },
+      extra: (t) => E.townHouse(540, 1380, 1.6, t, { lights: [1, 1, off(t, tClick), 1, 1], wall: '#5b7bb5', roof: '#2a3a5a' }) +
+        E.blocky(330, 1880, 0.75, t, { shirt: '#3fa2ff', pants: '#333', hair: '#222', face: t > tClick ? 'shock' : 'smile' }) + E.blocky(760, 1880, 0.72, t, { shirt: '#ff7aa8', pants: '#5a2f5a', hair: '#b8612a', face: t > tClick ? 'smug' : 'smile', flip: true }) + E.snow(t, 30) },
+    // 2 Mr. Hill: "working late" -> dark since 2019
+    { from: tEx2, to: tEx3, bg: 'townNight', trans: 'zoom', cam: { zoom: [1.05, 1.1], cy: 1150 },
+      extra: (t) => E.townHouse(540, 1380, 1.6, t, { lights: L(0), wall: '#6a6a7a', roof: '#33333d', glow: false }) + dark(0.25) + E.blocky(540, 1900, 0.85, t, { shirt: '#666', pants: '#222', hair: '#999', face: t > tHouse2 ? 'sad' : 'smug', sweat: true }) + E.snow(t, 30) },
+    // 3 nobody knows where the mayor lives
+    { from: tEx3, to: tMe, bg: 'townNight', trans: 'whip', cam: { zoom: [1.1, 1.2], cy: 1100 },
+      extra: (t) => dark(0.55) + E.townHouse(540, 1380, 1.4, t, { lights: L(0), wall: '#0c0f1e', roof: '#090b16', glow: false }) + dark(0.3) + E.snow(t, 30) },
+    // 4 my house: the brightest on the street
+    { from: tMe, to: tFriends, bg: 'townNight', trans: 'zoom', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => E.townHouse(540, 1380, 1.5, t, { lights: L(1), wall: '#e0c35a', roof: '#7a5a22', xmas: true }) + me(540, 1880, 0.85, t, { face: 'happy', wave: true }) + E.snow(t, 30) },
+    // 5 zero friends
+    { from: tFriends, to: tNews, bg: 'townNight', trans: 'whip', cam: { zoom: [1.15, 1.2], cy: 1250 },
+      extra: (t) => E.blocky(140, 1700, 0.45, t, { shirt: '#3fa2ff', flip: true, face: 'smug' }) + E.blocky(260, 1700, 0.45, t, { shirt: '#ff7aa8', hair: '#e2b04a', flip: true, face: 'smug' }) + E.blocky(900, 1700, 0.45, t, { shirt: '#3ee07a', face: 'smug' }) + me(560, 1900, 0.9, t, { face: 'sad' }) + E.snow(t, 30) },
+    // 6 Christmas Eve news alert
+    { from: tNews, to: tTry, bg: 'townNight', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.2,
+      extra: (t) => E.bigPhone(t, { kind: 'alert', clock: 'DEC 24', y: 1010, s: 0.92, alert: { at: tNews + 0.4, head: 'BREAKING NEWS', text: 'SANTA CAN ONLY LAND ON HOUSES WITH THE LIGHTS ON', cps: 26 } }) },
+    // 7 every kid tried to be honest... 9 minutes
+    { from: tTry, to: tDark, bg: 'townNight', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => street(t, [tNine - 0.05, tNine + 0.1, null, tNine + 0.25, tNine + 0.4]) +
+        [[140, '#3fa2ff', '#222'], [380, '#ff7aa8', '#e2b04a'], [700, '#3ee07a', '#3a2a1e'], [940, '#a56aa5', '#111']].map(([x, sh, h], i) => E.blocky(x, 1880, 0.5, t, { shirt: sh, hair: h, ph: i, face: t > tNine ? 'shock' : 'happy', sweat: t > tLasted })).join('') + E.snow(t, 40) },
+    // 8 by midnight every house was dark. except mine
+    { from: tDark, to: tLand, bg: 'townNight', trans: 'zoom', cam: { zoom: [1.12, 1.0], cy: 1000 },
+      extra: (t) => nightOut(t, t > tExcept ? 0.55 : 0.4) + E.snow(t, 50) },
+    // 9 something landed on my roof
+    { from: tLand, to: tSanta, bg: 'townNight', trans: 'whip', cam: { zoom: [1.1, 1.2], cy: 900 },
+      extra: (t) => E.sleigh(E.cl((t - tLand) / 1.2), 280) + E.townHouse(540, 1380, 1.5, t, { lights: L(1), wall: '#e0c35a', roof: '#7a5a22', xmas: true }) + E.snow(t, 50) },
+    // 10 Santa at the door: "were the other kids good this year?"
+    { from: tSanta, to: tDilemma, bg: 'townNight', trans: 'zoom', cam: { zoom: [1.05, 1.12], cy: 1250 },
+      extra: (t) => E.townHouse(540, 1380, 1.5, t, { lights: L(1), wall: '#e0c35a', roof: '#7a5a22', xmas: true }) + E.santa(760, 1900, 0.95, t, { flip: true, face: t > tWere ? 'smug' : 'happy' }) + me(280, 1880, 0.75, t, { face: 'shock' }) + E.snow(t, 30) },
+    // 11 the dilemma: tell the truth = no presents; lie = lights out
+    { from: tDilemma, to: tCta, bg: 'townNight', trans: 'whip', cam: { zoom: [1.25, 1.35], cy: 1250, cx: 540 },
+      extra: (t) => E.townHouse(540, 1380, 1.5, t, { lights: t > tIf2 && t < tCant ? L(Math.floor(t * 8) % 2) : L(1), wall: '#e0c35a', roof: '#7a5a22', xmas: true }) + me(540, 1900, 0.95, t, { face: 'shock', sweat: true }) },
+    // 12 choice
+    { from: tCta, to: T + 1, bg: 'townNight', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => nightOut(t) + E.santa(780, 2000, 0.8, t, { flip: true }) + me(300, 2000, 0.7, t, { face: 'sad', sweat: true }) + E.snow(t, 40) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'IN THIS TOWN' },
+    { type: 'bigTitle', from: 0.05, to: tLie - 0.05, y: 330, size: 110, lines: ['IN THIS', 'TOWN...'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bigTitle', from: tLie - 0.05, to: tEx1 - 0.05, y: 330, size: 100, lines: ['EVERY LIE =', 'LIGHTS OUT'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bubble', from: tLove - 0.05, to: tClick - 0.05, x: 540, y: 400, text: 'I love your cooking!', tail: 'left' },
+    { type: 'sticker', from: tClick - 0.05, to: tEx2 - 0.05, x: 540, y: 330, text: 'CLICK.', size: 150, rot: -6, color: '#ff2d55' },
+    { type: 'bubble', from: tEx2, to: tHouse2 - 0.05, x: 540, y: 400, text: "I'm working late, honey.", tail: 'left' },
+    { type: 'sticker', from: tTwenty - 0.1, to: tEx3 - 0.05, x: 540, y: 330, text: 'DARK SINCE 2019', size: 100, rot: -4, color: '#9fd3ff' },
+    { type: 'bigTitle', from: tMayor - 0.05, to: tMe - 0.05, y: 330, size: 110, lines: ['THE MAYOR?', '???'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'bigTitle', from: tBecause - 0.05, to: tFriends - 0.05, y: 330, size: 96, lines: ['0 LIES.', 'EVER.'], colors: ['#3ee07a', '#fff'], rot: -2 },
+    { type: 'bigTitle', from: tZero - 0.05, to: tNews - 0.05, y: 330, size: 120, lines: ['0 FRIENDS'], colors: ['#ff2d55'], rot: 3, glitch: true },
+    { type: 'sticker', from: tLasted - 0.05, to: tDark - 0.05, x: 540, y: 330, text: 'LASTED: 9 MIN', size: 110, rot: -4, color: '#ffe14a' },
+    { type: 'bigTitle', from: tMidnight - 0.05, to: tExcept - 0.05, y: 330, size: 100, lines: ['MIDNIGHT.', 'ALL DARK.'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tExcept - 0.05, to: tLand - 0.05, y: 330, size: 130, lines: ['EXCEPT MINE'], colors: ['#ffe14a'], rot: -3 },
+    { type: 'sticker', from: tRoof - 0.05, to: tSanta - 0.05, x: 540, y: 330, text: 'THUD.', size: 150, rot: 5, color: '#fff' },
+    { type: 'bubble', from: tSanta, to: tWere - 0.05, x: 540, y: 400, text: 'Ho ho. One question, kid.', tail: 'right' },
+    { type: 'bubble', from: tWere - 0.05, to: tDilemma - 0.05, x: 540, y: 400, text: 'Were the other kids good this year?', tail: 'right' },
+    { type: 'bigTitle', from: tTruth - 0.05, to: tIf2 - 0.05, y: 330, size: 92, lines: ['TRUTH =', 'NO PRESENTS'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tIf2 - 0.05, to: tCta - 0.05, y: 330, size: 92, lines: ['LIE =', 'LIGHTS OUT'], colors: ['#fff', '#ffe14a'], rot: 2, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Tell the truth', b: 'Lie for them', hiA: WL('cta', 'tell'), hiB: WL('cta', 'lie'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 2', followAt: WL('cta', 'chat') },
+  ],
+  punches: [tOut, tClick, tTwenty, tMayor, tSingle, tZero, tSantaW, tNine, tExcept, tRoof, tTruth, tIf2],
+  shakes: [{ t: tOut, d: 0.3, a: 10 }, { t: tClick, d: 0.25, a: 8 }, { t: tNine, d: 0.3, a: 10 }, { t: tRoof, d: 0.45, a: 18 }],
+  fx: [ (t) => E.flash(t, tExcept, '#ffe7a0') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

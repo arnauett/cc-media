@@ -1,0 +1,215 @@
+{
+ "episode": "t01p01",
+ "series": "T",
+ "voices": {
+  "narrator": "am_puck",
+  "santa": "am_santa"
+ },
+ "speeds": {
+  "narrator": 1.12,
+  "santa": 0.98
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "In this town, every time you lie... a light in your house goes out.",
+   "gap": 0.2
+  },
+  {
+   "key": "ex1",
+   "text": "My neighbor told his wife: I love your cooking. Click. Kitchen's gone.",
+   "gap": 0.2
+  },
+  {
+   "key": "ex2",
+   "text": "Mister Hill said he was working late. His house has been dark since twenty nineteen.",
+   "gap": 0.2
+  },
+  {
+   "key": "ex3",
+   "text": "Nobody knows where the mayor lives anymore.",
+   "gap": 0.25
+  },
+  {
+   "key": "me",
+   "text": "My house is the brightest one on the street. Because I have never told a single lie.",
+   "gap": 0.15
+  },
+  {
+   "key": "friends",
+   "text": "Which is why I have zero friends.",
+   "gap": 0.3
+  },
+  {
+   "key": "news",
+   "text": "Then, on Christmas Eve, the news said: Santa can only land on houses with the lights on.",
+   "gap": 0.2
+  },
+  {
+   "key": "try",
+   "text": "Every kid on my street tried to be honest for one day. They lasted nine minutes.",
+   "gap": 0.2
+  },
+  {
+   "key": "dark",
+   "text": "By midnight, every house in town was dark. Except mine.",
+   "gap": 0.25
+  },
+  {
+   "key": "land",
+   "text": "Then something landed on my roof.",
+   "gap": 0.25
+  },
+  {
+   "key": "santa",
+   "speaker": "santa",
+   "text": "Ho ho. One question, kid. Were the other kids good this year?",
+   "gap": 0.3
+  },
+  {
+   "key": "dilemma",
+   "text": "If I tell the truth, nobody gets presents. If I lie, my lights go out... and he can't find anyone.",
+   "gap": 0.25
+  },
+  {
+   "key": "cta",
+   "text": "A: tell the truth. B: lie for them. Comment A or B. The chat chooses."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 104
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "thud",
+   "word": "lie",
+   "nth": 0
+  },
+  {
+   "type": "glitch",
+   "word": "out",
+   "nth": 0
+  },
+  {
+   "type": "pop",
+   "word": "click",
+   "nth": 0,
+   "freq": 300
+  },
+  {
+   "type": "thud",
+   "word": "gone"
+  },
+  {
+   "type": "whoosh",
+   "line": "ex2",
+   "offset": -0.05
+  },
+  {
+   "type": "scratch",
+   "word": "twenty",
+   "gain": 0.4
+  },
+  {
+   "type": "drone",
+   "line": "ex3",
+   "dur": 1.6,
+   "gain": 0.2
+  },
+  {
+   "type": "levelup",
+   "word": "brightest"
+  },
+  {
+   "type": "ding",
+   "word": "single",
+   "freq": 1320
+  },
+  {
+   "type": "scratch",
+   "word": "zero",
+   "gain": 0.45
+  },
+  {
+   "type": "alert",
+   "line": "news",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "ding",
+   "word": "santa",
+   "nth": 0,
+   "freq": 1568
+  },
+  {
+   "type": "ticks",
+   "line": "try",
+   "dur": 2.0,
+   "gain": 0.25
+  },
+  {
+   "type": "error",
+   "word": "nine"
+  },
+  {
+   "type": "thud",
+   "word": "dark",
+   "nth": 1
+  },
+  {
+   "type": "riser",
+   "word": "except",
+   "dur": 0.8,
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "word": "landed"
+  },
+  {
+   "type": "thud",
+   "word": "roof"
+  },
+  {
+   "type": "ding",
+   "line": "santa",
+   "frac": 0.0,
+   "freq": 1760,
+   "gain": 0.3
+  },
+  {
+   "type": "heartbeat",
+   "line": "dilemma",
+   "dur": 4.0,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "tell",
+   "nth": 1,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "lie",
+   "nth": 3,
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "chooses",
+   "gain": 0.45
+  }
+ ]
+}
