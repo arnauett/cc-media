@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tFirst = S('first'), tDrop = S('drop'), tRule = S('rule'), tSmash = S('smash'), tLast = S('last'), tBro = S('bro'), tTouch = S('touch'), tVoice = S('voice'), tClock = S('clock'), tEnd = S('end'), tTwist = S('twist'), tCta = S('cta');
+const tWatches = WL('hook', 'watches'), tSo = WL('vote', 'so'), tCrash0 = WL('first', 'crash'), tFalls = WL('drop', 'falls'), tBlinks = WL('drop', 'blinks'), tWhere = WL('drop', 'where'),
+  tWakes = WL('rule', 'wakes'), tC1 = WL('smash', 'crash', 0), tC2 = WL('smash', 'crash', 1), tC3 = WL('smash', 'crash', 2), tOneBy = WL('smash', 'one'),
+  tOnly = WL('last', 'only'), tHer = WL('last', 'her'), tYou = WL('bro', 'you'), tHand = WL('touch', 'hand'), tGlow = WL('touch', 'glow'), tTotal = WL('touch', 'total'),
+  tIs = WL('voice', 'is'), tTwelve = WL('clock', 'twelve'), tEvery = WL('clock', 'every'), tComes = WL('clock', 'comes'), tSafe = WL('end', 'safe'), tAnother = WL('twist', 'another'), tTurns = WL('twist', 'turns');
+const BRO = { pj: '#7aa6ff', hair: '#5a3a24' };
+const bro = (o) => Object.assign({}, BRO, o);
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+// the four lamps of the room: [x, y, s, brokenAt]
+const LAMPS = (t0) => [[-20, 1300, 1, t0], [1100, 1300, 1, tC1], [250, 1300, 0.8, tC2], [880, 1300, 0.8, tC3]];
+const lamps = (t, t0 = tCrash0) => LAMPS(t0).map(([x, y, s, b]) => E.lampX(x, y, s, t, b)).join('');
+const broken = (t) => LAMPS(tCrash0).filter(l => t >= l[3]).length;
+const roomDark = (t) => dark(Math.min(0.62, broken(t) * 0.14));
+// neighbors around the room: staring until their lamp breaks, then awake (eyes open, sitting lower)
+const ring = [[90, 1700, 0.75, '#8fd18f', 1, tCrash0], [990, 1700, 0.75, '#ffb36b', 2, tC1], [240, 1560, 0.55, '#d08fd1', 3, tC2], [840, 1560, 0.55, '#f2e27a', 4, tC3]];
+const roomCrowd = (t) => ring.map(([x, y, s, pj, ph, b]) => t < b ? E.sleepwalker(x, y, s, t, { pj, ph, stare: true }) : E.sleepwalker(x, y + 60 * s, s * 0.92, t, { pj, ph, open: true })).join('');
+const girl = (t, x = 540, y = 1560, s = 0.8, o = {}) => E.glowGirl(x, y, s, t, o);
+// your brother asleep in your bed (bedroomNight bed), blanket up to his chin
+const sleepingBro = (t) => { const b = Math.sin(t * 1.8) * 4; return `<g transform="translate(120 ${1010 + b})"><circle cx="0" cy="0" r="80" fill="#f0c19a"/><path d="M-82 -10 q0 -90 82 -90 q82 0 82 90 q-40 -45 -82 -40 q-40 5 -82 40z" fill="#5a3a24"/><path d="M-40 10 q14 10 28 0 M14 10 q14 10 28 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/></g><rect x="-180" y="${1060 + b}" width="600" height="230" rx="40" fill="#7aa6ff"/><rect x="-180" y="${1060 + b}" width="600" height="40" rx="20" fill="#fff" opacity="0.5"/>` + `<text x="270" y="${960 - (t * 40) % 60}" font-family="Anton" font-size="60" fill="#9fd3ff">z</text><text x="320" y="${900 - (t * 40) % 60}" font-family="Anton" font-size="80" fill="#9fd3ff">Z</text>`; };
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tWatches, tHer, tTotal, tTurns],
+  shots: [
+    // 0 hook: the lit room, staring neighbors, a lamp shatters
+    { from: 0, to: tVote, bg: 'litRoomBare', cam: { zoom: [1.0, 1.08], cy: 1150 },
+      extra: (t) => lamps(t, tWatches + 0.3) + girl(t, 540, 1560, 0.75) + ring.map(([x, y, s, pj, ph]) => E.sleepwalker(x, y, s, t, { pj, ph, stare: true })).join('') },
+    // 1 vote: nobody voted -> smash the lights
+    { from: tVote, to: tFirst, bg: 'litRoomBare', trans: 'whip', cam: { zoom: [1.1, 1.15], cy: 1150 }, dim: 0.45,
+      extra: (t) => lamps(t, 1e9) + girl(t, 540, 1560, 0.75) },
+    // 2 the first lamp: crash
+    { from: tFirst, to: tDrop, bg: 'litRoomBare', trans: 'zoom', cam: { zoom: [1.5, 1.6], cy: 900, cx: 300 },
+      extra: (t) => E.lampX(300, 1300, 1.1, t, tCrash0) + (t > tCrash0 ? dark(0.15) : '') },
+    // 3 a neighbor falls to the floor... blinks... where am I?
+    { from: tDrop, to: tRule, bg: 'litRoomBare', trans: 'whip', cam: { zoom: [1.2, 1.3], cy: 1250, cx: 540 },
+      extra: (t) => { const k = E.easeOut(E.cl((t - tFalls) / 0.35)); return lamps(t) + dark(0.14) + (k <= 0 ? E.sleepwalker(760, 1800, 0.95, t, { pj: '#8fd18f', ph: 1, stare: true })
+        : `<g transform="rotate(${-80 * k} 760 1800)">${E.sleepwalker(760, 1800, 0.95, t, { pj: '#8fd18f', ph: 1, open: t > tBlinks })}</g>`); } },
+    // 4 every light you break wakes someone up
+    { from: tRule, to: tSmash, bg: 'litRoomBare', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => lamps(t) + roomDark(t) + girl(t) + roomCrowd(t) },
+    // 5 crash crash crash: one by one they wake
+    { from: tSmash, to: tLast, bg: 'litRoomBare', trans: 'whip', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => lamps(t) + roomDark(t) + girl(t) + roomCrowd(t) },
+    // 6 phone 1%... only one light left: HER
+    { from: tLast, to: tBro, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => t < tOnly - 0.1 ? E.phoneStatus(t, { pct: 1, clock: '2:44', date: 'Thursday, December 10', y: 1050, s: 0.92 }) : girl(t, 540, 1750, 1.0) },
+    // 7 brother: you have to wake her up
+    { from: tBro, to: tTouch, bg: 'litRoomBare', trans: 'whip', cam: { zoom: [1.3, 1.4], cy: 1200, cx: 540 },
+      extra: (t) => lamps(t) + dark(0.62) + E.sleepwalker(540, 1900, 1.05, t, bro({ open: true, talk: t > tYou && t < tTouch - 0.2 })) },
+    // 8 you touch her hand: her glow goes out. total darkness
+    { from: tTouch, to: tVoice, bg: 'litRoomBare', trans: 'zoom', cam: { zoom: [1.2, 1.3], cy: 1250, cx: 540 },
+      extra: (t) => { const k = E.cl((t - tGlow) / 0.6); return lamps(t) + dark(0.62) + (k < 1 ? `<g opacity="${1 - k}">${girl(t, 540, 1650, 0.95)}</g>` : '') + E.povGrab(t, 540, 1300, E.easeOut(E.cl((t - tTouch) / 0.5)), { spread: 60 }) + dark(E.cl((t - tTotal + 0.1) / 0.2)); } },
+    // 9 a tiny voice: is it morning? (her eyes open, normal)
+    { from: tVoice, to: tClock, bg: 'black', cam: { zoom: [1.1, 1.15], cy: 1300, cx: 540 },
+      extra: (t) => t > tIs - 0.1 ? `<g opacity="${0.55 * E.cl((t - tIs + 0.1) / 0.6)}">${E.sleepwalker(540, 1800, 0.95, t, { pj: '#f7f4ff', hair: '#6b4426', open: true })}</g>` : '' },
+    // 10 the clock ticks: 12:00. every light in the city comes back on
+    { from: tClock, to: tEnd, bg: 'black', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => t < tEvery - 0.1 ? E.wallClock(540, 1000, 2.2, t > tTwelve ? 12 : 11, t > tTwelve ? 0 : 59) : E.globeOn(t, tComes) },
+    // 11 everyone goes home; your brother asleep in your room, safe
+    { from: tEnd, to: tTwist, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.15, 1.2], cy: 1050, cx: 380 },
+      extra: (t) => sleepingBro(t) },
+    // 12 across the street, another house turns its lights on
+    { from: tTwist, to: tCta, bg: 'streetNight', trans: 'zoom', cam: { zoom: [1.0, 1.15], cy: 1000, cx: 330 },
+      extra: (t) => E.snowGround() + dark(0.35) + E.houseLights(t, 1, E.cl((t - tTurns) / 0.15) * (t > tTurns + 0.25 || Math.floor(t * 20) % 2 ? 1 : 0)) + E.snow(t, 50) },
+    // 13 choice: next story
+    { from: tCta, to: T + 1, bg: 'streetNight', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.2,
+      extra: (t) => E.snowGround() + dark(0.35) + E.houseLights(t, 1, 1) + E.snow(t, 50) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'FINAL PART' },
+    { type: 'bigTitle', from: 0.05, to: tWatches - 0.1, y: 300, size: 100, lines: ['SMASH THE', 'LAST LIGHTS'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bigTitle', from: tWatches - 0.1, to: tVote - 0.05, y: 300, size: 100, lines: ['THEY ALL', 'WATCH'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tSo - 0.05, y: 330, size: 100, lines: ["YOU DIDN'T", 'VOTE...'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tSo - 0.05, to: tFirst - 0.05, y: 330, size: 100, lines: ['SMASH THE', 'LIGHTS'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'sticker', from: tCrash0 - 0.05, to: tDrop - 0.05, x: 540, y: 330, text: 'CRASH!', size: 150, rot: -6, color: '#ff2d55' },
+    { type: 'sticker', from: tFalls - 0.05, to: tWhere - 0.1, x: 540, y: 330, text: 'THUD.', size: 130, rot: 4, color: '#fff' },
+    { type: 'bubble', from: tWhere - 0.1, to: tRule - 0.05, x: 540, y: 400, text: 'Where am I?', tail: 'left' },
+    { type: 'bigTitle', from: tRule, to: tSmash - 0.05, y: 300, size: 92, lines: ['1 LIGHT BROKEN', '= 1 PERSON AWAKE'], colors: ['#ffe14a', '#3ee07a'], rot: -2 },
+    { type: 'sticker', from: tC1 - 0.05, to: tC2 - 0.05, x: 300, y: 330, text: 'CRASH!', size: 130, rot: -8, color: '#ff2d55' },
+    { type: 'sticker', from: tC2 - 0.05, to: tC3 - 0.05, x: 780, y: 330, text: 'CRASH!', size: 140, rot: 7, color: '#ffe14a' },
+    { type: 'sticker', from: tC3 - 0.05, to: tOneBy - 0.05, x: 540, y: 330, text: 'CRASH!!', size: 160, rot: -4, color: '#ff2d55' },
+    { type: 'bigTitle', from: tOneBy - 0.05, to: tLast - 0.05, y: 300, size: 100, lines: ['ONE BY ONE', 'THEY WAKE'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tOnly - 0.05, to: tHer - 0.05, y: 330, size: 100, lines: ['ONE LIGHT', 'LEFT'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bigTitle', from: tHer - 0.05, to: tBro - 0.05, y: 330, size: 190, lines: ['HER.'], colors: ['#ff2d55'], rot: -2, glitch: true },
+    { type: 'bubble', from: tYou - 0.1, to: tTouch - 0.05, x: 540, y: 400, text: 'You have to wake her up.', tail: 'left' },
+    { type: 'sticker', from: tGlow - 0.05, to: tTotal - 0.1, x: 540, y: 330, text: 'GLOW: OFF', size: 110, rot: -4, color: '#9fd3ff' },
+    { type: 'bigTitle', from: tTotal - 0.05, to: tVoice - 0.05, y: 900, size: 120, lines: ['TOTAL', 'DARKNESS'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bubble', from: tIs - 0.1, to: tClock - 0.05, x: 540, y: 500, text: 'Is it morning?', tail: 'left' },
+    { type: 'bigTitle', from: tTwelve - 0.05, to: tEvery - 0.1, y: 330, size: 150, lines: ['12:00'], colors: ['#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tComes - 0.05, to: tEnd - 0.05, y: 300, size: 96, lines: ['THE LIGHTS', 'ARE BACK'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'sticker', from: tSafe - 0.05, to: tTwist - 0.05, x: 540, y: 330, text: 'SAFE.', size: 150, rot: -4, color: '#3ee07a' },
+    { type: 'bigTitle', from: tTurns - 0.05, to: tCta - 0.05, y: 300, size: 140, lines: ['THE END?'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: "Everyone's gone", b: 'Your double', hiA: WL('cta', "everyone's"), hiB: WL('cta', 'your'), cta: WL('cta', 'comment'), feature: false, follow: 'NEW STORY', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tWatches, tCrash0, tFalls, tC1, tC2, tC3, tHer, tTotal, tTwelve, tComes, tTurns],
+  shakes: [{ t: tCrash0, d: 0.3, a: 14 }, { t: tC1, d: 0.25, a: 10 }, { t: tC2, d: 0.25, a: 10 }, { t: tC3, d: 0.3, a: 14 }, { t: tTurns, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tCrash0, '#fff6c8'), (t) => E.flash(t, tC1, '#fff6c8'), (t) => E.flash(t, tC2, '#fff6c8'), (t) => E.flash(t, tC3, '#fff6c8'), (t) => E.flash(t, tComes, '#ffe7a0') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

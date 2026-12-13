@@ -1,0 +1,226 @@
+{
+ "episode": "s02p05",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Imagine smashing the last lights on Earth... while everyone you know watches.",
+   "gap": 0.2
+  },
+  {
+   "key": "vote",
+   "text": "You didn't vote... so you chose: smash the lights.",
+   "gap": 0.2
+  },
+  {
+   "key": "first",
+   "text": "You grab the first lamp. Crash.",
+   "gap": 0.15
+  },
+  {
+   "key": "drop",
+   "text": "Across the room, a neighbor falls to the floor. Blinks. Where am I?",
+   "gap": 0.2
+  },
+  {
+   "key": "rule",
+   "text": "Every light you break... wakes someone up.",
+   "gap": 0.2
+  },
+  {
+   "key": "smash",
+   "text": "Crash. Crash. Crash. One by one, they wake up.",
+   "gap": 0.2
+  },
+  {
+   "key": "last",
+   "text": "Your phone: one percent. Only one light is left. Her.",
+   "gap": 0.2
+  },
+  {
+   "key": "bro",
+   "text": "Your brother: You have to wake her up.",
+   "gap": 0.15
+  },
+  {
+   "key": "touch",
+   "text": "You touch her hand. Her glow goes out. Total darkness.",
+   "gap": 0.3
+  },
+  {
+   "key": "voice",
+   "text": "Then a tiny voice: Is it morning?",
+   "gap": 0.2
+  },
+  {
+   "key": "clock",
+   "text": "The clock starts ticking again. Twelve o'clock. And every light in the city comes back on.",
+   "gap": 0.25
+  },
+  {
+   "key": "end",
+   "text": "Everyone goes home. Your brother falls asleep in your room. Safe.",
+   "gap": 0.2
+  },
+  {
+   "key": "twist",
+   "text": "Then, across the street... another house turns its lights on.",
+   "gap": 0.3
+  },
+  {
+   "key": "cta",
+   "text": "Next story. A: everyone's gone. B: your double. Comment A or B, and follow for part one."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "sfx": [
+  {
+   "type": "drone",
+   "at": 0.0,
+   "dur": 2.5,
+   "gain": 0.3
+  },
+  {
+   "type": "glitch",
+   "word": "watches"
+  },
+  {
+   "type": "whoosh",
+   "line": "vote",
+   "offset": -0.05
+  },
+  {
+   "type": "thud",
+   "word": "smash",
+   "nth": 1
+  },
+  {
+   "type": "splash",
+   "word": "crash",
+   "nth": 0,
+   "dur": 0.6,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "falls"
+  },
+  {
+   "type": "ding",
+   "word": "blinks",
+   "freq": 1320,
+   "gain": 0.35
+  },
+  {
+   "type": "riser",
+   "line": "rule",
+   "dur": 1.4,
+   "gain": 0.25
+  },
+  {
+   "type": "splash",
+   "word": "crash",
+   "nth": 1,
+   "dur": 0.5,
+   "gain": 0.5
+  },
+  {
+   "type": "splash",
+   "word": "crash",
+   "nth": 2,
+   "dur": 0.5,
+   "gain": 0.5
+  },
+  {
+   "type": "splash",
+   "word": "crash",
+   "nth": 3,
+   "dur": 0.5,
+   "gain": 0.5
+  },
+  {
+   "type": "alert",
+   "line": "last",
+   "dur": 0.8,
+   "gain": 0.25
+  },
+  {
+   "type": "glitch",
+   "word": "her",
+   "nth": 0
+  },
+  {
+   "type": "heartbeat",
+   "line": "bro",
+   "dur": 2.2,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "total"
+  },
+  {
+   "type": "drone",
+   "line": "voice",
+   "dur": 2.0,
+   "gain": 0.25
+  },
+  {
+   "type": "ticks",
+   "line": "clock",
+   "dur": 2.0,
+   "gain": 0.3
+  },
+  {
+   "type": "levelup",
+   "word": "comes"
+  },
+  {
+   "type": "ding",
+   "word": "safe",
+   "freq": 1175,
+   "gain": 0.35
+  },
+  {
+   "type": "riser",
+   "line": "twist",
+   "dur": 2.0,
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "word": "lights",
+   "nth": 2
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "everyone's",
+   "nth": 0,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "double",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ]
+}

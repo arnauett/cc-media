@@ -1,0 +1,243 @@
+{
+ "episode": "d02p03",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Lily just walked into her fake boyfriend's family party. Thirty people. Matching sweaters.",
+   "gap": 0.15
+  },
+  {
+   "key": "deal",
+   "text": "She took Sam's deal. Now it's her turn to pretend.",
+   "gap": 0.2
+  },
+  {
+   "key": "intro",
+   "text": "Sam: Everyone, this is my girlfriend. Lilly. With two L's.",
+   "gap": 0.15
+  },
+  {
+   "key": "oneL",
+   "text": "It's one L.",
+   "gap": 0.2
+  },
+  {
+   "key": "meet",
+   "text": "Then his grandpa asks: So. How did you two meet?",
+   "gap": 0.15
+  },
+  {
+   "key": "answers",
+   "text": "At the same time, Sam says: the coffee shop. Lily says: the gym.",
+   "gap": 0.15
+  },
+  {
+   "key": "save",
+   "text": "Sam: She comes in after the gym. Every day.",
+   "gap": 0.25
+  },
+  {
+   "key": "mom",
+   "text": "Then his mom whispers: He's never brought anyone home. He's talked about the coffee shop girl for a whole year.",
+   "gap": 0.2
+  },
+  {
+   "key": "look",
+   "text": "Lily looks at Sam. Sam looks at the floor.",
+   "gap": 0.25
+  },
+  {
+   "key": "mistle",
+   "text": "Then his little sister points up. Mistletoe. Thirty people start chanting: Kiss! Kiss! Kiss!",
+   "gap": 0.15
+  },
+  {
+   "key": "call",
+   "text": "And Lily's phone rings. Video call. The family. Grandma wants to meet Ethan.",
+   "gap": 0.2
+  },
+  {
+   "key": "clock",
+   "text": "Christmas is in five days.",
+   "gap": 0.25
+  },
+  {
+   "key": "cta",
+   "text": "A: answer the call. B: kiss him first. Comment A or B, and follow for day four."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "scratch",
+   "word": "thirty",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "pop",
+   "word": "matching"
+  },
+  {
+   "type": "riser",
+   "line": "deal",
+   "dur": 1.0,
+   "gain": 0.25
+  },
+  {
+   "type": "coin",
+   "word": "turn",
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "line": "intro",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "lilly",
+   "freq": 1320
+  },
+  {
+   "type": "scratch",
+   "word": "two",
+   "gain": 0.45
+  },
+  {
+   "type": "thud",
+   "line": "oneL",
+   "frac": 0.0
+  },
+  {
+   "type": "whoosh",
+   "line": "meet",
+   "offset": -0.05
+  },
+  {
+   "type": "drone",
+   "line": "meet",
+   "dur": 1.4,
+   "gain": 0.2
+  },
+  {
+   "type": "pop",
+   "word": "coffee",
+   "nth": 0
+  },
+  {
+   "type": "pop",
+   "word": "gym",
+   "nth": 0
+  },
+  {
+   "type": "glitch",
+   "word": "gym",
+   "nth": 0
+  },
+  {
+   "type": "ding",
+   "word": "every",
+   "freq": 1175,
+   "nth": 1
+  },
+  {
+   "type": "whoosh",
+   "line": "mom",
+   "offset": -0.05
+  },
+  {
+   "type": "riser",
+   "word": "never",
+   "dur": 1.2,
+   "gain": 0.2
+  },
+  {
+   "type": "coin",
+   "word": "whole",
+   "gain": 0.45
+  },
+  {
+   "type": "heartbeat",
+   "line": "look",
+   "dur": 2.2,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "mistle",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "mistletoe",
+   "freq": 1568
+  },
+  {
+   "type": "thud",
+   "word": "kiss",
+   "nth": 0
+  },
+  {
+   "type": "thud",
+   "word": "kiss",
+   "nth": 1
+  },
+  {
+   "type": "thud",
+   "word": "kiss",
+   "nth": 2
+  },
+  {
+   "type": "alert",
+   "line": "call",
+   "dur": 1.4,
+   "gain": 0.3
+  },
+  {
+   "type": "scratch",
+   "word": "ethan",
+   "gain": 0.45
+  },
+  {
+   "type": "thud",
+   "line": "clock",
+   "frac": 0.0
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "answer",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "kiss",
+   "nth": 3,
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ]
+}

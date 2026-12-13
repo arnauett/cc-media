@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tDeal = S('deal'), tIntro = S('intro'), tOneL = S('oneL'), tMeet = S('meet'), tAnswers = S('answers'), tSave = S('save'), tMom = S('mom'), tLook = S('look'), tMistle = S('mistle'), tCall = S('call'), tClock = S('clock'), tCta = S('cta');
+const tThirty = WL('hook', 'thirty'), tMatching = WL('hook', 'matching'), tTurn = WL('deal', 'now'),
+  tThis = WL('intro', 'this'), tLilly = WL('intro', 'lilly'), tTwo = WL('intro', 'with'),
+  tSo = WL('meet', 'so'), tHow = WL('meet', 'how'), tCoffee = WL('answers', 'coffee'), tLilySays = WL('answers', 'lily'), tGym = WL('answers', 'gym'),
+  tEvery = WL('save', 'every'), tNever = WL('mom', "he's"), tTalked = WL('mom', "he's", 1), tWhole = WL('mom', 'whole'),
+  tSamLooks = WL('look', 'sam', 0), tPoints = WL('mistle', 'points'), tMistletoe = WL('mistle', 'mistletoe'), tChant = WL('mistle', 'thirty'),
+  tK1 = WL('mistle', 'kiss', 0), tK2 = WL('mistle', 'kiss', 1), tK3 = WL('mistle', 'kiss', 2), tRings = WL('call', 'rings'), tGran = WL('call', 'grandma'), tEthan = WL('call', 'ethan');
+// Lily: auburn hair, green sweater. Sam: barista body, here in a red Christmas sweater (no apron, no tag).
+const lily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#b8612a', top: '#2fae66' }, o));
+const SWEATER = { greasy: 0, headset: false, clean: 1, hoodie: '#c8283a' };
+const sam = (t, o = {}) => E.kevin(Object.assign({ expr: 'happy', x: 780, y: 1760, s: 0.72, flip: true, outfit: SWEATER }, o), t);
+const mom = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#2a1a12', top: '#c8283a', look: 'smile' }, o));
+const sis = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#e2b04a', top: '#ff7aa8', look: 'smile', hold: true }, o));
+const days = (n) => `<g filter="url(#sh)"><rect x="370" y="60" width="330" height="74" rx="37" fill="#d6283c" stroke="#fff" stroke-width="5"/><text x="535" y="112" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">XMAS IN ${n} DAYS</text></g>`;
+// Sam's family: rows of faces staring at Lily (cheer = chanting)
+const fam = (t, t0, cheer = false) => `<g transform="translate(0 -60)">${E.crowdStare(t, t0, { cheer })}</g>`;
+const pop = (t, t0, x, y, inner, d = 0.3) => t > t0 ? `<g transform="translate(${x} ${y}) scale(${E.back(E.cl((t - t0) / d))})">${inner}</g>` : '';
+const blush = (x, y) => `<ellipse cx="${x - 70}" cy="${y}" rx="34" ry="16" fill="#ff5a7a" opacity="0.55"/><ellipse cx="${x + 70}" cy="${y}" rx="34" ry="16" fill="#ff5a7a" opacity="0.55"/>`;
+const stamp = (t, t0) => t > t0 ? `<g transform="translate(540 1560) rotate(-10) scale(${1 + 1.5 * (1 - E.easeOut(E.cl((t - t0) / 0.25)))})" opacity="${E.cl((t - t0) / 0.15)}"><rect x="-330" y="-90" width="660" height="180" rx="20" fill="none" stroke="#3ee07a" stroke-width="16"/><text x="0" y="40" text-anchor="middle" font-family="Anton" font-size="120" fill="#3ee07a">DEAL</text></g>` : '';
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tThirty, tGym, tEthan],
+  shots: [
+    // 0 hook: Lily walks into Sam's family party, 30 people staring
+    { from: 0, to: tDeal, bg: 'livingXmas', cam: { zoom: [1.0, 1.06], cy: 1150 },
+      extra: (t) => fam(t, tThirty - 0.2) + sam(t, { expr: 'happy', x: 800, y: 1820, s: 0.7 }) + lily(330, 1880, 0.95, t, { look: 'awkward', sweat: t > tThirty }) },
+    // 1 she took the deal
+    { from: tDeal, to: tIntro, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 }, dim: 0.35,
+      extra: (t) => sam(t, { expr: 'smug', x: 560, y: 1800, s: 0.8, flip: false, outfit: { greasy: 0, headset: false, clean: 1, hoodie: '#2b2f3a' } }) + stamp(t, tDeal + 0.25) },
+    // 2 "this is my girlfriend. Lilly. With two L's."
+    { from: tIntro, to: tOneL, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1200 },
+      extra: (t) => fam(t, -10) + sam(t, { expr: 'happy', x: 780, y: 1820, s: 0.72 }) + lily(320, 1880, 0.95, t, { look: 'smile' }) + pop(t, tTwo - 0.05, 300, 1160, E.cup(0, 0, 0.8, 'LILLY', { rot: -8 })) },
+    // 3 "It's one L."
+    { from: tOneL, to: tMeet, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.35, 1.45], cy: 1150, cx: 420 },
+      extra: (t) => sam(t, { expr: 'shock', x: 860, y: 1820, s: 0.72 }) + lily(400, 1880, 0.95, t, { look: 'neutral' }) },
+    // 4 grandpa: so. how did you two meet?
+    { from: tMeet, to: tAnswers, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.25, 1.35], cy: 1150, cx: 540 },
+      extra: (t) => E.grandpa(540, 1900, 1.0, t, { top: '#1f7a46' }) + E.sweaterBand(540, 1440, 250) },
+    // 5 two answers at the same time
+    { from: tAnswers, to: tSave, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.05, 1.1], cy: 1200 },
+      extra: (t) => sam(t, { expr: t > tGym ? 'shock' : 'happy', x: 300, y: 1820, s: 0.72, flip: false }) + lily(780, 1880, 0.95, t, { look: t > tGym ? 'shock' : 'smile', sweat: t > tGym }) },
+    // 6 Sam saves it: she comes in after the gym. every day.
+    { from: tSave, to: tMom, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.3, 1.4], cy: 1150, cx: 560 },
+      extra: (t) => sam(t, { expr: 'smug', x: 560, y: 1800, s: 0.8, flip: false }) },
+    // 7 his mom whispers: never brought anyone home... a whole year
+    { from: tMom, to: tLook, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.1, 1.2], cy: 1200, cx: 540 },
+      extra: (t) => mom(330, 1880, 0.95, t, { look: t > tWhole ? 'shock' : 'smile' }) + lily(790, 1880, 0.95, t, { look: t > tWhole ? 'shock' : 'awkward', flip: true }) },
+    // 8 Lily looks at Sam. Sam looks at the floor.
+    { from: tLook, to: tMistle, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.1, 1.15], cy: 1200 },
+      extra: (t) => lily(300, 1880, 0.95, t, { look: 'neutral' }) + sam(t, { expr: t > tSamLooks ? 'sad' : 'happy', x: 780, y: 1820, s: 0.72 }) + (t > tSamLooks ? blush(780, 1340) : '') },
+    // 9 the little sister points up: mistletoe. 30 people chant KISS
+    { from: tMistle, to: tCall, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1150 },
+      extra: (t) => (t > tChant ? fam(t, tChant, true) : '') + (t > tMistletoe - 0.1 ? E.mistletoe(540, E.lerp(-200, 520, E.back(E.cl((t - tMistletoe + 0.1) / 0.35))), 1.0, t) : '') +
+        sam(t, { expr: t > tK1 ? 'shock' : 'happy', x: 760, y: 1820, s: 0.72 }) + lily(330, 1880, 0.95, t, { look: t > tK1 ? 'shock' : 'awkward', sweat: t > tK1 }) + (t < tChant ? sis(560, 1900, 0.55, t) : '') },
+    // 10 Lily's phone: video call from THE FAMILY
+    { from: tCall, to: tClock, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.55,
+      extra: (t) => E.callScreen(t, { title: 'THE FAMILY', sub: t > tGran - 0.1 ? 'Grandma: show us ETHAN!!' : '32 members', y: 1010, s: 0.92 }) },
+    // 11 Christmas in 5 days
+    { from: tClock, to: tCta, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => E.mistletoe(540, 520, 1.0, t) + sam(t, { expr: 'shock', x: 780, y: 1820, s: 0.72 }) + lily(320, 1880, 0.95, t, { look: 'shock', sweat: true }) },
+    // 12 choice: under the mistletoe, phone ringing
+    { from: tCta, to: T + 1, bg: 'livingXmas', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => E.mistletoe(540, 420, 0.9, t) + sam(t, { expr: 'sad', x: 780, y: 1980, s: 0.68 }) + blush(780, 1525) + lily(300, 2020, 0.88, t, { look: 'awkward', sweat: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 3/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => days(5) },
+    { type: 'bigTitle', from: 0.05, to: tThirty - 0.05, y: 330, size: 96, lines: ["HIS FAMILY'S", 'PARTY'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'bigTitle', from: tThirty - 0.05, to: tMatching - 0.05, y: 330, size: 120, lines: ['30 PEOPLE'], colors: ['#ffe14a'], rot: 3, glitch: true },
+    { type: 'bigTitle', from: tMatching - 0.05, to: tDeal - 0.05, y: 330, size: 100, lines: ['MATCHING', 'SWEATERS'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tDeal, to: tTurn - 0.05, y: 330, size: 100, lines: ['SHE TOOK', 'THE DEAL'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tTurn - 0.05, to: tIntro - 0.05, y: 330, size: 96, lines: ['HER TURN', 'TO PRETEND'], colors: ['#fff', '#ffe14a'], rot: -2 },
+    { type: 'bubble', from: tThis - 0.05, to: tOneL - 0.05, x: 540, y: 400, text: 'This is my girlfriend. LILLY.', tail: 'right' },
+    { type: 'sticker', from: tTwo - 0.05, to: tOneL - 0.05, x: 760, y: 640, text: "TWO L'S", size: 100, rot: 6, color: '#ffe14a' },
+    { type: 'bubble', from: tOneL, to: tMeet - 0.05, x: 540, y: 400, text: "It's one L.", tail: 'left' },
+    { type: 'bubble', from: tSo - 0.05, to: tAnswers - 0.05, x: 540, y: 380, text: 'So. How did you two meet?', tail: 'left' },
+    { type: 'bubble', from: tCoffee - 0.1, to: tSave - 0.05, x: 330, y: 380, text: 'The coffee shop!', tail: 'left' },
+    { type: 'sticker', from: tGym - 0.1, to: tSave - 0.05, x: 760, y: 700, text: 'THE GYM!', size: 120, rot: 6, color: '#ff2d55' },
+    { type: 'bubble', from: tSave, to: tMom - 0.05, x: 540, y: 400, text: 'She comes in after the gym. Every day.', tail: 'left' },
+    { type: 'sticker', from: tEvery - 0.05, to: tMom - 0.05, x: 540, y: 700, text: 'NICE SAVE', size: 100, rot: -5, color: '#3ee07a' },
+    { type: 'bubble', from: tNever - 0.05, to: tTalked - 0.05, x: 540, y: 400, text: "He's never brought anyone home.", tail: 'left' },
+    { type: 'bubble', from: tTalked - 0.05, to: tLook - 0.05, x: 540, y: 400, text: "He's talked about the coffee shop girl for a YEAR.", tail: 'left' },
+    { type: 'bigTitle', from: tWhole - 0.05, to: tLook - 0.05, y: 760, size: 130, lines: ['1 YEAR?!'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'sticker', from: tSamLooks - 0.05, to: tMistle - 0.05, x: 540, y: 360, text: '...', size: 160, rot: 0, color: '#fff' },
+    { type: 'bigTitle', from: tMistletoe - 0.05, to: tK1 - 0.05, y: 300, size: 110, lines: ['MISTLETOE'], colors: ['#3ee07a'], rot: -3 },
+    { type: 'sticker', from: tK1 - 0.05, to: tK2 - 0.05, x: 300, y: 300, text: 'KISS!', size: 130, rot: -8, color: '#ff2d55' },
+    { type: 'sticker', from: tK2 - 0.05, to: tK3 - 0.05, x: 780, y: 300, text: 'KISS!', size: 140, rot: 7, color: '#ff7aa8' },
+    { type: 'sticker', from: tK3 - 0.05, to: tCall - 0.05, x: 540, y: 300, text: 'KISS!!', size: 170, rot: -4, color: '#ffe14a' },
+    { type: 'sticker', from: tRings - 0.05, to: tGran - 0.05, x: 540, y: 220, text: 'RING RING', size: 100, rot: -4, color: '#fff' },
+    { type: 'sticker', from: tEthan - 0.05, to: tClock - 0.05, x: 540, y: 220, text: 'ETHAN?!', size: 120, rot: 4, color: '#ff2d55' },
+    { type: 'bigTitle', from: tClock, to: tCta - 0.05, y: 330, size: 105, lines: ['CHRISTMAS', 'IN 5 DAYS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Answer the call', b: 'Kiss him first', hiA: WL('cta', 'answer'), hiB: WL('cta', 'kiss'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 4', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tThirty, tMatching, tLilly, tOneL, tGym, tEvery, tWhole, tMistletoe, tK1, tK2, tK3, tEthan],
+  shakes: [{ t: tThirty, d: 0.3, a: 10 }, { t: tGym, d: 0.3, a: 10 }, { t: tWhole, d: 0.3, a: 10 }, { t: tK3, d: 0.3, a: 12 }, { t: tRings, d: 0.4, a: 12 }],
+  fx: [ (t) => E.flash(t, tMistletoe, '#fff'), (t) => E.fx.confetti(t, tChant, 30), (t) => E.heartRain(t, tK1, 14, { step: 0.08, y: 1700 }) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
