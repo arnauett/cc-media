@@ -1,0 +1,222 @@
+{
+ "episode": "d02p04",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Lily just kissed her fake boyfriend... live, on her family's video call.",
+   "gap": 0.15
+  },
+  {
+   "key": "vote",
+   "text": "You didn't vote... so she kissed him first.",
+   "gap": 0.2
+  },
+  {
+   "key": "kiss",
+   "text": "Mistletoe. Thirty people cheering. One quick kiss.",
+   "gap": 0.15
+  },
+  {
+   "key": "thumb",
+   "text": "But her thumb hit the green button.",
+   "gap": 0.2
+  },
+  {
+   "key": "screen",
+   "text": "On her screen: thirty two relatives. Watching. Grandma screams: Is that Ethan?!",
+   "gap": 0.2
+  },
+  {
+   "key": "who",
+   "text": "And Sam's mom, right behind her: Who's Ethan?",
+   "gap": 0.2
+  },
+  {
+   "key": "lie",
+   "text": "Lily, to both families at once: It's his middle name.",
+   "gap": 0.25
+  },
+  {
+   "key": "invite",
+   "text": "Grandma: Ethan, sweetie, come to our Christmas. Bring your family!",
+   "gap": 0.15
+  },
+  {
+   "key": "yes",
+   "text": "Sam's mom grabs the phone: We'd love to!",
+   "gap": 0.2
+  },
+  {
+   "key": "both",
+   "text": "Now both families are coming to the same Christmas dinner. Both think the other one is real.",
+   "gap": 0.25
+  },
+  {
+   "key": "aside",
+   "text": "Then Sam pulls her aside and whispers: That kiss. Was that fake too?",
+   "gap": 0.25
+  },
+  {
+   "key": "clock",
+   "text": "Christmas is in four days.",
+   "gap": 0.25
+  },
+  {
+   "key": "cta",
+   "text": "A: it was fake. B: it was real. Comment A or B, and follow for day five."
+  }
+ ],
+ "music": {
+  "style": "bounce",
+  "bpm": 112
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "scratch",
+   "word": "live",
+   "nth": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": "vote",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "kissed",
+   "nth": 1,
+   "freq": 1568
+  },
+  {
+   "type": "whoosh",
+   "line": "kiss",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "mistletoe",
+   "freq": 1568
+  },
+  {
+   "type": "pop",
+   "word": "kiss",
+   "nth": 2
+  },
+  {
+   "type": "scratch",
+   "word": "green",
+   "gain": 0.5
+  },
+  {
+   "type": "alert",
+   "line": "screen",
+   "dur": 0.8,
+   "gain": 0.25
+  },
+  {
+   "type": "glitch",
+   "word": "watching"
+  },
+  {
+   "type": "thud",
+   "word": "ethan",
+   "nth": 0
+  },
+  {
+   "type": "whoosh",
+   "line": "who",
+   "offset": -0.05
+  },
+  {
+   "type": "scratch",
+   "word": "who's",
+   "gain": 0.5
+  },
+  {
+   "type": "drone",
+   "line": "lie",
+   "dur": 1.2,
+   "gain": 0.2
+  },
+  {
+   "type": "pop",
+   "word": "middle"
+  },
+  {
+   "type": "whoosh",
+   "line": "invite",
+   "offset": -0.05
+  },
+  {
+   "type": "ding",
+   "word": "christmas",
+   "nth": 0,
+   "freq": 1320
+  },
+  {
+   "type": "coin",
+   "word": "love",
+   "gain": 0.45
+  },
+  {
+   "type": "riser",
+   "line": "both",
+   "dur": 1.2,
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "word": "same"
+  },
+  {
+   "type": "heartbeat",
+   "line": "aside",
+   "dur": 2.6,
+   "gain": 0.45
+  },
+  {
+   "type": "glitch",
+   "word": "fake",
+   "nth": 1
+  },
+  {
+   "type": "thud",
+   "line": "clock",
+   "frac": 0.0
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "fake",
+   "nth": 2,
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "real",
+   "freq": 1568,
+   "nth": 1
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ]
+}

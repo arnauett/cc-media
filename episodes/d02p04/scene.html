@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tKiss = S('kiss'), tThumb = S('thumb'), tScreen = S('screen'), tWho = S('who'), tLie = S('lie'), tInvite = S('invite'), tYes = S('yes'), tBoth = S('both'), tAside = S('aside'), tClock = S('clock'), tCta = S('cta');
+const tLive = WL('hook', 'live'), tSo = WL('vote', 'so'), tCheer = WL('kiss', 'thirty'), tOneKiss = WL('kiss', 'one'), tGreen = WL('thumb', 'green'),
+  tWatching = WL('screen', 'watching'), tGrandma = WL('screen', 'grandma'), tEthan = WL('screen', 'is'), tWhos = WL('who', "who's"), tMiddle = WL('lie', "it's"),
+  tBring = WL('invite', 'bring'), tLove = WL('yes', "we'd"), tSame = WL('both', 'same'), tBothThink = WL('both', 'both', 1), tWhisper = WL('aside', 'that'), tFake = WL('aside', 'was');
+const lily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#b8612a', top: '#2fae66' }, o));
+const SWEATER = { greasy: 0, headset: false, clean: 1, hoodie: '#c8283a' };
+const sam = (t, o = {}) => E.kevin(Object.assign({ expr: 'happy', x: 780, y: 1820, s: 0.72, flip: true, outfit: SWEATER }, o), t);
+const mom = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#2a1a12', top: '#c8283a', look: 'smile' }, o));
+const days = (n) => `<g filter="url(#sh)"><rect x="370" y="60" width="330" height="74" rx="37" fill="#d6283c" stroke="#fff" stroke-width="5"/><text x="535" y="112" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">XMAS IN ${n} DAYS</text></g>`;
+const fam = (t, t0, cheer = false) => `<g transform="translate(0 -60)">${E.crowdStare(t, t0, { cheer })}</g>`;
+const blush = (x, y) => `<ellipse cx="${x - 70}" cy="${y}" rx="34" ry="16" fill="#ff5a7a" opacity="0.55"/><ellipse cx="${x + 70}" cy="${y}" rx="34" ry="16" fill="#ff5a7a" opacity="0.55"/>`;
+const heart = (x, y, s, t) => `<g transform="translate(${x} ${y}) scale(${s * (1 + 0.06 * Math.sin(t * 9))})" filter="url(#sh)"><path d="M0 120 C-220 -20 -140 -200 0 -90 C140 -200 220 -20 0 120Z" fill="#ff2d55" stroke="#fff" stroke-width="12"/></g>`;
+// the kiss: Lily and Sam face to face, a big heart covers the faces (PG)
+const kiss = (t, o = {}) => lily(410, 1880, 0.95, t, { look: 'smile' }) + sam(t, { expr: 'happy', x: 690, y: 1820, s: 0.72, flip: true }) + heart(550, 1290, o.hs || 1.15, t);
+// grandma inside the video-call tile
+const granTile = (t, look = 'shock') => E.grandma(0, 560, 1.05, t, { look });
+const tiles = [{ hair: '#5a3a24', shirt: '#2fae66', bg: '#2a3550' }, { hair: '#222', shirt: '#7c4fb0', bg: '#3a2a50', long: true }, { hair: '#d4d4dc', shirt: '#1c6fe0', bg: '#203a30' }, { hair: '#8a5a3c', shirt: '#ffb36b', bg: '#502a2a', long: true }, { hair: '#3b2416', shirt: '#ff7aa8', bg: '#2a3550' }, { hair: '#e2b04a', shirt: '#3ee07a', bg: '#3a2a50', long: true }];
+const call = (t, o = {}) => E.videoCall(t, Object.assign({ title: 'THE FAMILY', main: granTile(t, o.look || 'shock'), tiles, sub: '32 people watching', y: 1080, s: 0.82 }, o));
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tLive, tGreen, tWhos, tFake],
+  shots: [
+    // 0 hook: the kiss + the family watching on the phone
+    { from: 0, to: tVote, bg: 'livingXmas', cam: { zoom: [1.0, 1.06], cy: 1200 },
+      extra: (t) => E.mistletoe(550, 560, 0.9, t) + kiss(t) + (t > tLive - 0.1 ? `<g transform="translate(860 1050) scale(${0.38 * E.back(E.cl((t - tLive + 0.1) / 0.3))}) translate(-540 -1080)">${call(t, { id: 'h0' })}</g>` : '') },
+    // 1 you didn't vote
+    { from: tVote, to: tKiss, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.1, 1.14], cy: 1200 }, dim: 0.45,
+      extra: (t) => E.mistletoe(550, 560, 0.9, t) + lily(410, 1880, 0.95, t, { look: 'awkward' }) + sam(t, { expr: 'sad', x: 690, y: 1820, s: 0.72 }) },
+    // 2 mistletoe, 30 people cheering, one quick kiss
+    { from: tKiss, to: tThumb, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => fam(t, tCheer, true) + E.mistletoe(550, 520, 0.9, t) + (t > tOneKiss ? kiss(t) : lily(380, 1880, 0.95, t, { look: 'awkward' }) + sam(t, { expr: 'happy', x: 740, y: 1820, s: 0.72 })) },
+    // 3 her thumb hit the green button
+    { from: tThumb, to: tScreen, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.03], cy: 1000 }, dim: 0.55,
+      extra: () => '' },
+    // 4 32 relatives watching, Grandma: is that Ethan?!
+    { from: tScreen, to: tWho, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.55,
+      extra: () => '' },
+    // 5 Sam's mom right behind her: who's Ethan?
+    { from: tWho, to: tLie, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.1, 1.18], cy: 1200, cx: 540 },
+      extra: (t) => mom(760, 1880, 0.95, t, { look: t > tWhos ? 'neutral' : 'smile', flip: true }) + lily(330, 1880, 0.95, t, { look: 'shock', sweat: t > tWhos, hold: true }) },
+    // 6 to both families at once: it's his middle name
+    { from: tLie, to: tInvite, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.25, 1.35], cy: 1200, cx: 540 },
+      extra: (t) => lily(540, 1880, 0.95, t, { look: 'awkward', sweat: true, hold: true }) },
+    // 7 Grandma: come to our Christmas, bring your family
+    { from: tInvite, to: tYes, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.55,
+      extra: () => '' },
+    // 8 Sam's mom grabs the phone: we'd love to!
+    { from: tYes, to: tBoth, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.1, 1.15], cy: 1200 },
+      extra: (t) => mom(520, 1880, 1.0, t, { look: 'smile', hold: true }) + lily(170, 1900, 0.8, t, { look: 'shock' }) + sam(t, { expr: 'shock', x: 900, y: 1840, s: 0.62 }) },
+    // 9 both families, same Christmas dinner
+    { from: tBoth, to: tAside, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1150 },
+      extra: (t) => E.grandma(230, 1880, 0.85, t, { look: 'smile' }) + E.grandpa(850, 1880, 0.85, t, { top: '#1f7a46', look: 'smile' }) + (t > tSame - 0.1 ? heart(540, 1500, 0.5, t) : '') },
+    // 10 Sam pulls her aside: that kiss... was that fake too?
+    { from: tAside, to: tClock, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.2, 1.3], cy: 1200, cx: 560 }, dim: 0.4,
+      extra: (t) => lily(330, 1880, 0.95, t, { look: t > tFake ? 'shock' : 'neutral' }) + sam(t, { expr: 'sad', x: 760, y: 1820, s: 0.72 }) + blush(760, 1340) },
+    // 11 Christmas in 4 days
+    { from: tClock, to: tCta, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => E.mistletoe(540, 520, 1.0, t) + sam(t, { expr: 'sad', x: 780, y: 1820, s: 0.72 }) + blush(780, 1340) + lily(320, 1880, 0.95, t, { look: 'shock', sweat: true }) },
+    // 12 choice
+    { from: tCta, to: T + 1, bg: 'livingXmas', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => E.mistletoe(540, 420, 0.9, t) + sam(t, { expr: 'sad', x: 780, y: 1980, s: 0.68 }) + blush(780, 1525) + lily(300, 2020, 0.88, t, { look: 'awkward', sweat: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 4/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => days(4) },
+    { type: 'bigTitle', from: 0.05, to: tLive - 0.05, y: 330, size: 110, lines: ['SHE KISSED', 'HIM...'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'bigTitle', from: tLive - 0.05, to: tVote - 0.05, y: 330, size: 100, lines: ['LIVE ON THE', 'FAMILY CALL'], colors: ['#ffe14a', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tSo - 0.05, y: 330, size: 100, lines: ["YOU DIDN'T", 'VOTE...'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tSo - 0.05, to: tKiss - 0.05, y: 330, size: 100, lines: ['SO SHE KISSED', 'HIM FIRST'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tKiss, to: tCheer - 0.05, y: 300, size: 110, lines: ['MISTLETOE'], colors: ['#3ee07a'], rot: -3 },
+    { type: 'sticker', from: tCheer - 0.05, to: tOneKiss - 0.05, x: 540, y: 300, text: '30 PEOPLE CHEERING', size: 80, rot: 3, color: '#ffe14a' },
+    { type: 'sticker', from: tOneKiss - 0.05, to: tThumb - 0.05, x: 540, y: 300, text: 'SMOOCH', size: 140, rot: -5, color: '#ff7aa8' },
+    { type: 'custom', from: tThumb, to: tScreen - 0.02, draw: (t) => E.callScreen(t, { title: 'THE FAMILY', sub: '32 members', y: 1060, s: 0.86 }) + (t > tGreen - 0.05 ? `<circle cx="${540 + 170 * 0.86}" cy="${1060 + 450 * 0.86}" r="${60 + 140 * E.cl((t - tGreen) / 0.4)}" fill="none" stroke="#3ee07a" stroke-width="16" opacity="${1 - E.cl((t - tGreen) / 0.4)}"/>` : '') },
+    { type: 'custom', from: tScreen, to: tWho - 0.02, draw: (t) => call(t, { look: t > tGrandma ? 'shock' : 'neutral' }) },
+    { type: 'custom', from: tInvite, to: tYes - 0.02, draw: (t) => call(t, { look: 'smile', id: 'v2' }) },
+    { type: 'bigTitle', from: tThumb, to: tScreen - 0.05, y: 250, size: 100, lines: ['HER THUMB HIT', 'THE GREEN BUTTON'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tScreen, to: tGrandma - 0.05, y: 250, size: 100, lines: ['32 RELATIVES', 'WATCHING'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'bubble', from: tGrandma - 0.05, to: tWho - 0.05, x: 540, y: 300, text: 'Is that ETHAN?!', tail: 'left' },
+    { type: 'bubble', from: tWhos - 0.1, to: tLie - 0.05, x: 600, y: 420, text: "Who's Ethan?", tail: 'right' },
+    { type: 'bigTitle', from: tWhos - 0.05, to: tLie - 0.05, y: 760, size: 120, lines: ['UH OH'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'sticker', from: tLie, to: tMiddle - 0.05, x: 540, y: 330, text: 'TO BOTH FAMILIES', size: 84, rot: -3, color: '#ffe14a' },
+    { type: 'bubble', from: tMiddle - 0.05, to: tInvite - 0.05, x: 540, y: 400, text: "It's his middle name.", tail: 'left' },
+    { type: 'sticker', from: tMiddle + 0.6, to: tInvite - 0.05, x: 760, y: 680, text: 'AGAIN?!', size: 110, rot: 7, color: '#ff2d55' },
+    { type: 'bubble', from: tInvite, to: tYes - 0.05, x: 540, y: 280, text: 'Ethan, come to our Christmas!', tail: 'left' },
+    { type: 'sticker', from: tBring - 0.05, to: tYes - 0.05, x: 540, y: 1760, text: 'BRING YOUR FAMILY!', size: 80, rot: -3, color: '#ffe14a' },
+    { type: 'bubble', from: tLove - 0.05, to: tBoth - 0.05, x: 540, y: 400, text: "We'd love to!", tail: 'left' },
+    { type: 'bigTitle', from: tBoth, to: tBothThink - 0.05, y: 330, size: 100, lines: ['2 FAMILIES', '1 CHRISTMAS DINNER'], colors: ['#fff', '#3ee07a'], rot: 0, stagger: 0.5 },
+    { type: 'bigTitle', from: tBothThink - 0.05, to: tAside - 0.05, y: 330, size: 100, lines: ['BOTH THINK', "IT'S REAL"], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bubble', from: tWhisper - 0.05, to: tClock - 0.05, x: 560, y: 400, text: 'That kiss... was that fake too?', tail: 'right' },
+    { type: 'bigTitle', from: tClock, to: tCta - 0.05, y: 330, size: 105, lines: ['CHRISTMAS', 'IN 4 DAYS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'choice', from: tCta, to: T + 5, a: 'It was fake', b: 'It was real', hiA: WL('cta', 'it'), hiB: WL('cta', 'it', 1), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 5', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tLive, tOneKiss, tGreen, tWatching, tEthan, tWhos, tMiddle, tLove, tSame, tFake],
+  shakes: [{ t: tLive, d: 0.3, a: 10 }, { t: tGreen, d: 0.3, a: 12 }, { t: tWhos, d: 0.3, a: 10 }, { t: tSame, d: 0.3, a: 10 }],
+  fx: [ (t) => t < tThumb ? E.heartRain(t, tOneKiss, 16, { step: 0.07, y: 1700 }) : '', (t) => E.fx.confetti(t, tCheer, 30), (t) => E.flash(t, tGreen, '#3ee07a'), (t) => E.fx.confetti(t, tLove, 30) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

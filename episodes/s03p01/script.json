@@ -1,0 +1,211 @@
+{
+ "episode": "s03p01",
+ "series": "S",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.12
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Imagine your doorbell rings at three AM... and the person outside has your face.",
+   "gap": 0.2
+  },
+  {
+   "key": "vote",
+   "text": "You didn't vote... so you get the creepier one. Your double.",
+   "gap": 0.25
+  },
+  {
+   "key": "ring",
+   "text": "Ding dong. Three twelve AM. Everyone is asleep.",
+   "gap": 0.2
+  },
+  {
+   "key": "cam",
+   "text": "You open the doorbell camera. Same face. Same hair. Same pajamas you're wearing right now.",
+   "gap": 0.25
+  },
+  {
+   "key": "wave",
+   "text": "It looks straight into the camera... and waves. Exactly the way you wave.",
+   "gap": 0.25
+  },
+  {
+   "key": "voice",
+   "text": "Then, through the door, in your voice: Hey. It's me. I forgot my key.",
+   "gap": 0.25
+  },
+  {
+   "key": "buzz",
+   "text": "Your phone buzzes. Mom: Who's at the door?",
+   "gap": 0.2
+  },
+  {
+   "key": "type",
+   "text": "You type: Me. Don't come down.",
+   "gap": 0.25
+  },
+  {
+   "key": "mom",
+   "text": "Mom: Then who is sleeping in your bed?",
+   "gap": 0.3
+  },
+  {
+   "key": "creak",
+   "text": "Upstairs... your bedroom door creaks open.",
+   "gap": 0.25
+  },
+  {
+   "key": "cta",
+   "text": "A: open the front door. B: go check your bed. Comment A or B, and follow for part two."
+  }
+ ],
+ "music": {
+  "style": "tension",
+  "bpm": 84
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "at": 0.0
+  },
+  {
+   "type": "ding",
+   "word": "doorbell",
+   "freq": 988
+  },
+  {
+   "type": "glitch",
+   "word": "face",
+   "nth": 0
+  },
+  {
+   "type": "thud",
+   "word": "face",
+   "nth": 0
+  },
+  {
+   "type": "whoosh",
+   "line": "vote",
+   "offset": -0.05
+  },
+  {
+   "type": "drone",
+   "line": "vote",
+   "dur": 1.6,
+   "gain": 0.2
+  },
+  {
+   "type": "ding",
+   "word": "ding",
+   "freq": 988
+  },
+  {
+   "type": "ding",
+   "word": "dong",
+   "freq": 784
+  },
+  {
+   "type": "whoosh",
+   "line": "cam",
+   "offset": -0.05
+  },
+  {
+   "type": "thud",
+   "word": "same",
+   "nth": 0
+  },
+  {
+   "type": "thud",
+   "word": "same",
+   "nth": 1
+  },
+  {
+   "type": "thud",
+   "word": "same",
+   "nth": 2
+  },
+  {
+   "type": "riser",
+   "line": "wave",
+   "dur": 1.4,
+   "gain": 0.25
+  },
+  {
+   "type": "glitch",
+   "word": "waves"
+  },
+  {
+   "type": "heartbeat",
+   "line": "voice",
+   "dur": 3.0,
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "word": "hey"
+  },
+  {
+   "type": "alert",
+   "line": "buzz",
+   "dur": 0.6,
+   "gain": 0.25
+  },
+  {
+   "type": "pop",
+   "word": "me",
+   "nth": 1
+  },
+  {
+   "type": "drone",
+   "line": "mom",
+   "dur": 2.0,
+   "gain": 0.25
+  },
+  {
+   "type": "scratch",
+   "word": "bed",
+   "nth": 0,
+   "gain": 0.5
+  },
+  {
+   "type": "glitch",
+   "word": "bed",
+   "nth": 0
+  },
+  {
+   "type": "riser",
+   "line": "creak",
+   "dur": 1.6,
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "word": "open",
+   "nth": 1
+  },
+  {
+   "type": "whoosh",
+   "line": "cta",
+   "offset": -0.08
+  },
+  {
+   "type": "ding",
+   "word": "front",
+   "freq": 1175
+  },
+  {
+   "type": "ding",
+   "word": "check",
+   "freq": 1568
+  },
+  {
+   "type": "coin",
+   "word": "follow",
+   "gain": 0.45
+  }
+ ]
+}

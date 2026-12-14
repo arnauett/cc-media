@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tVote = S('vote'), tRing = S('ring'), tCam = S('cam'), tWave = S('wave'), tVoice = S('voice'), tBuzz = S('buzz'), tType = S('type'), tMom = S('mom'), tCreak = S('creak'), tCta = S('cta');
+const tFace = WL('hook', 'face'), tSo = WL('vote', 'so'), tDouble = WL('vote', 'your'), tThree = WL('ring', 'three'), tAsleep = WL('ring', 'everyone'),
+  tSame1 = WL('cam', 'same', 0), tSame2 = WL('cam', 'same', 1), tSame3 = WL('cam', 'same', 2), tWaves = WL('wave', 'and'), tExactly = WL('wave', 'exactly'),
+  tHey = WL('voice', 'hey'), tKey = WL('voice', 'forgot'), tWhoAt = WL('buzz', 'mom'), tMe = WL('type', 'me'), tBed = WL('mom', 'then'), tOpen = WL('creak', 'creaks');
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const PJ = '#c0394f';
+// the double on the doorbell camera (tile coords, centered at 0,0); wave arm when wave > 0
+const dbl = (t, o = {}) => { const s = o.ds || 1.0, y = o.dy || 420;
+  const arm = o.wave ? `<g transform="translate(${80 * s} ${y - 470 * s}) rotate(${-150 + Math.sin(t * 8) * 22})"><rect x="-22" y="0" width="44" height="${230 * s}" rx="22" fill="${PJ}"/><circle cx="0" cy="${240 * s}" r="${30 * s}" fill="#f0c19a"/></g>` : '';
+  return arm + E.sleepwalker(0, y, s, t, { pj: PJ, open: !o.grin && !o.stare, grin: o.grin, stare: o.stare, hair: '#3b2416', ph: 1 }); };
+const cam = (t, o = {}) => E.doorCam(t, Object.assign({ inner: dbl(t, o), y: 1060, s: 0.84, clock: '03:12:' + String(7 + Math.floor(t) % 50).padStart(2, '0') + ' AM' }, o));
+const chat = (t, msgs) => E.bigPhone(t, { kind: 'chat', title: 'Mom', members: 'Active now', y: 1060, s: 0.84, msgs });
+const M1 = { from: 'Mom', text: "Who's at the door?", color: '#7c4fb0' };
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tFace, tDouble, tBed, tOpen],
+  shots: [
+    // 0 hook: doorbell camera, 3 AM, the person outside has your face (grinning)
+    { from: 0, to: tVote, bg: 'hallNight', cam: { zoom: [1.0, 1.05], cy: 1000 }, dim: 0.6,
+      extra: () => '' },
+    // 1 you didn't vote... your double
+    { from: tVote, to: tRing, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.1, 1.14], cy: 1000 }, dim: 0.7,
+      extra: () => '' },
+    // 2 ding dong, 3:12 AM, everyone is asleep (dark hallway, front door)
+    { from: tRing, to: tCam, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.08], cy: 1000 },
+      extra: (t) => E.knock(t, tRing, 540, 900) + E.knock(t, tRing + 0.45, 540, 900) },
+    // 3 the doorbell camera: same face, same hair, same pajamas
+    { from: tCam, to: tWave, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.03], cy: 1000 }, dim: 0.6,
+      extra: () => '' },
+    // 4 it looks into the camera and waves
+    { from: tWave, to: tVoice, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 1000 }, dim: 0.6,
+      extra: () => '' },
+    // 5 through the door, in your voice (feet shadow under the door)
+    { from: tVoice, to: tBuzz, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.15, 1.3], cy: 1050 },
+      extra: (t) => E.feetUnderDoor(t, E.cl((t - tVoice) / 0.6)) + E.knock(t, tHey, 540, 900) },
+    // 6 Mom texts
+    { from: tBuzz, to: tMom, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.6,
+      extra: () => '' },
+    // 7 Mom: then who is sleeping in your bed?
+    { from: tMom, to: tCreak, bg: 'hallNight', cam: { zoom: [1.0, 1.06], cy: 1000 }, dim: 0.6,
+      extra: () => '' },
+    // 8 upstairs, your bedroom: someone under your blanket
+    { from: tCreak, to: tCta, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.12], cy: 1150, cx: 540 },
+      extra: (t) => E.bedLump(t, { eye: t > tOpen + 0.3, dx: 380 }) + dark(0.35) },
+    // 9 choice
+    { from: tCta, to: T + 1, bg: 'bedroomNight', cam: { zoom: [1.0, 1.04], cy: 1150, cx: 540 }, dim: 0.25,
+      extra: (t) => E.bedLump(t, { eye: true, dx: 380 }) + dark(0.3) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 1' },
+    { type: 'custom', from: 0, to: tVote - 0.02, draw: (t) => cam(t, { grin: t > tFace - 0.1, id: 'c0' }) },
+    { type: 'custom', from: tDouble - 0.05, to: tRing - 0.02, draw: (t) => cam(t, { grin: true, id: 'c1', s: 0.6, y: 1150 }) },
+    { type: 'custom', from: tCam, to: tWave - 0.02, draw: (t) => cam(t, { id: 'c3' }) },
+    { type: 'custom', from: tWave, to: tVoice - 0.02, draw: (t) => cam(t, { id: 'c4', wave: t > tWaves, stare: t > tExactly - 0.1, ds: 1.15, dy: 560 }) },
+    { type: 'custom', from: tBuzz, to: tMom - 0.02, draw: (t) => chat(t, [Object.assign({ at: tWhoAt }, M1), { me: true, text: "Me. Don't come down.", at: tMe - 0.05 }]) },
+    { type: 'custom', from: tMom, to: tCreak - 0.02, draw: (t) => chat(t, [Object.assign({ at: -1 }, M1), { me: true, text: "Me. Don't come down.", at: -1 }, { from: 'Mom', text: 'Then who is sleeping in your bed?', at: tBed - 0.05, color: '#7c4fb0' }]) },
+    { type: 'bigTitle', from: 0.05, to: tFace - 0.05, y: 250, size: 110, lines: ['3 AM', 'DOORBELL'], colors: ['#fff', '#ffe14a'], rot: 0 },
+    { type: 'bigTitle', from: tFace - 0.05, to: tVote - 0.05, y: 250, size: 110, lines: ['IT HAS', 'YOUR FACE'], colors: ['#fff', '#ff2d55'], rot: -2, glitch: true },
+    { type: 'bigTitle', from: tVote, to: tSo - 0.05, y: 330, size: 100, lines: ["YOU DIDN'T", 'VOTE...'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tSo - 0.05, to: tRing - 0.05, y: 330, size: 110, lines: ['YOUR', 'DOUBLE'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'sticker', from: tRing, to: tThree - 0.05, x: 540, y: 380, text: 'DING DONG', size: 130, rot: -4, color: '#ffe14a' },
+    { type: 'bigTitle', from: tThree - 0.05, to: tAsleep - 0.05, y: 330, size: 150, lines: ['3:12 AM'], colors: ['#ff2d55'], rot: 0 },
+    { type: 'bigTitle', from: tAsleep - 0.05, to: tCam - 0.05, y: 330, size: 95, lines: ['EVERYONE', 'IS ASLEEP'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'sticker', from: tSame1 - 0.05, to: tSame2 - 0.05, x: 540, y: 230, text: 'SAME FACE', size: 100, rot: -4, color: '#fff' },
+    { type: 'sticker', from: tSame2 - 0.05, to: tSame3 - 0.05, x: 540, y: 230, text: 'SAME HAIR', size: 100, rot: 4, color: '#ffe14a' },
+    { type: 'sticker', from: tSame3 - 0.05, to: tWave - 0.05, x: 540, y: 230, text: 'SAME PAJAMAS', size: 100, rot: -3, color: '#ff2d55' },
+    { type: 'bigTitle', from: tWaves - 0.05, to: tExactly - 0.05, y: 250, size: 120, lines: ['IT WAVES'], colors: ['#ffe14a'], rot: -3 },
+    { type: 'bigTitle', from: tExactly - 0.05, to: tVoice - 0.05, y: 250, size: 95, lines: ['EXACTLY', 'LIKE YOU'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tVoice, to: tHey - 0.05, y: 300, size: 100, lines: ['IN YOUR', 'VOICE'], colors: ['#fff', '#ff2d55'], rot: 0 },
+    { type: 'bubble', from: tHey - 0.05, to: tKey - 0.05, x: 540, y: 380, text: "Hey. It's me.", tail: 'left' },
+    { type: 'bubble', from: tKey - 0.05, to: tBuzz - 0.05, x: 540, y: 380, text: 'I forgot my key.', tail: 'left' },
+    { type: 'sticker', from: tBuzz, to: tWhoAt - 0.05, x: 540, y: 250, text: '*BZZT*', size: 110, rot: -4, color: '#fff' },
+    { type: 'bigTitle', from: tBed + 0.4, to: tCreak - 0.05, y: 230, size: 100, lines: ["WHO'S IN", 'YOUR BED?'], colors: ['#fff', '#ff2d55'], rot: -2, glitch: true },
+    { type: 'bigTitle', from: tCreak, to: tOpen - 0.05, y: 300, size: 110, lines: ['UPSTAIRS...'], colors: ['#8fa3d9'], rot: 0 },
+    { type: 'sticker', from: tOpen - 0.05, to: tCta - 0.05, x: 540, y: 560, text: '*CREAK*', size: 130, rot: -5, color: '#fff' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Open the door', b: 'Check your bed', hiA: WL('cta', 'open'), hiB: WL('cta', 'go'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 2', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tFace, tDouble, tThree, tSame1, tSame2, tSame3, tWaves, tHey, tMe, tBed, tOpen],
+  shakes: [{ t: tFace, d: 0.3, a: 12 }, { t: tRing, d: 0.4, a: 12 }, { t: tHey, d: 0.3, a: 10 }, { t: tBed, d: 0.4, a: 12 }, { t: tOpen, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tFace, '#ff2d55'), (t) => E.flash(t, tRing, '#fff'), (t) => E.flash(t, tBed, '#ff2d55') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
