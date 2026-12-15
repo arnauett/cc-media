@@ -1276,7 +1276,10 @@
    "detail": "Next-story vote. YouTube post FAILED (daily posting limit). Buffer metrics: IG 0 comments, TikTok 0 comments. ZERO votes -> B (more dramatic): Your double."
   },
   "d02p04": {
-   "youtube": "unread (Buffer metrics stale: 0 comments at last refresh; vidIQ 0 credits until 27 Dec)",
+   "youtube": {
+    "A": 0,
+    "B": 3
+   },
    "instagram": {
     "A": 0,
     "B": 0
@@ -1285,12 +1288,16 @@
     "A": 0,
     "B": 0
    },
-   "counted_at": "2026-12-15T05:50:00+01:00",
-   "top_comments": [],
-   "detail": "05:10 vote-count had not written it. Buffer metrics 15 Dec ~01:00Z: IG 0 comments, TikTok 0 comments; YouTube 0 comments at 19:14 (stale). No readable votes -> A (more dramatic: she says it was fake, Sam is hurt). Video makes no vote claim."
+   "counted_at": "2026-12-15T16:40:00+01:00",
+   "top_comments": [
+    "B they look cute",
+    "beebee bee bee"
+   ],
+   "detail": "05:10 vote-count had not written it. Buffer metrics 15 Dec ~01:00Z: IG 0 comments, TikTok 0 comments; YouTube 0 comments at 19:14 (stale). No readable votes -> A (more dramatic: she says it was fake, Sam is hurt). Video makes no vote claim.",
+   "late_count": "05:10 vote-count fired late (15:29Z, after production). YouTube Studio: 3 comments, all B (1 per user). IG reel: 0 comments. Production had already picked A ('it was fake') for d02p05 without these votes: the real chat vote was B 3-0."
   },
   "s03p01": {
-   "youtube": "unread (Buffer metrics stale: 0 comments at last refresh; vidIQ 0 credits until 27 Dec)",
+   "youtube": "unread: Studio list shows 1 comment but none visible in Studio comments (even without the unanswered filter); possibly held for review",
    "instagram": {
     "A": 0,
     "B": 0
@@ -1299,9 +1306,10 @@
     "A": 0,
     "B": 0
    },
-   "counted_at": "2026-12-15T05:50:00+01:00",
+   "counted_at": "2026-12-15T16:40:00+01:00",
    "top_comments": [],
-   "detail": "05:10 vote-count had not written it. Buffer metrics: IG 0 comments, TikTok 0 comments; YouTube 0 at 22:04 (stale). No readable votes -> B (creepier: check your bed). Video makes no vote claim."
+   "detail": "05:10 vote-count had not written it. Buffer metrics: IG 0 comments, TikTok 0 comments; YouTube 0 at 22:04 (stale). No readable votes -> B (creepier: check your bed). Video makes no vote claim.",
+   "late_count": "05:10 vote-count fired late (15:29Z). IG reel: 0 comments. YouTube: 1 comment counted but not readable."
   }
  },
  "concept": "v5 two interactive series (see bible Concept v5). Chad archived 1 Dec after Day 3.",
