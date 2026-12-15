@@ -338,6 +338,12 @@
      "choice": {
       "A": "Tell Sam truth",
       "B": "Confess to all"
+     },
+     "buffer_posts": {
+      "youtube": "6b20c66f54d6a426ba9ca6aa",
+      "instagram": "6b20c68176fbc494e99f7650",
+      "tiktok": "6b20c68254d6a426ba9cac73",
+      "dueAt": "2026-12-15T19:00:00+01:00"
      }
     }
    ]
@@ -546,6 +552,12 @@
      "choice": {
       "A": "Hide in closet",
       "B": "Prove it to Mom"
+     },
+     "buffer_posts": {
+      "youtube": "NOT SCHEDULED: Buffer refused ('maximum number of posts YouTube allows in a day (1)')",
+      "instagram": "6b20c683116c75075ce23ec9",
+      "tiktok": "6b20c684116c75075ce23ed2",
+      "dueAt": "2026-12-15T23:00:00+01:00"
      }
     }
    ],
@@ -1397,7 +1409,7 @@
   },
   {
    "date": "2026-12-15",
-   "note": "Built d02p05 + s03p02. 05:10 vote task had not written d02p04/s03p01; vidIQ 0 credits (reset 27 Dec); Buffer metrics: IG/TikTok 0 comments, YouTube metrics stale -> no readable votes, videos make no vote claim. All 6 posts of 14 Dec were sent (no veto). No add_repo tool; repo already cloned."
+   "note": "Built d02p05 + s03p02. 05:10 vote task had not written d02p04/s03p01; vidIQ 0 credits (reset 27 Dec); Buffer metrics: IG/TikTok 0 comments, YouTube metrics stale -> no readable votes, videos make no vote claim. All 6 posts of 14 Dec were sent (no veto). No add_repo tool; repo already cloned. NEW LIMIT: Buffer now refuses a 2nd YouTube post per day ('maximum number of posts YouTube allows in a day (1)'). D got the YouTube slot (scheduled first); s03p02 is IG + TikTok only. Not scheduled for tomorrow (runbook: never schedule days ahead). Future runs: only 1 YouTube Short per day unless Arnau decides otherwise."
   }
  ]
 }
