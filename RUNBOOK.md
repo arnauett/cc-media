@@ -43,7 +43,8 @@ Read story/bible.md "Concept v6" first.
 ## 3. Upload
 - git add mp4 + folder (script.json, scene.html, timeline.json) + `git add -f <folder>/voice.wav` + lib/ + story/state.json;
   commit as "Chat Chooses Bot <thecommentsdecide@gmail.com>"; `git -c push.negotiate=true push origin HEAD`.
-- URL https://raw.githubusercontent.com/arnauett/cc-media/main/episodes/<folder>.mp4 (curl -sI must give 200).
+- URL: use the commit-pinned form https://raw.githubusercontent.com/arnauett/cc-media/<full commit sha>/episodes/<folder>.mp4
+  (the /main/ URL can stay cached as 404 for minutes after a push). curl -sI must give 200 before scheduling.
 
 ## 4. Buffer (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 / 23:00 +01:00)
 - Attach video by URL: assets [{video:{url, metadata:{thumbnailOffset}}}]. thumbnailOffset = ms of the cover frame (~1200).

@@ -734,7 +734,13 @@
      "rule": 1,
      "folder": "r001",
      "date": "2026-12-15",
-     "summary": "Rule #1: your height depends on how confident you are. Brad at the gym 11 ft, Mom asking for the manager 9 ft, me asking for extra ketchup knee height; I said hi to Emma and grew to 8 ft; she said 'Sorry... who are you?' and I shrank to 2 inches; now I live in a shoe. Loops into the hook."
+     "summary": "Rule #1: your height depends on how confident you are. Brad at the gym 11 ft, Mom asking for the manager 9 ft, me asking for extra ketchup knee height; I said hi to Emma and grew to 8 ft; she said 'Sorry... who are you?' and I shrank to 2 inches; now I live in a shoe. Loops into the hook.",
+     "buffer_posts": {
+      "instagram": "6b2188e3775bf43bef02c703",
+      "tiktok": "6b2188e4f3e0f254b8fa7fb6",
+      "youtube": "none (daily YouTube slot used by d02p05)",
+      "dueAt": "2026-12-15T21:00:00+01:00"
+     }
     }
    ],
    "town_cast": {
