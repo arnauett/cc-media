@@ -781,6 +781,12 @@
      "choice": {
       "A": "Tell her truth",
       "B": "Close laptop"
+     },
+     "buffer_posts": {
+      "youtube": "6b21c312fd8f7c921cd3c24b",
+      "instagram": "6b21c3127c4af8f7e6aab3d2",
+      "tiktok": "6b21c313807eb274112ce528",
+      "dueAt": "2026-12-16T19:00:00+01:00"
      }
     }
    ]
