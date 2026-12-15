@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+// THE TOAST · Part 1. No narrator: the characters speak.
+const E = ENGINE, S = E.lineStart, LE = E.lineEnd;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tE1 = S('e1'), tG1 = S('g1'), tR1 = S('r1'), tG2 = S('g2'), tPerfect = WL('j0', 'perfect'), tM1 = S('m1'), tE2 = S('e2'), tC1 = S('c1'), tR2 = S('r2'), tE3 = S('e3'), tEnd = LE('e3');
+const tMsg2 = tM1 - 0.55, tKnew = WL('e3', 'you'), tPromised = WL('r2', 'you');
+const M = (spk, t) => E.mouth(spk, t);
+const emily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#6b3e22', top: '#ffffff', dress: '#ffffff', veil: true, mouth: M('emily', t) }, o));
+const jess = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#2a1a12', top: '#7fb08a', dress: '#7fb08a', mouth: M('jess', t) }, o));
+const chloe = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#e2b04a', top: '#b79ad8', dress: '#b79ad8', mouth: M('chloe', t) }, o));
+const mom = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#8a6a5a', top: '#2f5fa0', dress: '#2f5fa0', short: true, mouth: M('mom', t) }, o));
+const ryan = (t, o = {}) => E.suit(Object.assign({ expr: 'shock', x: 720, y: 1860, s: 0.62, flip: true, flower: true, sweat: true, mouth: M('ryan', t) }, o), t);
+const MSG1 = { from: 'Chloe', text: 'last night can never happen again. delete my number.', at: tPerfect };
+const MSG2 = { from: 'Chloe', text: "and stop saying you'll tell her.", at: tMsg2 };
+const screen = (t) => E.screenMsgs(t, [MSG1, MSG2]);
+const names = { emily: ['EMILY (BRIDE)', '#c2185b'], ryan: ['RYAN (GROOM)', '#23263a'], jess: ['JESS (ME)', '#2e7d4f'], chloe: ['CHLOE (BRIDESMAID)', '#7b5bb0'], mom: ['MOM', '#2f5fa0'], guest: ['GUEST', '#555'], guest2: ['GUEST', '#555'] };
+const mic = (x, y) => `<g transform="translate(${x} ${y}) rotate(-20)"><rect x="-12" y="0" width="24" height="110" rx="10" fill="#222"/><circle cx="0" cy="-10" r="30" fill="#555"/></g>`;
+window.EP = {
+  day: 0, dynamic: true, punchEvery: 3,
+  glitches: [tKnew],
+  shots: [
+    // 0 the toast: Jess raises her glass; the slideshow behind the head table... and a message pops up
+    { from: 0, to: tE1, bg: 'weddingHall', cam: { zoom: [1.0, 1.04], cy: 960 },
+      extra: (t) => screen(t) + emily(420, 1930, 0.82, t, { look: t > tPerfect + 0.6 ? 'shock' : 'smile' }) + ryan(t, { x: 720, y: 1900, s: 0.56, expr: t > tPerfect + 0.4 ? 'shock' : 'happy', sweat: t > tPerfect + 0.4 }) + jess(140, 1960, 0.85, t, { look: t > tPerfect + 0.6 ? 'shock' : 'smile', hold: true }) + mic(140 + 205, 1960 - 450) },
+    // 1 Emily: why is Chloe texting you?
+    { from: tE1, to: tG1, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.3, 1.38], cy: 1260, cx: 460 },
+      extra: (t) => screen(t) + emily(380, 1900, 0.95, t, { look: 'neutral' }) + ryan(t, { x: 800, y: 1880, s: 0.62 }) },
+    // 2 the guests turn
+    { from: tG1, to: tR1, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 }, dim: 0.25,
+      extra: (t) => screen(t) + `<g transform="translate(0 260)">${E.crowdStare(t, tG1)}</g>` },
+    // 3 Ryan: it's not what it looks like
+    { from: tR1, to: tG2, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.25, 1.32], cy: 1250, cx: 620 },
+      extra: (t) => screen(t) + emily(300, 1900, 0.95, t, { look: 'neutral' }) + ryan(t, { x: 720, y: 1860, s: 0.68 }) },
+    // 4 a guest spots Chloe typing under the table
+    { from: tG2, to: tMsg2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.2, 1.3], cy: 1300, cx: 600 },
+      extra: (t) => screen(t) + chloe(600, 1900, 0.95, t, { look: 'awkward', hold: true, sweat: true }) + `<g transform="translate(${600 + 230 * 0.95} ${1900 - 440 * 0.95}) rotate(-10)"><rect x="-38" y="-70" width="76" height="130" rx="12" fill="#111"/><rect x="-30" y="-60" width="60" height="105" rx="6" fill="#9fe0ff"/></g><ellipse cx="${600 + 230 * 0.95}" cy="${1900 - 470 * 0.95}" rx="170" ry="140" fill="#9fe0ff" opacity="${0.18 + 0.06 * Math.sin(t * 9)}"/>` },
+    // 3 a second message pops on the big screen; Mom reads it out loud
+    { from: tMsg2, to: tE2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.2, 1.28], cy: 520, cx: 540 },
+      extra: (t) => screen(t) },
+    // 4 Emily: tell me what, Ryan?
+    { from: tE2, to: tC1, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.35, 1.45], cy: 1300, cx: 420 },
+      extra: (t) => screen(t) + emily(380, 1900, 0.95, t, { look: 'neutral', tears: true }) + ryan(t, { x: 820, y: 1880, s: 0.62, expr: 'sad' }) },
+    // 5 Chloe stands up at table 1
+    { from: tC1, to: tR2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.2, 1.28], cy: 1300, cx: 560 },
+      extra: (t) => screen(t) + chloe(560, 1880, 0.95, t, { look: 'awkward', tears: true }) + mom(150, 1950, 0.8, t, { look: 'shock' }) },
+    // 6 Ryan leans to Jess (who holds the mic): close it. you promised.
+    { from: tR2, to: tE3, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.3, 1.38], cy: 1280, cx: 540 },
+      extra: (t) => screen(t) + jess(360, 1900, 0.95, t, { look: 'shock', hold: true, sweat: true }) + ryan(t, { x: 760, y: 1870, s: 0.66, expr: 'sad' }) },
+    // 7 Emily turns to Jess: you knew?
+    { from: tE3, to: tEnd + 0.2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.3, 1.55], cy: 1250, cx: 540 },
+      extra: (t) => screen(t) + emily(540, 1900, 1.0, t, { look: t > tKnew + 0.4 ? 'shock' : 'neutral', tears: true }) },
+    // 8 choice: Jess between Emily and Ryan
+    { from: tEnd + 0.2, to: T + 1, bg: 'weddingHall', cam: { zoom: [1.1, 1.12], cy: 1250 }, dim: 0.35,
+      extra: (t) => screen(t) + emily(220, 1950, 0.85, t, { look: 'shock', tears: true }) + jess(540, 1950, 0.85, t, { look: 'awkward', hold: true, sweat: true }) + ryan(t, { x: 860, y: 1900, s: 0.55, expr: 'sad' }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 1' },
+    { type: 'bigTitle', from: 0.02, to: tPerfect - 0.05, y: 850, size: 92, lines: ["MY SISTER'S WEDDING", "I'M GIVING THE TOAST"], colors: ['#fff', '#ffd23f'], rot: -2 },
+    { type: 'bigTitle', from: tPerfect + 0.3, to: tE1 - 0.05, y: 850, size: 96, lines: ['200 GUESTS', 'JUST SAW THIS'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tG1 + 0.1, to: tR1 - 0.05, y: 330, size: 100, lines: ['THE BRIDESMAID'], colors: ['#ffd23f'], rot: 2 },
+    { type: 'bigTitle', from: tG2 + 0.6, to: tMsg2 - 0.05, y: 330, size: 100, lines: ['RIGHT NOW'], colors: ['#ff2d55'], rot: -2 },
+    { type: 'custom', from: 0, to: tEnd + 0.15, draw: (t) => E.speaker(t, names, 1560) },
+    { type: 'bigTitle', from: tPromised - 0.05, to: tE3 - 0.05, y: 330, size: 110, lines: ['"YOU PROMISED"'], colors: ['#ff2d55'], rot: -3 },
+    { type: 'choice', from: tEnd + 0.25, to: T + 5, a: 'Tell her truth', b: 'Close laptop', hiA: tEnd + 0.4, hiB: tEnd + 0.9, cta: tEnd + 1.2, feature: false, follow: 'PART 2', followAt: tEnd + 1.6 },
+  ],
+  punches: [tKnew],
+  shakes: [{ t: tPerfect, d: 0.3, a: 10 }, { t: tMsg2 + 0.1, d: 0.3, a: 10 }, { t: tKnew, d: 0.4, a: 12 }],
+  fx: [ (t) => E.flash(t, tPerfect, '#fff'), (t) => E.flash(t, tMsg2, '#fff'), (t) => E.flash(t, tKnew + 0.2, '#ff2d55') ],
+  captions: { y: 1700, maxWords: 3, hideAfter: tEnd + 0.2 },
+};
+window.render(0);
+</script>
+</body></html>

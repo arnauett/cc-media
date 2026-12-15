@@ -1,0 +1,185 @@
+{
+ "episode": "w01p01",
+ "series": "W",
+ "voices": {
+  "emily": "af_heart",
+  "ryan": "am_fenrir",
+  "jess": "af_bella",
+  "chloe": "af_sarah",
+  "mom": "af_kore",
+  "guest": "af_nicole",
+  "guest2": "am_echo"
+ },
+ "speeds": {
+  "emily": 1.05,
+  "ryan": 1.12,
+  "jess": 1.08,
+  "chloe": 1.08,
+  "mom": 1.1,
+  "guest": 1.15,
+  "guest2": 1.12
+ },
+ "lines": [
+  {
+   "key": "j0",
+   "speaker": "jess",
+   "text": "To Emily and Ryan, the perfect couple! Let's look at some memories!",
+   "gap": 0.45
+  },
+  {
+   "key": "e1",
+   "speaker": "emily",
+   "text": "Ryan... why is Chloe texting you?",
+   "gap": 0.3
+  },
+  {
+   "key": "g1",
+   "speaker": "guest",
+   "text": "Chloe? The bridesmaid?",
+   "gap": 0.25
+  },
+  {
+   "key": "r1",
+   "speaker": "ryan",
+   "text": "It's not what it looks like! It's about the surprise!",
+   "gap": 0.3
+  },
+  {
+   "key": "g2",
+   "speaker": "guest2",
+   "text": "Wait... she's texting him right now!",
+   "gap": 0.8
+  },
+  {
+   "key": "m1",
+   "speaker": "mom",
+   "text": "Stop saying you'll tell her?!",
+   "gap": 0.3
+  },
+  {
+   "key": "e2",
+   "speaker": "emily",
+   "text": "Tell me what, Ryan?",
+   "gap": 0.3
+  },
+  {
+   "key": "c1",
+   "speaker": "chloe",
+   "text": "Emily... I'm so sorry.",
+   "gap": 0.4
+  },
+  {
+   "key": "r2",
+   "speaker": "ryan",
+   "text": "Jess. Close it. You promised.",
+   "gap": 0.35,
+   "gain": 0.75
+  },
+  {
+   "key": "e3",
+   "speaker": "emily",
+   "text": "Jess... you knew?",
+   "gap": 1.3
+  }
+ ],
+ "music": {
+  "style": "none"
+ },
+ "sfx": [
+  {
+   "type": "murmur",
+   "at": 0.0,
+   "dur": 3.0,
+   "gain": 0.3
+  },
+  {
+   "type": "clink",
+   "at": 0.05,
+   "gain": 0.6
+  },
+  {
+   "type": "clink",
+   "at": 0.35,
+   "gain": 0.5
+  },
+  {
+   "type": "notify",
+   "word": "perfect",
+   "gain": 0.8
+  },
+  {
+   "type": "gasp",
+   "line": "j0",
+   "frac": 1.0,
+   "gain": 0.6
+  },
+  {
+   "type": "sting",
+   "line": "e1",
+   "offset": -0.1,
+   "dur": 2.0,
+   "root": 55
+  },
+  {
+   "type": "pad",
+   "line": "g1",
+   "dur": 3.6,
+   "root": 110,
+   "gain": 0.4
+  },
+  {
+   "type": "murmur",
+   "line": "g1",
+   "dur": 2.0,
+   "gain": 0.3
+  },
+  {
+   "type": "heartbeat",
+   "line": "g2",
+   "dur": 2.0,
+   "gain": 0.5
+  },
+  {
+   "type": "notify",
+   "line": "m1",
+   "offset": -0.6,
+   "gain": 0.8
+  },
+  {
+   "type": "gasp",
+   "line": "m1",
+   "frac": 1.0,
+   "gain": 0.6
+  },
+  {
+   "type": "pad",
+   "line": "e2",
+   "dur": 4.0,
+   "root": 98,
+   "gain": 0.45
+  },
+  {
+   "type": "heartbeat",
+   "line": "r2",
+   "dur": 2.4,
+   "gain": 0.6
+  },
+  {
+   "type": "sting",
+   "word": "knew",
+   "dur": 2.6,
+   "root": 49
+  },
+  {
+   "type": "hush",
+   "word": "knew",
+   "gain": 0.7
+  },
+  {
+   "type": "whoosh",
+   "line": "e3",
+   "frac": 1.0,
+   "offset": 0.25
+  }
+ ]
+}

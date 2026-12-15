@@ -748,7 +748,42 @@
     "Mom": "blocky purple cardigan, long brown hair",
     "Emma": "blocky pink shirt, long auburn hair",
     "me": "blocky green shirt, brown hair"
-   }
+   },
+   "status": "REJECTED by Arnau 15 Dec 2026 (r001 deleted from Buffer before publishing). Do not continue."
+  },
+  "W": {
+   "name": "The Toast",
+   "family": "drama / betrayal, characters speak (no narrator)",
+   "prefix": "w01",
+   "part_total": 7,
+   "last_part": 1,
+   "post_time": "19:00",
+   "last_choice": {
+    "A": "Tell her truth",
+    "B": "Close laptop"
+   },
+   "cast": {
+    "jess": "af_bella",
+    "emily": "af_heart",
+    "ryan": "am_fenrir",
+    "chloe": "af_sarah",
+    "mom": "af_kore",
+    "guest": "af_nicole",
+    "guest2": "am_echo"
+   },
+   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'",
+   "history": [
+    {
+     "part": 1,
+     "folder": "w01p01",
+     "date": "2026-12-16",
+     "summary": "Jess's toast at her sister Emily's wedding: Chloe's text pops on the big screen from Ryan's laptop ('last night can never happen again. delete my number.'); 200 guests see it; Chloe texts again live from table 1 ('and stop saying you'll tell her'); Chloe: 'Emily... I'm so sorry.'; Ryan to Jess: 'Close it. You promised.'; Emily: 'Jess... you knew?'",
+     "choice": {
+      "A": "Tell her truth",
+      "B": "Close laptop"
+     }
+    }
+   ]
   }
  },
  "last_episode": 3,
@@ -1349,7 +1384,7 @@
    "late_count": "05:10 vote-count fired late (15:29Z). IG reel: 0 comments. YouTube: 1 comment counted but not readable."
   }
  },
- "concept": "v6 Rules of the Town (from 16 Dec 2026); v5 D/S stopped",
+ "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",
  "aura_story": -200,
  "level": 1,
  "hp": 2,
@@ -1459,6 +1494,10 @@
   {
    "date": "2026-12-15",
    "note": "Arnau (live): dislikes the v5 format, asked for an original viral one and let Claude decide. Chose v6 'Rules of the Town' (bible Concept v6, RUNBOOK rewritten). D and S stopped after d02p05/s03p02 (still published 15 Dec). Pilot r001 built. From 16 Dec: 2 rules/day, 19:00 (YT+IG+TikTok) and 23:00 (IG+TikTok)."
+  },
+  {
+   "date": "2026-12-15",
+   "note": "Arnau rejected Rules of the Town and a ball-battle prototype; wants hooking stories, no narrator, drama/betrayal, keep A/B votes, no repeated background music. Built w01p01 'The Toast' part 1 (dialogue, 6 voices, sfx-only soundtrack: new build.py sfx sting/pad/murmur/gasp/clink/hush). Scheduled for 16 Dec 19:00 on all 3 channels; the 05:31 run on 16 Dec must NOT build (gate: today's post exists)."
   }
  ]
 }

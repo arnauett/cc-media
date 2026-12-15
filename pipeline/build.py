@@ -212,6 +212,29 @@ def make_audio(ep, script, tl):
         return out * 0.9
     def notify():
         return np.concatenate([np.sin(2 * np.pi * 1320 * tt(0.08)) * 0.3, np.sin(2 * np.pi * 1760 * tt(0.18)) * 0.3 * np.exp(-tt(0.18) * 12)])
+    # --- drama kit (2026-12-15): stings instead of a music loop ---
+    def lp(x, k=40): return np.convolve(x, np.ones(k) / k, "same")
+    def sting(d=2.2, root=55.0, minor=True):  # orchestral "dun-dun" hit: low brass/strings chord + boom
+        t = tt(d); env = np.minimum(1, t / 0.02) * np.exp(-t * 1.6)
+        ch = [1, 1.5, 2, (2.378 if minor else 2.52), 3, 4]
+        s = sum(np.sign(np.sin(2 * np.pi * root * r * t + i)) * (0.5 if r < 2 else 0.3) for i, r in enumerate(ch))
+        s = lp(s, 18) + np.sin(2 * np.pi * (60 * np.exp(-t * 3) + 30) * t) * np.exp(-t * 4) * 1.5
+        return s * env * 0.35
+    def pad(d=4.0, root=110.0):  # low string pad, slow swell, minor
+        t = tt(d); env = np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 0.8)
+        s = sum(np.sin(2 * np.pi * root * r * t + 0.3 * np.sin(2 * np.pi * 5 * t)) * a for r, a in ((1, 0.5), (1.189, 0.35), (1.498, 0.35), (2, 0.2), (0.5, 0.4)))
+        return s * env * 0.25
+    def murmur(d=3.0):  # crowd ambience
+        t = tt(d); n = lp(rng.standard_normal(len(t)), 25) - lp(rng.standard_normal(len(t)), 120)
+        am = 0.6 + 0.4 * np.sin(2 * np.pi * 2.3 * t) * np.sin(2 * np.pi * 0.7 * t)
+        return n * am * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.4) * 1.2
+    def gasp():  # crowd gasp: noise swell that stops
+        t = tt(0.7); n = lp(rng.standard_normal(len(t)), 6) - lp(rng.standard_normal(len(t)), 60)
+        return n * np.minimum(1, t / 0.12) * np.exp(-np.maximum(0, t - 0.2) * 9) * 1.4
+    def clink():  # glass
+        t = tt(0.6); return sum(np.sin(2 * np.pi * f * t) for f in (2637, 3520, 4186)) * np.exp(-t * 9) * 0.25
+    def hush():  # sub drop + silence feel
+        t = tt(1.2); return np.sin(2 * np.pi * (80 * np.exp(-t * 2) + 25) * t) * np.exp(-t * 2.5) * 0.9
     def shutter():
         n = rng.standard_normal(int(0.06 * SR)) * np.exp(-tt(0.06) * 60); return np.concatenate([n, np.zeros(int(0.05 * SR)), n * 0.8]) * 0.6
     def drone(d=3.0):
@@ -220,7 +243,9 @@ def make_audio(ep, script, tl):
            "glitch": lambda e: glitch(e.get("dur", 0.4)), "coin": lambda e: coin(), "levelup": lambda e: levelup(), "error": lambda e: error(), "ticks": lambda e: ticks(e.get("dur", 2.0)),
            "pop": lambda e: pop(e.get("freq", 500)), "whoosh": lambda e: whoosh(e.get("dur", 0.45)), "ding": lambda e: ding(e.get("freq", 1320)),
            "thud": lambda e: thud(), "buzz": lambda e: buzz(), "cash": lambda e: cash(), "splash": lambda e: splash(e.get("dur", 1.2)),
-           "boing": lambda e: scream(), "riser": lambda e: riser(e.get("dur", 1.0)), "scratch": lambda e: record()}
+           "boing": lambda e: scream(), "riser": lambda e: riser(e.get("dur", 1.0)), "scratch": lambda e: record(),
+           "sting": lambda e: sting(e.get("dur", 2.2), e.get("root", 55.0), e.get("minor", True)), "pad": lambda e: pad(e.get("dur", 4.0), e.get("root", 110.0)),
+           "murmur": lambda e: murmur(e.get("dur", 3.0)), "gasp": lambda e: gasp(), "clink": lambda e: clink(), "hush": lambda e: hush()}
     for e in script.get("sfx", []):
         if "at" in e: t = e["at"]
         elif "word" in e:

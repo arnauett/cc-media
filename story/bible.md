@@ -1,6 +1,32 @@
 # Chat Chooses: series bible
 
-## Concept v6 = CURRENT (from 16 Dec 2026): "RULES OF THE TOWN". OVERRIDES everything below (v5 D/S series are stopped).
+## Concept v7 = CURRENT (from 16 Dec 2026): "DIALOGUE DRAMA". OVERRIDES everything below (v6 and v5 are stopped).
+Arnau (15 Dec, live) rejected Rules of the Town (r001) and a ball-battle prototype (b001): he wants STORIES that hook people,
+in parts, with the chat voting A/B. What he disliked in the old stories: the narrator telling everything. Genre he chose:
+drama / betrayal / secrets (the micro-drama boom on Shorts and Reels). He also hates the same background music every time.
+## Episode rules v7
+1. NO NARRATOR. Characters speak with their own voices (Kokoro, one fixed voice per character, see state.json series.W.cast).
+2. 20-35 s per part, one part per day. Frame 0 = the most shocking image of the part + 2-line title on screen.
+3. The voted action happens in the first 3 s (on-screen vote card, no voice). Then 3-5 escalating beats of dialogue, each
+   changing something on screen. End on ONE character's cliffhanger line. Choice card 2.5 s, no voice.
+4. Every part must make sense alone: the first lines and on-screen text make the situation obvious without the previous part.
+5. Sound design per scene from stings/pads/crowd/heartbeat (pipeline/build.py sfx), no music loop. Speaker chips on screen.
+6. PG-13: betrayal, lies, kisses, slaps-off-screen OK; nothing sexual, no violence on screen, no real people or brands.
+7. Stories: 7 parts each. Part 7 = ending + vote between two premises for the next story (both drama/betrayal).
+## Story w01 "THE TOAST" (start 16 Dec 2026)
+Cast: JESS (me, maid of honor, dark hair, sage-green dress, af_bella), EMILY (her older sister, the bride, brown hair,
+white dress + veil, af_heart), RYAN (the groom, navy suit, am_fenrir), CHLOE (bridesmaid, Emily's best friend, blonde,
+lilac dress, af_sarah), MOM (short gray-brown hair, blue dress, af_kore), guests (af_nicole, am_echo).
+Hidden truth (reveal slowly): last night at 2 AM Jess saw Ryan leaving Chloe's hotel room; Ryan swore "nothing happened,
+I'll tell Emily myself after the wedding" and made Jess promise to stay quiet until then. Jess said yes to protect the day.
+Later twists available (pick by votes): Chloe's side of the story is different; Ryan's best man knows more; Mom knew
+something about Ryan before; the wedding is not legally done yet (they haven't signed the license).
+Part 1 (w01p01): Jess's toast, the slideshow runs from Ryan's laptop and Chloe's text pops on the big screen
+("last night can never happen again. delete my number."), 200 guests see it; Chloe texts again live from table 1
+("and stop saying you'll tell her"); Chloe says sorry; Ryan whispers "Jess. Close it. You promised."; Emily: "Jess... you knew?"
+Choice: A Tell her truth / B Close laptop.
+
+## Concept v6 = OLD (rejected 15 Dec 2026) (from 16 Dec 2026): "RULES OF THE TOWN". OVERRIDES everything below (v5 D/S series are stopped).
 Arnau (15 Dec): "no me acaba de gustar el formato... quiero que tengamos nuestro propio formato original". He let Claude decide.
 WHY (Buffer data 28 Nov-14 Dec): almost every video stuck at 120-270 views (the platforms' first test batch, never pushed);
 average watch 4-16 s on 35-53 s videos; 1 share in total; almost no comments, so A/B voting never worked. Best outliers:
