@@ -1,3 +1,8 @@
+# >>> HOLD (15 Dec 2026, 19:45): Arnau rejected "Rules of the Town" (r001 deleted from Buffer before publishing).
+# A new concept is being prototyped with him live. UNTIL THIS BLOCK IS REMOVED: build nothing, schedule nothing.
+# Just check Buffer for today's scheduled posts and send Arnau one short Spanish message:
+# "Hoy no hay vídeo programado: estamos cerrando el formato nuevo." Then stop.
+
 # Daily run: Chat Chooses — CONCEPT v6 "RULES OF THE TOWN" (from 16 Dec 2026; read fully before doing anything)
 
 Arnau (15 Dec): "no me gusta el formato, quiero nuestro propio formato original". Series D and S (v5) are STOPPED:
