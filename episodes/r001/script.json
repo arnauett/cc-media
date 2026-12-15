@@ -1,0 +1,39 @@
+{
+ "episode": "r001",
+ "series": "R",
+ "voices": {"narrator": "am_michael"},
+ "speeds": {"narrator": 1.15},
+ "lines": [
+  {"key": "hook", "text": "Your height depends on how confident you are.", "gap": 0.25},
+  {"key": "brad", "text": "Brad, at the gym? Eleven feet.", "gap": 0.2},
+  {"key": "mom", "text": "My mom, asking for the manager? Nine feet.", "gap": 0.2},
+  {"key": "me", "text": "Me, asking for extra ketchup? Knee height.", "gap": 0.3},
+  {"key": "turn", "text": "But today I said hi to Emma. Six feet. Seven. Eight!", "gap": 0.25},
+  {"key": "twist", "text": "She said: Sorry... who are you?", "gap": 0.2},
+  {"key": "shrink", "text": "Two inches.", "gap": 0.35},
+  {"key": "end", "text": "So now I live in a shoe. Because in this town...", "gap": 0.05}
+ ],
+ "music": {"style": "bounce", "bpm": 116},
+ "sfx": [
+  {"type": "whoosh", "at": 0.0},
+  {"type": "riser", "line": "hook", "dur": 1.2, "gain": 0.2},
+  {"type": "whoosh", "line": "brad", "offset": -0.05},
+  {"type": "riser", "word": "eleven", "dur": 0.8, "gain": 0.3},
+  {"type": "thud", "word": "feet", "nth": 0},
+  {"type": "whoosh", "line": "mom", "offset": -0.05},
+  {"type": "riser", "word": "nine", "dur": 0.7, "gain": 0.3},
+  {"type": "thud", "word": "feet", "nth": 1},
+  {"type": "whoosh", "line": "me", "offset": -0.05},
+  {"type": "scratch", "word": "knee", "gain": 0.45},
+  {"type": "whoosh", "line": "turn", "offset": -0.05},
+  {"type": "pop", "word": "six"},
+  {"type": "pop", "word": "seven"},
+  {"type": "coin", "word": "eight", "gain": 0.45},
+  {"type": "drone", "line": "twist", "dur": 1.6, "gain": 0.25},
+  {"type": "scratch", "word": "who", "gain": 0.5},
+  {"type": "glitch", "line": "shrink"},
+  {"type": "thud", "word": "inches"},
+  {"type": "whoosh", "line": "end", "offset": -0.05},
+  {"type": "pop", "word": "shoe"}
+ ]
+}

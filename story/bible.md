@@ -1,6 +1,29 @@
 # Chat Chooses: series bible
 
-## Concept v5 = CURRENT (from 2 Dec 2026). Arnau: "la historia es aburrida y casi no se entiende". OVERRIDES everything below.
+## Concept v6 = CURRENT (from 16 Dec 2026): "RULES OF THE TOWN". OVERRIDES everything below (v5 D/S series are stopped).
+Arnau (15 Dec): "no me acaba de gustar el formato... quiero que tengamos nuestro propio formato original". He let Claude decide.
+WHY (Buffer data 28 Nov-14 Dec): almost every video stuck at 120-270 views (the platforms' first test batch, never pushed);
+average watch 4-16 s on 35-53 s videos; 1 share in total; almost no comments, so A/B voting never worked. Best outliers:
+d01p02 (1,448 IG views, embarrassing message to the class chat) and the pilot t01p01 "In This Town" (911 IG views, 19 s
+avg watch, one absurd town rule). Market (articles, Dec 2026): 15-25 s standalone loops complete and replay best;
+talking objects are huge but saturated and need paid AI video.
+PREMISE: a made-up American town where every video shows ONE absurd rule that makes something invisible visible
+(confidence = height, lies = lights going out, mood = weather above your head...). Numbered as a collection: RULE #1, #2...
+NARRATOR: one recurring nameless teen ("me"), first person, deadpan, always the loser of his own rule. Narrator voice am_michael 1.15.
+Recurring townspeople (blocky style, reuse them): Brad (orange tank top, blond, smug, the overconfident gym guy), Mom
+(purple cardigan, long brown hair), Emma (pink shirt, long auburn hair, the crush), Mr. Hill (gray neighbor). Add more slowly.
+INTERACTION (keeps the "Chat Chooses" name): the chat chooses the NEXT RULES. Caption asks "What rule should this town get
+next?"; real suggestions get made and credited on screen ("RULE #12 by @user"), only when the comment is real.
+## Episode rules v6
+1. 18-25 s, 55-75 words. Hook = the rule, said in the first 2 s, with the cover title ['IN THIS TOWN', '<rule in 2-4 words>'].
+2. Three escalating gags, a new place/character each (2-3 s each), each with an on-screen number/label.
+3. Turn: the narrator tries to use the rule. Twist: it backfires on him. Button: one short visual punchline.
+4. Last line ends "...because in this town..." and the last shot mirrors the first one -> seamless loop. No CTA speech,
+   no A/B buttons, no "part 2". Everything said that matters is also on screen. PG, never mean about real groups.
+5. Each episode stands alone: someone who never saw the account must get it in 2 s.
+Reference: episodes/r001 (Rule #1, height = confidence).
+
+## Concept v5 = OLD (stopped 15 Dec 2026) (from 2 Dec 2026). Arnau: "la historia es aburrida y casi no se entiende". OVERRIDES everything below.
 MARKET ANALYSIS (1 Dec, vidIQ outliers on TikTok/IG/YT, last 30 days): the interactive animated "you decide" format is
 booming (300K-4M views per video on small accounts). Two winning families:
  1. "Fix his life before X" with an emotional, concrete deadline: ex marrying best friend (1.4M), high school

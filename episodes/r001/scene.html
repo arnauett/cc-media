@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+// RULES OF THE TOWN · Rule #1: your height depends on how confident you are.
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tBrad = S('brad'), tMom = S('mom'), tMe = S('me'), tTurn = S('turn'), tTwist = S('twist'), tShrink = S('shrink'), tEnd = S('end');
+const tConf = WL('hook', 'confident'), tEleven = WL('brad', 'eleven'), tManager = WL('mom', 'manager'), tNine = WL('mom', 'nine'), tKetchup = WL('me', 'extra'), tKnee = WL('me', 'knee'),
+  tHi = WL('turn', 'hi'), tSix = WL('turn', 'six'), tSeven = WL('turn', 'seven'), tEight = WL('turn', 'eight'), tWho = WL('twist', 'sorry'), tInches = WL('shrink', 'two'), tShoe = WL('end', 'shoe'), tBecause = WL('end', 'because');
+const G = 1480, FT = 100;                       // ground line and pixels per foot
+const sc = (ft) => ft * FT / 760;               // E.blocky is ~760 units tall
+const ease = (k) => k * k * (3 - 2 * k);
+// height keyframes [[t, ft], ...] -> current ft
+const hAt = (t, keys) => { let h = keys[0][1]; for (let i = 1; i < keys.length; i++) { const [t1, f1] = keys[i], t0 = keys[i - 1][0], f0 = keys[i - 1][1]; if (t >= t1) h = f1; else if (t > t0) { h = f0 + (f1 - f0) * ease(E.cl((t - t0) / (t1 - t0))); break; } else break; } return h; };
+const grow = (t, at, f0, f1, d = 0.45) => f0 + (f1 - f0) * ease(E.cl((t - at) / d));
+const ME = { shirt: '#3ee07a', pants: '#2b3550', hair: '#3a2a1e' };
+const BRAD = { shirt: '#ff7a3a', pants: '#222', hair: '#e2b04a', face: 'smug' };
+const MOM = { shirt: '#a56aa5', pants: '#3a2f55', hair: '#5a3a24', long: true, face: 'smug' };
+const EMMA = { shirt: '#ff7aa8', pants: '#5a2f5a', hair: '#b8612a', long: true };
+const who = (x, ft, t, o) => E.blocky(x, G, sc(ft), t, o);
+const tag = (x, ft, label, o = {}) => E.heightTag(x, Math.max(330, G - ft * FT - 120), label, o);
+const ftLabel = (f) => f >= 1 ? `${Math.round(f)} FT` : `${Math.max(1, Math.round(f * 12))} IN`;
+const tape = (t) => E.tape(t, { g: G, ft: FT });
+// the street with Brad and a big sneaker: first and last frame look the same (loop)
+const street = (t, meFt, o = {}) => who(800, 11, t, BRAD) + E.sneaker(330, G, 0.62) + (o.inShoe ? E.blocky(250, G - 120, sc(meFt), t, Object.assign({ face: 'sad' }, ME)) : who(470, meFt, t, Object.assign({ face: 'sad', sweat: true }, ME)));
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tConf, tWho, tInches],
+  shots: [
+    // 0 hook: giant Brad, tiny me
+    { from: 0, to: tBrad, bg: 'street', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => street(t, 1.5) },
+    // 1 Brad at the gym: eleven feet
+    { from: tBrad, to: tMom, bg: 'gym', trans: 'whip', cam: { zoom: [1.0, 1.03], cy: 1000 },
+      extra: (t) => who(560, grow(t, tEleven - 0.1, 6, 11, 0.6), t, Object.assign({ wave: true }, BRAD)) },
+    // 2 Mom asking for the manager: nine feet
+    { from: tMom, to: tMe, bg: 'coffeeShop', trans: 'zoom', cam: { zoom: [1.0, 1.03], cy: 1000 },
+      extra: (t) => who(560, grow(t, tNine - 0.1, 5.5, 9, 0.5), t, MOM) },
+    // 3 me asking for extra ketchup: knee height
+    { from: tMe, to: tTurn, bg: 'cafeteria', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 },
+      extra: (t) => who(540, grow(t, tKnee - 0.15, 5.5, 1.5, 0.4), t, Object.assign({ face: t > tKnee ? 'sad' : 'smile', sweat: t > tKnee }, ME)) },
+    // 4 I said hi to Emma: six, seven, eight feet
+    { from: tTurn, to: tTwist, bg: 'schoolHall', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 },
+      extra: (t) => who(780, 5.5, t, Object.assign({ face: 'smile', flip: true }, EMMA)) + who(320, hAt(t, [[tSix - 0.1, 1.5], [tSix + 0.3, 6], [tSeven + 0.3, 7], [tEight + 0.3, 8]]), t, Object.assign({ face: 'happy' }, ME)) },
+    // 5 she said: sorry... who are you?
+    { from: tTwist, to: tShrink, bg: 'schoolHall', trans: 'whip', cam: { zoom: [1.1, 1.15], cy: 1100, cx: 560 },
+      extra: (t) => who(780, 5.5, t, Object.assign({ face: 'smile', flip: true }, EMMA)) + who(320, grow(t, tWho + 0.3, 8, 6, 0.8), t, Object.assign({ face: 'shock' }, ME)) },
+    // 6 two inches
+    { from: tShrink, to: tEnd, bg: 'schoolHall', cam: { zoom: [1.0, 1.0], cy: 1000 },
+      extra: (t) => who(780, 5.5, t, Object.assign({ face: 'smile', flip: true }, EMMA)) + who(320, grow(t, tShrink - 0.05, 6, 0.17, 0.35), t, Object.assign({ face: 'shock' }, ME)) + (t > tInches + 0.1 ? E.pointer(320, G - 40, 'ME', t) : '') },
+    // 7 so now I live in a shoe. because in this town... (same street as the hook)
+    { from: tEnd, to: T + 1, bg: 'street', trans: 'whip', cam: { zoom: [1.0, 1.04], cy: 1000 },
+      extra: (t) => street(t, 0.25, { inShoe: true }) + E.pointer(250, G - 170, 'ME', t) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'RULE #1' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => tape(t) },
+    { type: 'bigTitle', from: 0.02, to: tBrad - 0.05, y: 250, size: 92, lines: ['IN THIS TOWN', 'HEIGHT = CONFIDENCE'], colors: ['#fff', '#ffd23f'], rot: -2 },
+    { type: 'custom', from: 0, to: tBrad - 0.02, draw: (t) => E.heightTag(330, 760, '11 FT') + E.heightTag(330, 1180, '1 FT', { rot: 4 }) },
+    { type: 'custom', from: tEleven - 0.05, to: tMom - 0.02, draw: (t) => E.heightTag(860, 1000, ftLabel(grow(t, tEleven - 0.1, 6, 11, 0.6))) },
+    { type: 'bubble', from: tManager - 0.2, to: tMe - 0.05, x: 560, y: 420, text: 'MANAGER. NOW.', tail: 'left' },
+    { type: 'custom', from: tNine - 0.05, to: tMe - 0.02, draw: (t) => tag(820, 7, ftLabel(grow(t, tNine - 0.1, 5.5, 9, 0.5))) },
+    { type: 'bubble', from: tKetchup - 0.1, to: tKnee + 0.4, x: 540, y: 520, text: 'um... extra ketchup?', tail: 'left' },
+    { type: 'custom', from: tKnee - 0.05, to: tTurn - 0.02, draw: (t) => tag(660, 4, 'KNEE HEIGHT', { color: '#ff2d55', stroke: '#ff2d55' }) },
+    { type: 'bubble', from: tHi - 0.15, to: tSix - 0.05, x: 420, y: 700, text: 'hi Emma.', tail: 'left' },
+    { type: 'custom', from: tSix - 0.05, to: tTwist - 0.02, draw: (t) => tag(560, 3, ftLabel(hAt(t, [[tSix - 0.1, 1.5], [tSix + 0.3, 6], [tSeven + 0.3, 7], [tEight + 0.3, 8]])), { color: '#3ee07a', stroke: '#3ee07a' }) },
+    { type: 'bubble', from: tWho - 0.1, to: tShrink - 0.05, x: 680, y: 640, text: 'Sorry... who are you?', tail: 'right' },
+    { type: 'custom', from: tShrink, to: tEnd - 0.02, draw: (t) => tag(560, 6, ftLabel(grow(t, tShrink - 0.05, 6, 0.17, 0.35)), { color: '#ff2d55', stroke: '#ff2d55' }) },
+    { type: 'bigTitle', from: tShoe - 0.2, to: tBecause - 0.05, y: 300, size: 100, lines: ['I LIVE', 'IN A SHOE'], colors: ['#fff', '#3fa2ff'], rot: 2 },
+    { type: 'bigTitle', from: tBecause - 0.05, to: T + 5, y: 250, size: 92, lines: ['IN THIS TOWN', '...'], colors: ['#fff', '#ffd23f'], rot: -2 },
+  ],
+  punches: [tConf, tEleven, tNine, tKnee, tSix, tSeven, tEight, tWho, tInches, tShoe],
+  shakes: [{ t: tEleven + 0.4, d: 0.3, a: 12 }, { t: tNine + 0.3, d: 0.3, a: 10 }, { t: tEight + 0.3, d: 0.3, a: 10 }, { t: tInches, d: 0.3, a: 12 }],
+  fx: [ (t) => E.fx.confetti(t, tEight + 0.2, 26), (t) => E.flash(t, tWho + 0.3, '#ff2d55') ],
+  captions: { y: 1700, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
