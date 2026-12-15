@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tSkip = S('skip'), tPull = S('pull'), tEyes = S('eyes'), tRule = S('rule'), tDoor = S('door'), tMom = S('mom'), tType = S('type'), tSame = S('same'), tEmpty = S('empty'), tSteps = S('steps'), tCta = S('cta');
+const tYourself = WL('hook', 'yourself'), tGo = WL('skip', 'you', 1), tPullW = WL('pull', 'pull'), tYou = WL('pull', "it's"), tFace = WL('pull', 'same', 0), tPj = WL('pull', 'same', 1), tAsleep = WL('pull', 'asleep'),
+  tOpen = WL('eyes', 'open'), tSmile = WL('eyes', 'smiles'), tAt = WL('rule', 'at'), tOnly = WL('rule', 'only'), tClick = WL('door', 'clicks'),
+  tLet = WL('mom', 'i'), tCold = WL('mom', 'why'), tNotMe = WL('type', 'mom'), tSays = WL('same', 'it'), tIsEmpty = WL('empty', "it's"),
+  tProve = WL('steps', 'then'), tProveW = WL('steps', 'prove');
+const PJ = '#c0394f', HAIR = '#3b2416';
+const dark = (k) => `<rect x="-400" y="-400" width="1880" height="2720" fill="#000" opacity="${k}"/>`;
+const ease = (k) => k * k * (3 - 2 * k);
+// the double in your bed (seen from above). pull 0..1, face options
+const bed = (t, pull, who, o = {}) => E.bedTop(t, Object.assign({ pull, who: who ? Object.assign({ pj: PJ, hair: HAIR }, who) : null }, o));
+const hands = (t, pull, k = 1) => E.povGrab(t, 540, 470 + 400 * pull + 20, k, { sleeve: PJ, spread: 220 });
+const chat = (t, msgs) => E.bigPhone(t, { kind: 'chat', title: 'Mom', members: 'Active now', y: 1060, s: 0.84, msgs });
+const MC = '#7c4fb0';
+const M = {
+  let: { from: 'Mom', text: 'I let you in.', color: MC },
+  cold: { from: 'Mom', text: 'Why are your hands so cold?', color: MC },
+  notme: { me: true, text: "Mom. That's not me." },
+  same: { from: 'Mom', text: 'It says the same thing about you.', color: MC },
+};
+// light from the front door opening (hallNight door: x 400..680, y 640..1400)
+const doorOpen = (t, k) => `<polygon points="680,640 ${680 - 240 * k},700 ${680 - 240 * k},1340 680,1400" fill="#1a1208"/><rect x="${680 - 240 * k}" y="640" width="${240 * k}" height="760" fill="#ffe7a0" opacity="${0.0}"/>`
+  + `<polygon points="400,640 ${400 + 280 * (1 - k * 0.15)},640 ${400 + 280 * (1 - k * 0.15)},1400 400,1400" fill="#2b2016" opacity="0"/>`;
+const twoFeet = (t, k) => E.feetUnderDoor(t, k) + `<g transform="translate(-170 0)">${E.feetUnderDoor(t, k)}</g>`;
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tYourself, tOpen, tSays, tIsEmpty],
+  shots: [
+    // 0 hook: your hands pull the blanket back... it's you
+    { from: 0, to: tSkip, bg: 'bedroomNight', cam: { zoom: [1.0, 1.06], cy: 900 },
+      extra: (t) => { const p = ease(E.cl((t - 0.2) / Math.max(0.5, tYourself - 0.4))); return bed(t, p, { grin: t > tYourself + 0.4 }) + hands(t, p, 1 - E.cl((t - tYourself) / 0.5)); } },
+    // 1 you ignore the door, you go check your bed (lump under the blanket)
+    { from: tSkip, to: tPull, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.1], cy: 1150, cx: 540 },
+      extra: (t) => E.bedLump(t, { dx: 380, eye: false }) + dark(0.35) },
+    // 2 you pull the blanket: same face, same pajamas, asleep
+    { from: tPull, to: tEyes, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.0, 1.04], cy: 900 },
+      extra: (t) => { const p = ease(E.cl((t - tPullW) / 0.7)); return bed(t, p, {}) + hands(t, p, 1 - E.cl((t - tYou) / 0.5)); } },
+    // 3 its eyes open... and it smiles your smile
+    { from: tEyes, to: tRule, bg: 'bedroomNight', trans: 'zoom', cam: { zoom: [1.35, 1.6], cy: 760 },
+      extra: (t) => bed(t, 1, { stare: t > tOpen - 0.05, grin: t > tSmile - 0.05 }) },
+    // 4 it whispers: at sunrise, only one of us stays
+    { from: tRule, to: tDoor, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.2, 1.25], cy: 820 },
+      extra: (t) => bed(t, 1, { stare: true, grin: true }, { dark: 0.4 }) },
+    // 5 downstairs, the front door clicks open
+    { from: tDoor, to: tMom, bg: 'hallNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 1000 },
+      extra: (t) => (t > tClick ? `<rect x="400" y="640" width="280" height="760" fill="#ffe7a0" opacity="${0.12 + 0.25 * E.cl((t - tClick) / 0.6)}"/>` : '') + E.knock(t, tClick, 640, 1040) },
+    // 6-8 Mom texts
+    { from: tMom, to: tEmpty, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.6, extra: () => '' },
+    // 9 you look back at the bed: empty
+    { from: tEmpty, to: tSteps, bg: 'bedroomNight', trans: 'whip', cam: { zoom: [1.0, 1.08], cy: 900 },
+      extra: (t) => bed(t, 1, null, { c: '#34447c' }) + `<path d="M330 560 q60 -40 120 0" stroke="#c9cfe3" stroke-width="10" fill="none"/>` },
+    // 10 footsteps on the stairs, two shadows under your door, Mom: prove you're the real one
+    { from: tSteps, to: tCta, bg: 'hallNight', trans: 'zoom', cam: { zoom: [1.05, 1.2], cy: 1150 },
+      extra: (t) => twoFeet(t, E.cl((t - tSteps - 0.4) / 0.6)) + E.knock(t, tProve, 540, 950) },
+    // 11 choice
+    { from: tCta, to: T + 1, bg: 'hallNight', cam: { zoom: [1.0, 1.04], cy: 1100 }, dim: 0.25,
+      extra: (t) => twoFeet(t, 1) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 2' },
+    { type: 'bigTitle', from: 0.05, to: tYourself - 0.05, y: 230, size: 100, lines: ['WHO IS IN', 'YOUR BED?'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tYourself - 0.05, to: tSkip - 0.05, y: 230, size: 120, lines: ["IT'S YOU"], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tSkip, to: tGo - 0.05, y: 300, size: 95, lines: ['YOU IGNORE', 'THE DOOR'], colors: ['#fff', '#8fa3d9'], rot: 0 },
+    { type: 'bigTitle', from: tGo - 0.05, to: tPull - 0.05, y: 300, size: 100, lines: ['CHECK', 'YOUR BED'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'sticker', from: tPullW - 0.05, to: tFace - 0.05, x: 540, y: 230, text: '*SWOOSH*', size: 110, rot: -4, color: '#fff' },
+    { type: 'sticker', from: tFace - 0.05, to: tPj - 0.05, x: 540, y: 230, text: 'SAME FACE', size: 100, rot: -4, color: '#fff' },
+    { type: 'sticker', from: tPj - 0.05, to: tAsleep - 0.05, x: 540, y: 230, text: 'SAME PAJAMAS', size: 100, rot: 4, color: '#ff2d55' },
+    { type: 'sticker', from: tAsleep - 0.05, to: tEyes - 0.05, x: 540, y: 230, text: 'ASLEEP', size: 110, rot: -3, color: '#8fa3d9' },
+    { type: 'bigTitle', from: tOpen - 0.05, to: tSmile - 0.05, y: 230, size: 110, lines: ['EYES OPEN'], colors: ['#ff2d55'], rot: 0, glitch: true },
+    { type: 'bigTitle', from: tSmile - 0.05, to: tRule - 0.05, y: 230, size: 100, lines: ['IT SMILES', 'YOUR SMILE'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bubble', from: tAt - 0.1, to: tOnly + 0.6, x: 540, y: 330, text: 'At sunrise...', tail: 'left' },
+    { type: 'bigTitle', from: tOnly + 0.6, to: tDoor - 0.05, y: 260, size: 100, lines: ['AT SUNRISE', 'ONLY 1 STAYS'], colors: ['#ffe14a', '#ff2d55'], rot: 0, stagger: 0.3 },
+    { type: 'bubble', from: tOnly - 0.05, to: tOnly + 0.6, x: 540, y: 330, text: '...only one of us stays.', tail: 'left' },
+    { type: 'bigTitle', from: tDoor, to: tClick - 0.05, y: 300, size: 105, lines: ['DOWNSTAIRS...'], colors: ['#8fa3d9'], rot: 0 },
+    { type: 'sticker', from: tClick - 0.05, to: tMom - 0.05, x: 540, y: 330, text: '*CLICK*', size: 140, rot: -5, color: '#ffe14a' },
+    { type: 'custom', from: tMom, to: tType - 0.02, draw: (t) => chat(t, [Object.assign({ at: tLet - 0.05 }, M.let), Object.assign({ at: tCold - 0.05 }, M.cold)]) },
+    { type: 'custom', from: tType, to: tEmpty - 0.02, draw: (t) => chat(t, [Object.assign({ at: -1 }, M.cold), Object.assign({ at: tNotMe - 0.05 }, M.notme), Object.assign({ at: tSays - 0.05 }, M.same)]) },
+    { type: 'bigTitle', from: tCold + 0.2, to: tType - 0.05, y: 230, size: 95, lines: ['SHE LET IT', 'INSIDE'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tSays + 0.6, to: tEmpty - 0.05, y: 230, size: 95, lines: ['SHE CAN\'T', 'TELL YOU APART'], colors: ['#fff', '#ff2d55'], rot: 2, glitch: true },
+    { type: 'bigTitle', from: tIsEmpty - 0.05, to: tSteps - 0.05, y: 300, size: 120, lines: ["IT'S EMPTY"], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tSteps, to: tProve - 0.05, y: 300, size: 105, lines: ['FOOTSTEPS...'], colors: ['#8fa3d9'], rot: 0 },
+    { type: 'bubble', from: tProveW - 0.1, to: tCta - 0.05, x: 540, y: 380, text: "Prove you're the real one.", tail: 'left' },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Hide in closet', b: 'Prove it to Mom', hiA: WL('cta', 'hide'), hiB: WL('cta', 'prove'), cta: WL('cta', 'comment'), feature: false, follow: 'PART 3', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tYourself, tFace, tPj, tOpen, tSmile, tOnly, tClick, tNotMe, tSays, tIsEmpty, tProveW],
+  shakes: [{ t: tYourself, d: 0.3, a: 12 }, { t: tOpen, d: 0.3, a: 10 }, { t: tClick, d: 0.3, a: 10 }, { t: tIsEmpty, d: 0.4, a: 12 }, { t: tProveW, d: 0.3, a: 10 }],
+  fx: [ (t) => E.flash(t, tYourself, '#ff2d55'), (t) => E.flash(t, tOpen, '#ff2d55'), (t) => E.flash(t, tIsEmpty, '#fff') ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>

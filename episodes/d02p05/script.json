@@ -1,0 +1,52 @@
+{
+ "episode": "d02p05",
+ "series": "D",
+ "voices": {
+  "narrator": "am_michael"
+ },
+ "speeds": {
+  "narrator": 1.18
+ },
+ "lines": [
+  {"key": "hook", "text": "Lily just told the guy who likes her... that their kiss was fake.", "gap": 0.15},
+  {"key": "panic", "text": "She panicked. It was fake. Obviously.", "gap": 0.2},
+  {"key": "sam", "text": "Sam smiled. Right. Obviously. Then he walked away.", "gap": 0.25},
+  {"key": "cup", "text": "Next morning, coffee shop. Her cup says Lily. Spelled right. For the first time in a year.", "gap": 0.2},
+  {"key": "bad", "text": "That's bad. He won't even look at her.", "gap": 0.2},
+  {"key": "text", "text": "Then Sam texts: I'm out. Tell your family Ethan is sick.", "gap": 0.25},
+  {"key": "chat", "text": "But the family chat explodes. Grandma: Ethan's family said yes! Nine people!", "gap": 0.15},
+  {"key": "mom", "text": "Mom: I bought nine more stockings.", "gap": 0.2},
+  {"key": "smom", "text": "And Sam's mom texts Lily: He won't tell me what happened. We're still coming!", "gap": 0.25},
+  {"key": "clock", "text": "Christmas in three days. Two families. Zero boyfriends.", "gap": 0.25},
+  {"key": "cta", "text": "A: tell Sam the truth. B: confess to everyone. Comment A or B, and follow for day six."}
+ ],
+ "music": {"style": "bounce", "bpm": 112},
+ "sfx": [
+  {"type": "whoosh", "at": 0.0},
+  {"type": "scratch", "word": "fake", "nth": 0, "gain": 0.45},
+  {"type": "whoosh", "line": "panic", "offset": -0.05},
+  {"type": "thud", "word": "fake", "nth": 1},
+  {"type": "pop", "word": "obviously", "nth": 0},
+  {"type": "pop", "word": "obviously", "nth": 1},
+  {"type": "drone", "line": "sam", "dur": 1.6, "gain": 0.2},
+  {"type": "whoosh", "line": "cup", "offset": -0.05},
+  {"type": "ding", "word": "lily", "nth": 1, "freq": 1320},
+  {"type": "thud", "word": "first"},
+  {"type": "scratch", "word": "bad", "gain": 0.45},
+  {"type": "alert", "line": "text", "dur": 0.6, "gain": 0.25},
+  {"type": "thud", "word": "out"},
+  {"type": "whoosh", "line": "chat", "offset": -0.05},
+  {"type": "alert", "word": "explodes", "dur": 0.6, "gain": 0.25},
+  {"type": "coin", "word": "nine", "nth": 0, "gain": 0.4},
+  {"type": "pop", "word": "nine", "nth": 1},
+  {"type": "alert", "line": "smom", "dur": 0.6, "gain": 0.25},
+  {"type": "riser", "line": "smom", "dur": 1.4, "gain": 0.25},
+  {"type": "thud", "word": "coming"},
+  {"type": "thud", "line": "clock", "frac": 0.0},
+  {"type": "glitch", "word": "zero"},
+  {"type": "whoosh", "line": "cta", "offset": -0.08},
+  {"type": "ding", "word": "tell", "nth": 2, "freq": 1175},
+  {"type": "ding", "word": "confess", "freq": 1568},
+  {"type": "coin", "word": "follow", "gain": 0.45}
+ ]
+}

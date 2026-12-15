@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+const E = ENGINE, S = E.lineStart;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tPanic = S('panic'), tSam = S('sam'), tCup = S('cup'), tBad = S('bad'), tText = S('text'), tChat = S('chat'), tMom = S('mom'), tSmom = S('smom'), tClock = S('clock'), tCta = S('cta');
+const tFake = WL('hook', 'fake'), tFake2 = WL('panic', 'fake'), tObv = WL('panic', 'obviously'), tRight = WL('sam', 'right'), tWalk = WL('sam', 'then'),
+  tLily = WL('cup', 'lily'), tSpelled = WL('cup', 'spelled'), tFirst = WL('cup', 'for'), tLook = WL('bad', 'he'), tOut = WL('text', "i'm"), tSick = WL('text', 'tell'),
+  tGran = WL('chat', 'grandma'), tNine = WL('chat', 'nine'), tStock = WL('mom', 'i'), tWont = WL('smom', 'he'), tComing = WL('smom', "we're"),
+  tTwo = WL('clock', 'two'), tZero = WL('clock', 'zero');
+const lily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#b8612a', top: '#2fae66' }, o));
+const SWEATER = { greasy: 0, headset: false, clean: 1, hoodie: '#c8283a' };
+const sam = (t, o = {}) => E.kevin(Object.assign({ expr: 'happy', x: 760, y: 1820, s: 0.72, flip: true, outfit: SWEATER }, o), t);
+const barista = (t, o = {}) => E.sam(Object.assign({ expr: 'sad', x: 760, y: 1760, s: 0.74, flip: false, outfit: { greasy: 0, headset: false, clean: 1, hoodie: '#2b2f3a' } }, o), t);
+const counterFG = `<rect x="430" y="1440" width="1100" height="40" rx="8" fill="#3a2a1e"/><rect x="450" y="1480" width="1060" height="520" fill="#8a5a3a"/><rect x="480" y="1510" width="1000" height="460" rx="12" fill="#7a4e30"/>`;
+const days = (n) => `<g filter="url(#sh)"><rect x="370" y="60" width="330" height="74" rx="37" fill="#d6283c" stroke="#fff" stroke-width="5"/><text x="535" y="112" text-anchor="middle" font-family="Anton" font-size="42" fill="#fff">XMAS IN ${n} DAYS</text></g>`;
+const popIn = (t, t0, x, y, svg) => t > t0 ? `<g transform="translate(${x} ${y}) scale(${E.back(E.cl((t - t0) / 0.3))}) translate(${-x} ${-y})">${svg}</g>` : '';
+const chat = (t, title, members, msgs, o = {}) => E.bigPhone(t, Object.assign({ kind: 'chat', title, members, y: 1060, s: 0.86, msgs }, o));
+const M = {
+  out: { from: 'Sam', text: "I'm out.", color: '#c8283a' },
+  sick: { from: 'Sam', text: 'Tell your family Ethan is sick.', color: '#c8283a' },
+  gran: { from: 'GRANDMA', text: "Ethan's family said YES!! 9 people!!", color: '#7c4fb0' },
+  mom: { from: 'MOM', text: 'I bought 9 more stockings', color: '#d6283c' },
+  w1: { from: "Sam's mom", text: "He won't tell me what happened.", color: '#1f7a46' },
+  w2: { from: "Sam's mom", text: "We're still coming!", color: '#1f7a46' },
+};
+const names = ['MOM', 'DAD', 'LILY', 'GRAN', 'ETHAN', '?', '?', '?', '?', '?'];
+window.EP = {
+  day: 0, dynamic: true,
+  glitches: [tFake, tFake2, tOut, tZero],
+  shots: [
+    // 0 hook: Lily and Sam under the mistletoe, the heart cracks on "fake"
+    { from: 0, to: tPanic, bg: 'livingXmas', cam: { zoom: [1.0, 1.06], cy: 1200 },
+      extra: (t) => E.mistletoe(550, 560, 0.9, t) + lily(330, 1880, 0.95, t, { look: t > tFake ? 'awkward' : 'smile', sweat: t > tFake }) + sam(t, { expr: t > tFake ? 'sad' : 'happy' }) + E.brokenHeart(545, 1150, 0.95, t, E.cl((t - tFake) / 0.35)) },
+    // 1 she panicked: it was fake. obviously.
+    { from: tPanic, to: tSam, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.25, 1.35], cy: 1200, cx: 420 },
+      extra: (t) => lily(400, 1880, 0.95, t, { look: 'awkward', sweat: true }) + sam(t, { expr: 'happy', x: 820 }) },
+    // 2 Sam smiled: right. obviously. then he walked away
+    { from: tSam, to: tCup, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.1, 1.15], cy: 1200, cx: 620 },
+      extra: (t) => lily(300, 1880, 0.95, t, { look: 'neutral' }) + sam(t, { expr: t > tWalk ? 'sad' : 'happy', x: 760 + Math.max(0, t - tWalk) * 420, flip: t <= tWalk }) },
+    // 3 next morning: the cup says LILY, spelled right
+    { from: tCup, to: tBad, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.05, 1.12], cy: 1150, cx: 560 },
+      extra: (t) => barista(t, { x: 820, flip: true, expr: 'sad' }) + counterFG + popIn(t, tLily - 0.15, 420, 1300, E.cup(420, 1500, 1.1, 'LILY', { rot: -4 })) + (t > tSpelled ? `<g transform="translate(420 1410) scale(${E.back(E.cl((t - tSpelled) / 0.25))})"><circle r="150" fill="none" stroke="#3ee07a" stroke-width="14"/></g>` : '') },
+    // 4 that's bad: he won't even look at her
+    { from: tBad, to: tText, bg: 'coffeeShop', trans: 'zoom', cam: { zoom: [1.1, 1.16], cy: 1150, cx: 540 },
+      extra: (t) => barista(t, { x: 820, flip: false, expr: 'sad' }) + counterFG + lily(260, 1900, 0.95, t, { look: 'shock' }) + E.cup(470, 1560, 0.55, 'LILY', { rot: 4 }) },
+    // 5 Sam texts: I'm out
+    { from: tText, to: tChat, bg: 'coffeeShop', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.6, extra: () => '' },
+    // 6 the family chat explodes
+    { from: tChat, to: tSmom, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.6, extra: () => '' },
+    // 7 Sam's mom: we're still coming
+    { from: tSmom, to: tClock, bg: 'livingXmas', trans: 'whip', cam: { zoom: [1.0, 1.02], cy: 1000 }, dim: 0.6, extra: () => '' },
+    // 8 Christmas in 3 days: a wall of stockings, two families, zero boyfriends
+    { from: tClock, to: tCta, bg: 'livingXmas', trans: 'zoom', cam: { zoom: [1.0, 1.05], cy: 1150 },
+      extra: (t) => E.stockings(t, names) + lily(540, 1880, 1.0, t, { look: 'shock', sweat: true }) + (t > tZero - 0.1 ? E.nobody(870, 1820, 0.7, t, 0.9) : '') },
+    // 9 choice
+    { from: tCta, to: T + 1, bg: 'livingXmas', cam: { zoom: [1.0, 1.03], cy: 1100 }, dim: 0.15,
+      extra: (t) => E.stockings(t, names) + lily(300, 2020, 0.88, t, { look: 'awkward', sweat: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'DAY 5/7' },
+    { type: 'custom', from: 0, to: T + 5, draw: (t) => days(3) },
+    { type: 'bigTitle', from: 0.05, to: tFake - 0.05, y: 330, size: 105, lines: ['SHE TOLD HIM', 'THE KISS WAS...'], colors: ['#fff', '#ff7aa8'], rot: -2 },
+    { type: 'bigTitle', from: tFake - 0.05, to: tPanic - 0.05, y: 330, size: 140, lines: ['FAKE'], colors: ['#ff2d55'], rot: 3, glitch: true },
+    { type: 'bigTitle', from: tPanic, to: tFake2 - 0.05, y: 330, size: 120, lines: ['SHE PANICKED'], colors: ['#ffe14a'], rot: 0 },
+    { type: 'bubble', from: tFake2 - 0.1, to: tSam - 0.05, x: 470, y: 420, text: 'It was fake. Obviously.', tail: 'left' },
+    { type: 'bubble', from: tRight - 0.1, to: tWalk - 0.05, x: 620, y: 420, text: 'Right. Obviously.', tail: 'right' },
+    { type: 'bigTitle', from: tWalk - 0.05, to: tCup - 0.05, y: 330, size: 140, lines: ['OUCH'], colors: ['#ff2d55'], rot: -4 },
+    { type: 'sticker', from: tCup, to: tLily - 0.15, x: 540, y: 330, text: 'NEXT MORNING', size: 100, rot: -3, color: '#fff' },
+    { type: 'bigTitle', from: tSpelled - 0.05, to: tFirst - 0.05, y: 300, size: 110, lines: ['SPELLED', 'RIGHT'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tFirst - 0.05, to: tBad - 0.05, y: 300, size: 95, lines: ['FIRST TIME', 'IN A YEAR'], colors: ['#fff', '#ffe14a'], rot: 2 },
+    { type: 'bigTitle', from: tBad, to: tLook - 0.05, y: 330, size: 130, lines: ["THAT'S BAD"], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'sticker', from: tLook - 0.05, to: tText - 0.05, x: 540, y: 330, text: "WON'T LOOK AT HER", size: 84, rot: 3, color: '#ffe14a' },
+    { type: 'custom', from: tText, to: tChat - 0.02, draw: (t) => chat(t, 'Sam', 'Active now', [Object.assign({ at: tOut - 0.05 }, M.out), Object.assign({ at: tSick - 0.05 }, M.sick)]) },
+    { type: 'custom', from: tChat, to: tSmom - 0.02, draw: (t) => chat(t, 'THE FAMILY', '32 members', [Object.assign({ at: tGran - 0.05 }, M.gran), Object.assign({ at: tStock - 0.05 }, M.mom)]) },
+    { type: 'custom', from: tSmom, to: tClock - 0.02, draw: (t) => chat(t, "Sam's mom", 'Active now', [Object.assign({ at: tWont - 0.05 }, M.w1), Object.assign({ at: tComing - 0.05 }, M.w2)]) },
+    { type: 'sticker', from: tNine - 0.05, to: tMom - 0.05, x: 540, y: 300, text: '+9 GUESTS', size: 90, rot: -3, color: '#ffe14a' },
+    { type: 'sticker', from: tStock + 0.3, to: tSmom - 0.05, x: 540, y: 300, text: '9 MORE STOCKINGS', size: 84, rot: 3, color: '#3ee07a' },
+    { type: 'sticker', from: tComing - 0.05, to: tClock - 0.05, x: 540, y: 300, text: 'STILL COMING', size: 90, rot: -3, color: '#ff2d55' },
+    { type: 'bigTitle', from: tClock, to: tTwo - 0.05, y: 330, size: 105, lines: ['CHRISTMAS', 'IN 3 DAYS'], colors: ['#fff', '#3ee07a'], rot: 0 },
+    { type: 'bigTitle', from: tTwo - 0.05, to: tZero - 0.05, y: 330, size: 110, lines: ['2 FAMILIES'], colors: ['#ffe14a'], rot: -2 },
+    { type: 'bigTitle', from: tZero - 0.05, to: tCta - 0.05, y: 330, size: 110, lines: ['0 BOYFRIENDS'], colors: ['#ff2d55'], rot: 2, glitch: true },
+    { type: 'choice', from: tCta, to: T + 5, a: 'Tell Sam truth', b: 'Confess to all', hiA: WL('cta', 'tell'), hiB: WL('cta', 'confess'), cta: WL('cta', 'comment'), feature: false, follow: 'DAY 6', followAt: WL('cta', 'follow') },
+  ],
+  punches: [tFake, tFake2, tRight, tLily, tSpelled, tBad, tOut, tNine, tComing, tZero],
+  shakes: [{ t: tFake, d: 0.3, a: 10 }, { t: tWalk, d: 0.3, a: 8 }, { t: tBad, d: 0.3, a: 10 }, { t: tOut, d: 0.3, a: 10 }, { t: tZero, d: 0.35, a: 12 }],
+  fx: [ (t) => E.flash(t, tFake, '#ff2d55'), (t) => E.flash(t, tSpelled, '#3ee07a'), (t) => E.flash(t, tOut, '#fff'), (t) => E.fx.confetti(t, tNine, 24) ],
+  captions: { y: 1700, hideAfter: tCta, maxWords: 2 },
+};
+window.render(0);
+</script>
+</body></html>
