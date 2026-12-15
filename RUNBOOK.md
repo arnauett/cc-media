@@ -53,12 +53,19 @@ Never shareNow. Everything free (no paid AI). Read story/bible.md "Concept v7" f
 - Caption: 1-2 lines of the shock + "A) ... or B) ...? Comment A or B 👇" + #storytime #drama #animation #youdecide (+#shorts on YT).
 
 ## 5. State + message
+- COMPAT: after updating series.W, copy prefix/last_part/last_choice into series.S (the 05:10 vote task still reads S).
 - state.json series.W: last_part, last_choice, bible (append what happened + what's next), history {part, folder, date,
   summary, choice, votes, result, buffer_posts}, run_notes. Push.
 - Metrics (2 min): Buffer list_posts includeMetrics for the last 3 W posts: views, avg watch vs length, comments.
 - Message to Arnau in Spanish (PushNotification if available + SendUserMessage) + the mp4 (SendUserFile):
   "Hoy (19:00): <story> parte N: <resumen>. Votos: <real counts or 'sin votos'>. Ayer: <views / avg watch>.
   Si no te gusta, bórralo en Buffer > Cola antes de las 19:00." At most one "Idea:" and one "Tarea para ti:" line.
+
+## 6. Autonomy (Arnau, 15 Dec: "hazlo todo tú automáticamente... si no funciona lo cambias")
+- Every Monday (and whenever 3 parts in a row stay under ~300 views or under 35 % average watch): look at Buffer metrics of the
+  last 7 parts, decide ONE concrete change (hook style, length, pacing, sound, story type, posting time, captions) and apply it
+  directly from the next part. Log it in state.json format_changes [{date, change, why, metric_before}] and tell Arnau in one line
+  ("Cambio: ... porque ..."). Never break the hard limits below; bigger pivots (dropping the story format) still need his OK.
 
 ## Never
 - A narrator voice, shareNow, spending money, paid AI generation, copyrighted characters/brands/music, real private

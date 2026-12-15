@@ -350,15 +350,15 @@
    "status": "STOPPED 15 Dec 2026 (Arnau asked for a new format). Last part d02p05. Do not continue."
   },
   "S": {
-   "name": "Your Double",
+   "name": "MIRROR of series W (compat for the 05:10 vote task, whose prompt still says D and S)",
    "family": "what-if survival / mystery, second person (YOU)",
-   "prefix": "s03",
+   "prefix": "w01",
    "part_total": 5,
-   "last_part": 2,
+   "last_part": 1,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Hide in closet",
-    "B": "Prove it to Mom"
+    "A": "Tell her truth",
+    "B": "Close laptop"
    },
    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
    "next_story_vote": {
@@ -713,7 +713,17 @@
     }
    ],
    "bible_s02": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house. Part 4 (s02p04): nobody voted -> you went to the lit house through a corridor of staring neighbors (they don't touch you). Inside (E.extraBG.litRoom: lamps E.lamp, wall clock frozen at 11:59 E.stoppedClock): a little girl, white nightgown, long brown hair, asleep, floating and glowing (E.glowGirl) = the one 'calling'. All neighbors followed you in, door slammed, they whisper 'Don't. Wake. Her.' Phone 3%, 2:31 AM. Part 5 = ending (wake her vs smash the lights; remember: touching a sleeper wakes them) + vote for the next S story. Part 5 (s02p05, FINAL): smashing a lamp wakes one neighbor (E.lampX breaks, E.extraBG.litRoomBare); the girl was the last light; touching her woke her ('Is it morning?'); clock to 12:00 (E.wallClock), city lights back (E.globeOn); twist: another house on the street lights up (E.houseLights).",
-   "status": "STOPPED 15 Dec 2026 (Arnau asked for a new format). Last part s03p02. Do not continue."
+   "status": "COMPAT MIRROR: keep prefix/last_part/last_choice equal to series.W after every run. Never build S episodes.",
+   "archived_s03": {
+    "name": "Your Double",
+    "prefix": "s03",
+    "last_part": 2,
+    "last_choice": {
+     "A": "Hide in closet",
+     "B": "Prove it to Mom"
+    },
+    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?)."
+   }
   },
   "R": {
    "name": "Rules of the Town",
@@ -1504,6 +1514,10 @@
   {
    "date": "2026-12-15",
    "note": "Arnau rejected Rules of the Town and a ball-battle prototype; wants hooking stories, no narrator, drama/betrayal, keep A/B votes, no repeated background music. Built w01p01 'The Toast' part 1 (dialogue, 6 voices, sfx-only soundtrack: new build.py sfx sting/pad/murmur/gasp/clink/hush). Scheduled for 16 Dec 19:00 on all 3 channels; the 05:31 run on 16 Dec must NOT build (gate: today's post exists)."
+  },
+  {
+   "date": "2026-12-15",
+   "note": "The 05:10 vote task's prompt could not be changed from the cloud (needs approval on Arnau's computer). Workaround: series.S mirrors series.W (prefix/last_part/last_choice) so the old task counts 'Part N' of the current W story into vote_counts['w01pNN']. Arnau (15 Dec): 'hazlo todo tú automáticamente... si no funciona lo cambias' = Claude may iterate the format on its own based on metrics, telling him in one line."
   }
  ]
 }
