@@ -1,1523 +1,1549 @@
 {
- "series": {
-  "D": {
-   "name": "Lily: a fake boyfriend for Christmas",
-   "family": "fix-his-life / relationship comedy-drama",
-   "prefix": "d02",
-   "part_total": 7,
-   "last_part": 5,
-   "post_time": "19:00",
-   "last_choice": {
-    "A": "Tell Sam truth",
-    "B": "Confess to all"
-   },
-   "bible": "d02 'Fake boyfriend for Christmas' (chat chose it 1-0 on d01p07). Lily (young adult, auburn long hair '#b8612a', green sweater '#2fae66', E.girl), Grandma (E.grandma: gray bun, glasses, purple cardigan), Mom, Aunt Linda (family chat 'THE FAMILY', 32 members). Day 1: at dinner Grandma asked 'Still single, sweetie?' again; Lily panicked and invented a boyfriend: 'Ethan'. There is no Ethan. Grandma posted in the family chat 'LILY HAS A BOYFRIEND!!! Bring him to Christmas!' (31 relatives, 31 hearts). Mom already bought him a green stocking with ETHAN on it. Aunt Linda: 'Send us a pic of you two! TONIGHT'. Ethan has 6 hours to exist. Countdown pill 'XMAS IN N DAYS': Day N = Christmas in 8-N days (Day 7 = Christmas finale). Assets: E.extraBG.livingXmas (fireplace + tree), E.stocking/E.stockings, E.grandma, E.nobody (dashed '?' silhouette = Ethan), E.heartRain. Day 7 = Christmas dinner finale + vote for the next D story. Day 2 (d02p02): 3-0 ask a real guy -> Sam, the barista at the coffee shop (E.sam: Noah's body, dark tee, brown apron with SAM name tag; E.extraBG.coffeeShop; E.cup 'LILLY' = he always spells her name wrong). Photo 'me + Ethan' (E.polaroid) went to the family chat; Aunt Linda noticed the name tag SAM; Lily said 'It's his middle name' (family now thinks he's 'Ethan Sam'). Sam's deal: he does her Christmas if she is HIS fake girlfriend at HIS family's party tomorrow. Xmas in 6 days after Day 2. Day 3 (d02p03): Sam's family party (E.extraBG.livingXmas reused as Sam's house; family = E.crowdStare; Sam in red sweater = E.kevin outfit hoodie '#c8283a'; Sam's mom = E.girl dark hair red top; grandpa = E.grandpa; little sister = E.girl blonde pink). Sam introduced her as 'Lilly with two L's'. How-did-you-meet mismatch (coffee shop / gym) saved by Sam. REVEAL: Sam has talked about 'the coffee shop girl' for a year (he really likes her). Mistletoe (E.mistletoe) + 30 chanting KISS + video call from THE FAMILY (E.callScreen), Grandma wants to see Ethan. Xmas in 5 days after Day 3. Day 4 (d02p04): no votes -> she kissed Sam first; the kiss went LIVE on THE FAMILY video call (E.videoCall: phone with Grandma tile + 6 avatar tiles). Sam's mom heard 'Ethan' -> Lily told both families 'It's his middle name'. Grandma invited Ethan + his family to Christmas, Sam's mom accepted: BOTH families at the SAME Christmas dinner (Day 7 finale), each believes the relationship is real. Sam asked: 'That kiss. Was that fake too?' (he likes her for real). Xmas in 4 days after Day 4. Day 5 (d02p05): no readable votes -> she told Sam 'It was fake. Obviously.'; Sam: 'Right. Obviously.' Next morning he spelled her cup right ('LILY') = he's done; text 'I'm out. Tell your family Ethan is sick.' Sam's family (9 people) RSVP'd yes to Lily's family Christmas, Mom bought 9 more stockings, Sam's mom still coming. Xmas in 3 days after Day 5. Day 6 = A tell Sam the truth (the kiss was real) / B confess to everyone there is no Ethan. New asset: E.brokenHeart.",
-   "next_story_vote": {
-    "folder": "d01p07",
-    "A": "Fake boyfriend for Christmas (a teen/young adult told the family she has a boyfriend; family Christmas in 7 days)",
-    "B": "Reply-all disaster (accidentally replied-all to the whole school/company; holiday party in 7 days)",
-    "start": "2026-12-11 as d02p01 (if Arnau keeps series D; A/B verdict left it to him)",
-    "result": "A 1 / B 0 -> Fake boyfriend for Christmas"
-   },
-   "completed_stories": [
-    {
-     "prefix": "d01",
-     "name": "Noah: 7 days to prom",
-     "parts": 7,
-     "ended": "2026-12-10"
+  "series": {
+    "D": {
+      "name": "Lily: a fake boyfriend for Christmas",
+      "family": "fix-his-life / relationship comedy-drama",
+      "prefix": "d02",
+      "part_total": 7,
+      "last_part": 5,
+      "post_time": "19:00",
+      "last_choice": {
+        "A": "Tell Sam truth",
+        "B": "Confess to all"
+      },
+      "bible": "d02 'Fake boyfriend for Christmas' (chat chose it 1-0 on d01p07). Lily (young adult, auburn long hair '#b8612a', green sweater '#2fae66', E.girl), Grandma (E.grandma: gray bun, glasses, purple cardigan), Mom, Aunt Linda (family chat 'THE FAMILY', 32 members). Day 1: at dinner Grandma asked 'Still single, sweetie?' again; Lily panicked and invented a boyfriend: 'Ethan'. There is no Ethan. Grandma posted in the family chat 'LILY HAS A BOYFRIEND!!! Bring him to Christmas!' (31 relatives, 31 hearts). Mom already bought him a green stocking with ETHAN on it. Aunt Linda: 'Send us a pic of you two! TONIGHT'. Ethan has 6 hours to exist. Countdown pill 'XMAS IN N DAYS': Day N = Christmas in 8-N days (Day 7 = Christmas finale). Assets: E.extraBG.livingXmas (fireplace + tree), E.stocking/E.stockings, E.grandma, E.nobody (dashed '?' silhouette = Ethan), E.heartRain. Day 7 = Christmas dinner finale + vote for the next D story. Day 2 (d02p02): 3-0 ask a real guy -> Sam, the barista at the coffee shop (E.sam: Noah's body, dark tee, brown apron with SAM name tag; E.extraBG.coffeeShop; E.cup 'LILLY' = he always spells her name wrong). Photo 'me + Ethan' (E.polaroid) went to the family chat; Aunt Linda noticed the name tag SAM; Lily said 'It's his middle name' (family now thinks he's 'Ethan Sam'). Sam's deal: he does her Christmas if she is HIS fake girlfriend at HIS family's party tomorrow. Xmas in 6 days after Day 2. Day 3 (d02p03): Sam's family party (E.extraBG.livingXmas reused as Sam's house; family = E.crowdStare; Sam in red sweater = E.kevin outfit hoodie '#c8283a'; Sam's mom = E.girl dark hair red top; grandpa = E.grandpa; little sister = E.girl blonde pink). Sam introduced her as 'Lilly with two L's'. How-did-you-meet mismatch (coffee shop / gym) saved by Sam. REVEAL: Sam has talked about 'the coffee shop girl' for a year (he really likes her). Mistletoe (E.mistletoe) + 30 chanting KISS + video call from THE FAMILY (E.callScreen), Grandma wants to see Ethan. Xmas in 5 days after Day 3. Day 4 (d02p04): no votes -> she kissed Sam first; the kiss went LIVE on THE FAMILY video call (E.videoCall: phone with Grandma tile + 6 avatar tiles). Sam's mom heard 'Ethan' -> Lily told both families 'It's his middle name'. Grandma invited Ethan + his family to Christmas, Sam's mom accepted: BOTH families at the SAME Christmas dinner (Day 7 finale), each believes the relationship is real. Sam asked: 'That kiss. Was that fake too?' (he likes her for real). Xmas in 4 days after Day 4. Day 5 (d02p05): no readable votes -> she told Sam 'It was fake. Obviously.'; Sam: 'Right. Obviously.' Next morning he spelled her cup right ('LILY') = he's done; text 'I'm out. Tell your family Ethan is sick.' Sam's family (9 people) RSVP'd yes to Lily's family Christmas, Mom bought 9 more stockings, Sam's mom still coming. Xmas in 3 days after Day 5. Day 6 = A tell Sam the truth (the kiss was real) / B confess to everyone there is no Ethan. New asset: E.brokenHeart.",
+      "next_story_vote": {
+        "folder": "d01p07",
+        "A": "Fake boyfriend for Christmas (a teen/young adult told the family she has a boyfriend; family Christmas in 7 days)",
+        "B": "Reply-all disaster (accidentally replied-all to the whole school/company; holiday party in 7 days)",
+        "start": "2026-12-11 as d02p01 (if Arnau keeps series D; A/B verdict left it to him)",
+        "result": "A 1 / B 0 -> Fake boyfriend for Christmas"
+      },
+      "completed_stories": [
+        {
+          "prefix": "d01",
+          "name": "Noah: 7 days to prom",
+          "parts": 7,
+          "ended": "2026-12-10"
+        }
+      ],
+      "history_d01": [
+        {
+          "part": 1,
+          "folder": "d01p01",
+          "date": "2026-12-02",
+          "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops.",
+          "choice": {
+            "A": "Say he got hacked",
+            "B": "Own it and ask her to prom"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "TIE 1-1 -> B (more dramatic): own it"
+        },
+        {
+          "part": 2,
+          "folder": "d01p02",
+          "date": "2026-12-03",
+          "summary": "Tie 1-1 so Noah owned it: 'yes it was for you maya. prom?' in the class chat. Seen by 47, 12 skulls; Tyler: 'she already said no to 3 guys'. Maya posts a story with two prom tickets, caption 'guess who...', then DMs: 'meet me at my locker, 7:45, come alone'. Jake: 'bro DON'T go, I know who the 2nd ticket is for'.",
+          "buffer_posts": {
+            "youtube": "6b10f388f2ff418fa8ad35f1",
+            "instagram": "6b10f3886393f7b525ddaf6c",
+            "tiktok": "6b10f389f2ff418fa8ad3641",
+            "dueAt": "2026-12-03T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 1
+            },
+            "instagram": {
+              "A": 7,
+              "B": 0
+            },
+            "note": "TikTok not counted; IG usernames not visible"
+          },
+          "result": "A 7 / B 1 -> A: go meet Maya alone"
+        },
+        {
+          "part": 3,
+          "folder": "d01p03",
+          "date": "2026-12-04",
+          "summary": "7-1 so Noah went alone to Maya's locker at 7:45 with flowers. She pulls out the 2nd prom ticket: it says JAKE. 'Can you give this to him? And maybe delete that message, it's kinda weird.' Tyler filmed it and posted 'POV: he thought it was for him' (300 views in 10 min). Jake texts: 'bro, i was gonna say no to her. for you.'",
+          "choice": {
+            "A": "Give Jake the ticket",
+            "B": "Rip it up"
+          },
+          "buffer_posts": {
+            "youtube": "6b12470cbc85def9b1ac34e1",
+            "instagram": "6b12470dbc85def9b1ac350c",
+            "tiktok": "6b12470df33bf60cfdaca006",
+            "dueAt": "2026-12-04T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 4,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 4 / B 1 -> A: give Jake the ticket"
+        },
+        {
+          "part": 4,
+          "folder": "d01p04",
+          "date": "2026-12-07",
+          "summary": "4-1 so Noah gave Jake the ticket. Jake ('bro... you sure?') walks to Maya's table at lunch and says no in front of everyone: 'You should have asked Noah.' 200 people stare at Noah; Maya, red, asks him 'Did you tell him to say that?'. Tyler posts 'TICKET BOY part 2' (12,000 views). 9 PM Maya texts: 'call me. now. you get ONE chance'.",
+          "choice": {
+            "A": "Call Maya",
+            "B": "Leave her on read"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b44c54b0ff2c986893f",
+            "instagram": "6b163b44c706e62d56327d80",
+            "tiktok": "6b163b4533eb5c4cdc735f5b",
+            "dueAt": "2026-12-07T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "NO VOTES -> B (more dramatic): Noah panicked and left her on read"
+        },
+        {
+          "part": 5,
+          "folder": "d01p05",
+          "date": "2026-12-08",
+          "summary": "Nobody voted, so Noah panicked and left Maya on read for 12 hours ('wow', 'ok'). Next morning she gave her spare prom ticket to Tyler, who waved it in Noah's face: 'Thanks, Ticket Boy.' Whole hallway laughs; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance... unless you have something to say'.",
+          "choice": {
+            "A": "Tell the truth",
+            "B": "Make her jealous"
+          },
+          "buffer_posts": {
+            "youtube": "6b178bcb633bd0885bb279a4",
+            "instagram": "6b178bcb2b7208a76148afbc",
+            "tiktok": "6b178bcc633bd0885bb27a44",
+            "dueAt": "2026-12-08T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 2,
+              "B": 1
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 2 / B 1 -> A: tell the truth"
+        },
+        {
+          "part": 6,
+          "folder": "d01p06",
+          "date": "2026-12-09",
+          "summary": "2-1 so Noah texted Maya the truth ('i never told jake to say no / the message was real / i still like you'). Seen, typing, stops. Maya: 'why didn't you just SAY that', 'tyler has my ticket now', 'if you mean it, ask me in person', 'tomorrow. lunch. in front of everyone'. Next day at lunch: 200 people, Tyler filming (REC), Maya waiting; Tyler waves her ticket: 'You won't do it, Ticket Boy.'",
+          "choice": {
+            "A": "Big promposal",
+            "B": "Steal the ticket"
+          },
+          "buffer_posts": {
+            "youtube": "6b18dc0c03621d50716a28ed",
+            "instagram": "6b18dc146c8b830c75fbf0fc",
+            "tiktok": "6b18dc159deff8d778e96e99",
+            "dueAt": "2026-12-09T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 3,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Instagram not counted (consent wall); TikTok not counted"
+          },
+          "result": "A 3 / B 0 -> A: big promposal"
+        },
+        {
+          "part": 7,
+          "folder": "d01p07",
+          "date": "2026-12-10",
+          "summary": "FINALE. 3-0 big promposal: Noah climbed onto a cafeteria table in front of 200 people with a sign ('SENT IT TO 47. MEANT IT FOR 1. MAYA, PROM?'). Silence; Tyler filming yells 'cringe!'; Jake starts clapping, then the whole cafeteria. Maya takes her ticket back from Tyler and hands it to Noah: 'Yes. Obviously.' Prom night slow dance. Tyler posts 'Ticket Boy: the finale' -> 2,000,000 views, nobody's laughing. THE END + vote for the next 7-day story.",
+          "choice": {
+            "A": "Fake BF for Xmas",
+            "B": "Reply-all fail"
+          },
+          "buffer_posts": {
+            "youtube": "6b1a2df0c0e3979f17c6cd9d",
+            "instagram": "6b1a2df0263843d08b3f6fc1",
+            "tiktok": "6b1a2df1563a660e279ac615",
+            "dueAt": "2026-12-10T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 1,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 1 / B 0 -> next story: Fake boyfriend for Christmas (d02)"
+        }
+      ],
+      "bible_d01": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5. Day 6: 2-1 tell the truth: Noah texted Maya the truth; she replied Tyler has her ticket and dared him to ask her in person at lunch in front of everyone. Lunch (cafeteria), 200 people, Tyler filming and waving her ticket ('You won't do it, Ticket Boy.'). Prom in 2 days on Day 6. Day 7 = FINALE: resolve the A/B (big promposal vs steal the ticket back) AND show prom night; end card should tease the next D story (vote between two new 7-day premises). FINISHED on 10 Dec (d01p07): big promposal on the cafeteria table, Maya said yes, prom slow dance, Tyler's finale clip 2M views. Next D story = d02 per next_story_vote.",
+      "history": [
+        {
+          "part": 1,
+          "folder": "d02p01",
+          "date": "2026-12-11",
+          "summary": "Lily panicked when Grandma asked 'still single?' and invented a boyfriend, Ethan. Grandma told the family chat (31 hearts), Mom bought him a stocking, Aunt Linda wants a pic of them tonight. Ethan has 6 hours to exist.",
+          "choice": {
+            "A": "Fake the photo",
+            "B": "Ask a real guy"
+          },
+          "buffer_posts": {
+            "youtube": "6b1b7f8af8a960ad80ea0332",
+            "instagram": "6b1b7f99d26164b7b9e78f4e",
+            "tiktok": "6b1b7f9a661563a3c283c717",
+            "dueAt": "2026-12-11T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 2
+            },
+            "instagram": {
+              "A": 0,
+              "B": 1
+            },
+            "note": "TikTok 0 comments; 'Bi' not counted"
+          },
+          "result": "A 0 / B 3 -> B: ask a real guy"
+        },
+        {
+          "part": 2,
+          "folder": "d02p02",
+          "date": "2026-12-12",
+          "summary": "3-0 ask a real guy. Her contacts: ex, cousin, dentist. So she asked Sam, the barista who spells her name wrong every day ('LILLY'), to pretend for one photo. He stared 5 seconds: 'Smile.' Photo 'me + Ethan' in the family chat: 31 hearts, Grandma 'He's so handsome!!'. Aunt Linda: 'Why does his name tag say SAM?' Lily: 'It's his middle name.' Sam texts: 'I'll do your Christmas. But you have to be MY girlfriend at MY family's party. TOMORROW.' Xmas in 6 days, two fake relationships.",
+          "choice": {
+            "A": "Accept his deal",
+            "B": "Find another guy"
+          },
+          "buffer_posts": {
+            "youtube": "6b1cd260eb81417f37ed083b",
+            "instagram": "6b1cd261669944ad5fb449ce",
+            "tiktok": "6b1cd261669944ad5fb449dd",
+            "dueAt": "2026-12-12T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": "2 comments, unread",
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": "2 comments, unread",
+            "note": "vidIQ out of credits"
+          },
+          "result": "UNREAD (4 comments on YT/TikTok could not be read) -> A: accept his deal (no vote claim in the video)"
+        },
+        {
+          "part": 3,
+          "folder": "d02p03",
+          "date": "2026-12-13",
+          "summary": "Lily took Sam's deal (votes unreadable, no vote claim). Sam's family party: 30 people, matching sweaters. Sam: 'this is my girlfriend, Lilly, with two L's' / 'It's one L.' Grandpa: how did you meet? Sam 'the coffee shop' + Lily 'the gym' at the same time; Sam saves it: 'she comes in after the gym, every day'. His mom whispers: he's never brought anyone home, he's talked about the coffee shop girl for a WHOLE YEAR. Lily looks at Sam, Sam looks at the floor (blush). Little sister points up: mistletoe; 30 people chant KISS. Lily's phone: video call from THE FAMILY, Grandma wants to meet Ethan. Xmas in 5 days.",
+          "choice": {
+            "A": "Answer the call",
+            "B": "Kiss him first"
+          },
+          "buffer_posts": {
+            "youtube": "6b1e25224e5641fbcc9fd025",
+            "instagram": "6b1e252374fb13340930edd4",
+            "tiktok": "6b1e25244e5641fbcc9fd034",
+            "dueAt": "2026-12-13T19:00:00+01:00",
+            "youtube_note": "YouTube post 6b1e25224e5641fbcc9fd025 no longer exists in Buffer (deleted on 13 Dec, not by the 05:31 run; IG+TikTok published)"
+          },
+          "votes": {
+            "youtube": "post deleted, no Short",
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Buffer metrics 14 Dec: IG 0 comments, TikTok 0 comments"
+          },
+          "result": "NO VOTES -> B (more dramatic): kiss him first"
+        },
+        {
+          "part": 4,
+          "folder": "d02p04",
+          "date": "2026-12-14",
+          "summary": "Nobody voted, so Lily kissed Sam first under the mistletoe (30 people cheering)... but her thumb hit the green button: 32 relatives watched live. Grandma: 'Is that Ethan?!' Sam's mom: 'Who's Ethan?' Lily to both families: 'It's his middle name.' Grandma invites Ethan + his family to Christmas; Sam's mom grabs the phone: 'We'd love to!' Both families at the same Christmas dinner, each thinks the relationship is real. Sam whispers: 'That kiss. Was that fake too?' Xmas in 4 days.",
+          "choice": {
+            "A": "It was fake",
+            "B": "It was real"
+          },
+          "buffer_posts": {
+            "youtube": "6b1f74424e5641fbcc0390c9",
+            "instagram": "6b1f7451cc218f1d97e8894d",
+            "tiktok": "6b1f74515764005428bccb1b",
+            "dueAt": "2026-12-14T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": "unread (stale metrics)",
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Buffer comment counts; vidIQ 0 credits"
+          },
+          "result": "NO READABLE VOTES -> A (more dramatic): she said it was fake (no vote claim in the video)"
+        },
+        {
+          "part": 5,
+          "folder": "d02p05",
+          "date": "2026-12-15",
+          "summary": "Lily panicked: 'It was fake. Obviously.' Sam: 'Right. Obviously.' and walked away. Next morning her cup says LILY, spelled right for the first time in a year (bad sign); he won't look at her. Sam texts: 'I'm out. Tell your family Ethan is sick.' But THE FAMILY chat: Grandma 'Ethan's family said YES!! 9 people!!', Mom bought 9 more stockings; Sam's mom texts Lily: 'He won't tell me what happened. We're still coming!' Xmas in 3 days: 2 families, 0 boyfriends.",
+          "choice": {
+            "A": "Tell Sam truth",
+            "B": "Confess to all"
+          },
+          "buffer_posts": {
+            "youtube": "6b20c66f54d6a426ba9ca6aa",
+            "instagram": "6b20c68176fbc494e99f7650",
+            "tiktok": "6b20c68254d6a426ba9cac73",
+            "dueAt": "2026-12-15T19:00:00+01:00"
+          }
+        }
+      ],
+      "status": "STOPPED 15 Dec 2026 (Arnau asked for a new format). Last part d02p05. Do not continue."
+    },
+    "S": {
+      "name": "MIRROR of series W (compat for the 05:10 vote task, whose prompt still says D and S)",
+      "family": "what-if survival / mystery, second person (YOU)",
+      "prefix": "w01",
+      "part_total": 5,
+      "last_part": 1,
+      "post_time": "23:00",
+      "last_choice": {
+        "A": "Tell her truth",
+        "B": "Close laptop"
+      },
+      "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
+      "next_story_vote": {
+        "folder": "s02p05",
+        "A": "Everyone's gone (you wake up and everyone has vanished)",
+        "B": "Your double (a stranger with your face knocks on your door)",
+        "start": "2026-12-14 as s03p01",
+        "result": "no votes (YT post failed; IG/TikTok 0 comments) -> B Your double (more dramatic)"
+      },
+      "history_s01": [
+        {
+          "part": 1,
+          "folder": "s01p01",
+          "date": "2026-12-02",
+          "summary": "Midnight alert, lights out, neighbor turns toward your window.",
+          "choice": {
+            "A": "Close the curtains and hide",
+            "B": "Wave at him"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "NO VOTES -> B (more dramatic): you waved"
+        },
+        {
+          "part": 2,
+          "folder": "s01p02",
+          "date": "2026-12-03",
+          "summary": "Nobody voted so you waved. He waved back too slowly; you blink and he's gone, his door wide open: it saw you. Dog shaking. Three knocks downstairs, Mom's voice: 'Honey, it's Mom. Open the door.' Mom never says honey. Real Mom texts: stuck at work until 6, whatever is at the door is NOT me.",
+          "buffer_posts": {
+            "youtube": "6b10f393d3dcc50e9515b8bf",
+            "instagram": "6b10f3935b599d9ceaaa9dc3",
+            "tiktok": "6b10f3945b599d9ceaaa9e1d",
+            "dueAt": "2026-12-03T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 1
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 9 / A 0 -> B: hide in the closet"
+        },
+        {
+          "part": 3,
+          "folder": "s01p03",
+          "date": "2026-12-04",
+          "summary": "9-0 so you hid in the closet with your dog. The knocking stops; the front door creaks open by itself; slow footsteps on the stairs. Phone lights up: ALERT 3 OF 3 'It is inside a home on your street. Turn off every screen.' Light attracts it and your screen is the only light. Footsteps stop outside your door; a whisper through the slats in YOUR own voice: 'I know you're in there.'",
+          "choice": {
+            "A": "Throw the phone out",
+            "B": "Stay silent"
+          },
+          "buffer_posts": {
+            "youtube": "6b124718a18c5738a015dcae",
+            "instagram": "6b124719a18c5738a015dceb",
+            "tiktok": "6b124719a18c5738a015dd1a",
+            "dueAt": "2026-12-04T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 8
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 8 / A 1 -> B: stay silent"
+        },
+        {
+          "part": 4,
+          "folder": "s01p04",
+          "date": "2026-12-07",
+          "summary": "8-1 so you stayed silent, phone pressed to your chest. It whispered in your voice, then Mom's, then left the slats. Silent for hours. 5:58 AM: Mom's car headlights; Mom texts 'i'm home. so tired / coming in'. Through the slats you see it standing at the front door, waiting. Her keys are in the lock.",
+          "choice": {
+            "A": "Scream a warning",
+            "B": "Text her"
+          },
+          "buffer_posts": {
+            "youtube": "6b163b36214dac02093e3c7c",
+            "instagram": "6b163b37c54b0ff2c9868686",
+            "tiktok": "6b163b381a952c2c384f8b1e",
+            "dueAt": "2026-12-07T19:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 6
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "B 6 / A 1 -> B: text her"
+        },
+        {
+          "part": 5,
+          "folder": "s01p05",
+          "date": "2026-12-08",
+          "summary": "FINAL. 6-1 so you texted Mom 'don't come in, it's at the door'. The keys stopped, but it turned toward your phone light, rushed upstairs and opened your bedroom door. Mom's high beams and horn drew it outside; the sunrise melted it. ALL CLEAR. You open the closet: 'Honey, it's over.' Mom never says honey.",
+          "choice": {
+            "A": "Total blackout",
+            "B": "Everyone's gone"
+          },
+          "choice_note": "vote picks the next S story (s02)",
+          "buffer_posts": {
+            "youtube": "6b178bcdb0e92e6cb1c353da",
+            "instagram": "6b178bcd8f7a00e624f57d2c",
+            "tiktok": "6b178bcefefd84487b426ba0",
+            "dueAt": "2026-12-08T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 3,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 3 / B 0 -> next story: Total blackout (s02)"
+        }
+      ],
+      "completed_stories": [
+        {
+          "prefix": "s01",
+          "name": "Don't Look Outside",
+          "parts": 5,
+          "ended": "2026-12-08"
+        },
+        {
+          "prefix": "s02",
+          "name": "Total Blackout",
+          "parts": 5,
+          "ended": "2026-12-13"
+        }
+      ],
+      "history": [
+        {
+          "part": 1,
+          "folder": "s03p01",
+          "date": "2026-12-14",
+          "summary": "New story (no votes, so the creepier one): 3:12 AM the doorbell rings; the doorbell camera shows someone with your face, hair and pajamas. It waves exactly like you, eyes start to glow. Through the door in your voice: 'Hey. It's me. I forgot my key.' Mom texts: 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks open.",
+          "choice": {
+            "A": "Open the door",
+            "B": "Check your bed"
+          },
+          "buffer_posts": {
+            "youtube": "6b1f7452cc218f1d97e88a6e",
+            "instagram": "6b1f7453bee0e9daae211b2e",
+            "tiktok": "6b1f7454bee0e9daae211b48",
+            "dueAt": "2026-12-14T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": "unread (stale metrics)",
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Buffer comment counts; vidIQ 0 credits"
+          },
+          "result": "NO READABLE VOTES -> B (creepier): check your bed (no vote claim in the video)"
+        },
+        {
+          "part": 2,
+          "folder": "s03p02",
+          "date": "2026-12-15",
+          "summary": "You ignored the door and checked your bed: under the blanket, YOU, asleep. Its eyes open (glowing) and it smiles your smile; it whispers in your voice: 'At sunrise, only one of us stays.' Downstairs the front door clicks open: Mom let the door double in ('Why are your hands so cold?'). You: 'Mom. That's not me.' Mom: 'It says the same thing about you.' You look back: the bed is empty. Footsteps on the stairs; Mom at your door: 'Prove you're the real one.'",
+          "choice": {
+            "A": "Hide in closet",
+            "B": "Prove it to Mom"
+          },
+          "buffer_posts": {
+            "youtube": "NOT SCHEDULED: Buffer refused ('maximum number of posts YouTube allows in a day (1)')",
+            "instagram": "6b20c683116c75075ce23ec9",
+            "tiktok": "6b20c684116c75075ce23ed2",
+            "dueAt": "2026-12-15T23:00:00+01:00"
+          }
+        }
+      ],
+      "history_s02": [
+        {
+          "part": 1,
+          "folder": "s02p01",
+          "date": "2026-12-09",
+          "summary": "You chose Total Blackout (3-0). Winter storm, 11:59 PM: every light on Earth goes out. Phone: no signal, 9%. The whole city is dark except one house across the street. Neighbors walk out barefoot into the snow, eyes closed, toward it. Your little brother walks past you, eyes closed: 'it's calling us.'",
+          "choice": {
+            "A": "Grab him",
+            "B": "Follow him"
+          },
+          "buffer_posts": {
+            "youtube": "6b18dca6ee4647a4ea5a8f42",
+            "instagram": "6b18dca703621d50716a5984",
+            "tiktok": "6b18dca76c8b830c75fc1e36",
+            "dueAt": "2026-12-09T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Instagram not counted (consent wall); TikTok not counted"
+          },
+          "result": "A 1 / B 0 -> A: grab him"
+        },
+        {
+          "part": 2,
+          "folder": "s02p02",
+          "date": "2026-12-10",
+          "summary": "You chose grab him (1-0). Your brother is ice cold and drags you toward the door (he's 9, shouldn't be this strong). You wrap your arms around him and pull: his eyes open, crying, 'where am I?'. RULE: touching a sleepwalker wakes them up. Outside every sleepwalker stops, turns toward your house and opens their eyes (glowing, red pupils). Knock knock knock; feet shadows under the front door; neighbor: 'You woke him up. Give him back.'",
+          "choice": {
+            "A": "Block the door",
+            "B": "Run out the back"
+          },
+          "buffer_posts": {
+            "youtube": "6b1a2dfbeaf8fcd7aca51901",
+            "instagram": "6b1a2dfcdaef79825d7b304b",
+            "tiktok": "6b1a2dfddaef79825d7b3053",
+            "dueAt": "2026-12-10T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 1,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "TikTok not counted"
+          },
+          "result": "A 1 / B 0 -> A: block the door"
+        },
+        {
+          "part": 3,
+          "folder": "s02p03",
+          "date": "2026-12-11",
+          "summary": "You chose block the door (1-0). Couch against the door, knocking stops, silence. A tap on the window: every neighbor pressed against the glass, staring. Brother: 'They're not trying to get in. They're waiting for us to fall asleep.' 5% battery, 2:14 AM, sunrise in 5 hours. Your brother just yawned.",
+          "choice": {
+            "A": "Wait for dawn",
+            "B": "Go to the house"
+          },
+          "buffer_posts": {
+            "youtube": "6b1b7f9b623bb2854048f6bc",
+            "instagram": "6b1b7f9b623bb2854048f6bd",
+            "tiktok": "6b1b7f9c8bef3245b357a9aa",
+            "dueAt": "2026-12-11T23:00:00+01:00",
+            "youtube_error": "The daily posting limit for this channel has been reached (never published on YouTube)"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "YouTube post failed (daily posting limit); TikTok 0 comments"
+          },
+          "result": "NO VOTES -> B (more dramatic): go to the lit house"
+        },
+        {
+          "part": 4,
+          "folder": "s02p04",
+          "date": "2026-12-12",
+          "summary": "Nobody voted, so you went to the lit house. Couch moved, brother's hand, door open. You walk through a corridor of staring neighbors: they don't touch you, heads turning. Keep your eyes open. The lit house: door already open, empty for years. Inside every lamp on, every clock stopped at 11:59. In the middle: a little girl in a white nightgown, asleep, floating, glowing. Brother: 'She's the one calling us.' Door slams; all neighbors inside: 'Don't. Wake. Her.' Phone 3%.",
+          "choice": {
+            "A": "Wake her up",
+            "B": "Smash the lights"
+          },
+          "buffer_posts": {
+            "youtube": "6b1cd26ef30f22d706a7d729",
+            "instagram": "6b1cd26f6424bceeb2f988ca",
+            "tiktok": "6b1cd26fbc9ba00e324895d1",
+            "dueAt": "2026-12-12T23:00:00+01:00"
+          },
+          "votes": {
+            "youtube": {
+              "A": 0,
+              "B": 0
+            },
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "0 comments on all 3"
+          },
+          "result": "NO VOTES -> B (more dramatic): smash the lights"
+        },
+        {
+          "part": 5,
+          "folder": "s02p05",
+          "date": "2026-12-13",
+          "summary": "FINAL. Nobody voted, so you smashed the lights. First lamp: crash, a neighbor falls, blinks, 'where am I?'. RULE: every light you break wakes someone up. Crash x3, one by one they wake. Phone 1%: only one light left, HER. Brother: 'you have to wake her up.' You touch her hand (touch wakes sleepers), her glow goes out: total darkness. A tiny voice: 'Is it morning?' The clock ticks to 12:00, every light in the city comes back on. Everyone goes home, brother asleep in your room, safe. Then across the street another house turns its lights on. THE END? + vote for the next S story.",
+          "choice": {
+            "A": "Everyone's gone",
+            "B": "Your double"
+          },
+          "choice_note": "vote picks the next S story (s03)",
+          "buffer_posts": {
+            "youtube": "6b1e2524cc218f1d97847ba0",
+            "instagram": "6b1e25254e5641fbcc9fd037",
+            "tiktok": "6b1e25262efac0defcf7f8c1",
+            "dueAt": "2026-12-13T23:00:00+01:00",
+            "youtube_error": "The daily posting limit for this channel has been reached (S02 finale never published on YouTube; 3rd YouTube upload of 13 Dec after d02p03? and pilot t01p01 at 21:00)"
+          },
+          "votes": {
+            "youtube": "not published",
+            "instagram": {
+              "A": 0,
+              "B": 0
+            },
+            "tiktok": {
+              "A": 0,
+              "B": 0
+            },
+            "note": "Buffer metrics 14 Dec: IG 0 comments, TikTok 0 comments"
+          },
+          "result": "NO VOTES -> B (more dramatic): next story = Your Double (s03)"
+        }
+      ],
+      "bible_s02": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house. Part 4 (s02p04): nobody voted -> you went to the lit house through a corridor of staring neighbors (they don't touch you). Inside (E.extraBG.litRoom: lamps E.lamp, wall clock frozen at 11:59 E.stoppedClock): a little girl, white nightgown, long brown hair, asleep, floating and glowing (E.glowGirl) = the one 'calling'. All neighbors followed you in, door slammed, they whisper 'Don't. Wake. Her.' Phone 3%, 2:31 AM. Part 5 = ending (wake her vs smash the lights; remember: touching a sleeper wakes them) + vote for the next S story. Part 5 (s02p05, FINAL): smashing a lamp wakes one neighbor (E.lampX breaks, E.extraBG.litRoomBare); the girl was the last light; touching her woke her ('Is it morning?'); clock to 12:00 (E.wallClock), city lights back (E.globeOn); twist: another house on the street lights up (E.houseLights).",
+      "status": "COMPAT MIRROR: keep prefix/last_part/last_choice equal to series.W after every run. Never build S episodes.",
+      "archived_s03": {
+        "name": "Your Double",
+        "prefix": "s03",
+        "last_part": 2,
+        "last_choice": {
+          "A": "Hide in closet",
+          "B": "Prove it to Mom"
+        },
+        "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?)."
+      }
+    },
+    "R": {
+      "name": "Rules of the Town",
+      "prefix": "r",
+      "last_rule": 1,
+      "post_times": [
+        "19:00",
+        "23:00"
+      ],
+      "youtube": "only the 19:00 episode (Buffer: 1 YouTube post per day)",
+      "rules_used": [
+        "Your height depends on how confident you are (r001)"
+      ],
+      "rules_vetoed": [],
+      "rule_ideas": [],
+      "history": [
+        {
+          "rule": 1,
+          "folder": "r001",
+          "date": "2026-12-15",
+          "summary": "Rule #1: your height depends on how confident you are. Brad at the gym 11 ft, Mom asking for the manager 9 ft, me asking for extra ketchup knee height; I said hi to Emma and grew to 8 ft; she said 'Sorry... who are you?' and I shrank to 2 inches; now I live in a shoe. Loops into the hook.",
+          "buffer_posts": {
+            "instagram": "6b2188e3775bf43bef02c703",
+            "tiktok": "6b2188e4f3e0f254b8fa7fb6",
+            "youtube": "none (daily YouTube slot used by d02p05)",
+            "dueAt": "2026-12-15T21:00:00+01:00"
+          }
+        }
+      ],
+      "town_cast": {
+        "Brad": "blocky orange tank top, blond, smug",
+        "Mom": "blocky purple cardigan, long brown hair",
+        "Emma": "blocky pink shirt, long auburn hair",
+        "me": "blocky green shirt, brown hair"
+      },
+      "status": "REJECTED by Arnau 15 Dec 2026 (r001 deleted from Buffer before publishing). Do not continue."
+    },
+    "W": {
+      "name": "The Toast",
+      "family": "drama / betrayal, characters speak (no narrator)",
+      "prefix": "w01",
+      "part_total": 7,
+      "last_part": 1,
+      "post_time": "19:00",
+      "last_choice": {
+        "A": "Tell her truth",
+        "B": "Close laptop"
+      },
+      "cast": {
+        "jess": "af_bella",
+        "emily": "af_heart",
+        "ryan": "am_fenrir",
+        "chloe": "af_sarah",
+        "mom": "af_kore",
+        "guest": "af_nicole",
+        "guest2": "am_echo"
+      },
+      "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'",
+      "history": [
+        {
+          "part": 1,
+          "folder": "w01p01",
+          "date": "2026-12-16",
+          "summary": "Jess's toast at her sister Emily's wedding: Chloe's text pops on the big screen from Ryan's laptop ('last night can never happen again. delete my number.'); 200 guests see it; Chloe texts again live from table 1 ('and stop saying you'll tell her'); Chloe: 'Emily... I'm so sorry.'; Ryan to Jess: 'Close it. You promised.'; Emily: 'Jess... you knew?'",
+          "choice": {
+            "A": "Tell her truth",
+            "B": "Close laptop"
+          },
+          "buffer_posts": {
+            "youtube": "6b21c312fd8f7c921cd3c24b",
+            "instagram": "6b21c3127c4af8f7e6aab3d2",
+            "tiktok": "6b21c313807eb274112ce528",
+            "dueAt": "2026-12-16T19:00:00+01:00"
+          }
+        }
+      ]
     }
-   ],
-   "history_d01": [
-    {
-     "part": 1,
-     "folder": "d01p01",
-     "date": "2026-12-02",
-     "summary": "Noah accidentally sends 'I think I'm in love with you' to the whole class chat; Maya types then stops.",
-     "choice": {
-      "A": "Say he got hacked",
-      "B": "Own it and ask her to prom"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 1
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "TIE 1-1 -> B (more dramatic): own it"
-    },
-    {
-     "part": 2,
-     "folder": "d01p02",
-     "date": "2026-12-03",
-     "summary": "Tie 1-1 so Noah owned it: 'yes it was for you maya. prom?' in the class chat. Seen by 47, 12 skulls; Tyler: 'she already said no to 3 guys'. Maya posts a story with two prom tickets, caption 'guess who...', then DMs: 'meet me at my locker, 7:45, come alone'. Jake: 'bro DON'T go, I know who the 2nd ticket is for'.",
-     "buffer_posts": {
-      "youtube": "6b10f388f2ff418fa8ad35f1",
-      "instagram": "6b10f3886393f7b525ddaf6c",
-      "tiktok": "6b10f389f2ff418fa8ad3641",
-      "dueAt": "2026-12-03T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 1
-      },
-      "instagram": {
-       "A": 7,
-       "B": 0
-      },
-      "note": "TikTok not counted; IG usernames not visible"
-     },
-     "result": "A 7 / B 1 -> A: go meet Maya alone"
-    },
-    {
-     "part": 3,
-     "folder": "d01p03",
-     "date": "2026-12-04",
-     "summary": "7-1 so Noah went alone to Maya's locker at 7:45 with flowers. She pulls out the 2nd prom ticket: it says JAKE. 'Can you give this to him? And maybe delete that message, it's kinda weird.' Tyler filmed it and posted 'POV: he thought it was for him' (300 views in 10 min). Jake texts: 'bro, i was gonna say no to her. for you.'",
-     "choice": {
-      "A": "Give Jake the ticket",
-      "B": "Rip it up"
-     },
-     "buffer_posts": {
-      "youtube": "6b12470cbc85def9b1ac34e1",
-      "instagram": "6b12470dbc85def9b1ac350c",
-      "tiktok": "6b12470df33bf60cfdaca006",
-      "dueAt": "2026-12-04T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 4,
-       "B": 1
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 4 / B 1 -> A: give Jake the ticket"
-    },
-    {
-     "part": 4,
-     "folder": "d01p04",
-     "date": "2026-12-07",
-     "summary": "4-1 so Noah gave Jake the ticket. Jake ('bro... you sure?') walks to Maya's table at lunch and says no in front of everyone: 'You should have asked Noah.' 200 people stare at Noah; Maya, red, asks him 'Did you tell him to say that?'. Tyler posts 'TICKET BOY part 2' (12,000 views). 9 PM Maya texts: 'call me. now. you get ONE chance'.",
-     "choice": {
-      "A": "Call Maya",
-      "B": "Leave her on read"
-     },
-     "buffer_posts": {
-      "youtube": "6b163b44c54b0ff2c986893f",
-      "instagram": "6b163b44c706e62d56327d80",
-      "tiktok": "6b163b4533eb5c4cdc735f5b",
-      "dueAt": "2026-12-07T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "NO VOTES -> B (more dramatic): Noah panicked and left her on read"
-    },
-    {
-     "part": 5,
-     "folder": "d01p05",
-     "date": "2026-12-08",
-     "summary": "Nobody voted, so Noah panicked and left Maya on read for 12 hours ('wow', 'ok'). Next morning she gave her spare prom ticket to Tyler, who waved it in Noah's face: 'Thanks, Ticket Boy.' Whole hallway laughs; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance... unless you have something to say'.",
-     "choice": {
-      "A": "Tell the truth",
-      "B": "Make her jealous"
-     },
-     "buffer_posts": {
-      "youtube": "6b178bcb633bd0885bb279a4",
-      "instagram": "6b178bcb2b7208a76148afbc",
-      "tiktok": "6b178bcc633bd0885bb27a44",
-      "dueAt": "2026-12-08T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 2,
-       "B": 1
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 2 / B 1 -> A: tell the truth"
-    },
-    {
-     "part": 6,
-     "folder": "d01p06",
-     "date": "2026-12-09",
-     "summary": "2-1 so Noah texted Maya the truth ('i never told jake to say no / the message was real / i still like you'). Seen, typing, stops. Maya: 'why didn't you just SAY that', 'tyler has my ticket now', 'if you mean it, ask me in person', 'tomorrow. lunch. in front of everyone'. Next day at lunch: 200 people, Tyler filming (REC), Maya waiting; Tyler waves her ticket: 'You won't do it, Ticket Boy.'",
-     "choice": {
-      "A": "Big promposal",
-      "B": "Steal the ticket"
-     },
-     "buffer_posts": {
-      "youtube": "6b18dc0c03621d50716a28ed",
-      "instagram": "6b18dc146c8b830c75fbf0fc",
-      "tiktok": "6b18dc159deff8d778e96e99",
-      "dueAt": "2026-12-09T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 3,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Instagram not counted (consent wall); TikTok not counted"
-     },
-     "result": "A 3 / B 0 -> A: big promposal"
-    },
-    {
-     "part": 7,
-     "folder": "d01p07",
-     "date": "2026-12-10",
-     "summary": "FINALE. 3-0 big promposal: Noah climbed onto a cafeteria table in front of 200 people with a sign ('SENT IT TO 47. MEANT IT FOR 1. MAYA, PROM?'). Silence; Tyler filming yells 'cringe!'; Jake starts clapping, then the whole cafeteria. Maya takes her ticket back from Tyler and hands it to Noah: 'Yes. Obviously.' Prom night slow dance. Tyler posts 'Ticket Boy: the finale' -> 2,000,000 views, nobody's laughing. THE END + vote for the next 7-day story.",
-     "choice": {
-      "A": "Fake BF for Xmas",
-      "B": "Reply-all fail"
-     },
-     "buffer_posts": {
-      "youtube": "6b1a2df0c0e3979f17c6cd9d",
-      "instagram": "6b1a2df0263843d08b3f6fc1",
-      "tiktok": "6b1a2df1563a660e279ac615",
-      "dueAt": "2026-12-10T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 1,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 1 / B 0 -> next story: Fake boyfriend for Christmas (d02)"
-    }
-   ],
-   "bible_d01": "Noah (blue hoodie, kevinSVG with outfit {greasy:0, headset:false, hoodie:'#2f6fd6'}), crush Maya (avatar long hair, pink), best friend Jake ('bro'), class clown Tyler. He sent 'I think I'm in love with you' to the 47-person class group chat by accident; someone screenshotted it; Maya started typing then stopped. Prom in 7 days. Day 7 = prom night finale. Day 3: Maya's 2nd ticket is for JAKE (she asked Noah to deliver it and to delete his message); Tyler posted the clip; Jake says he'd say no to her for Noah. Prom in 5 days after Day 3. Day 4: Jake said NO to Maya in the cafeteria ('you should have asked Noah'); Maya thinks Noah set it up; Tyler's 'Ticket Boy part 2' has 12K views; Maya gave Noah ONE chance (call at 9 PM). Prom in 4 days after Day 4 (story days skip the 5-6 Dec gap: Day N = prom in 8-N days). Jake drawn as Noah's body with green hoodie + red backwards cap (E.jake). Day 5: nobody voted so Noah panicked and left Maya on read (Read 9:01 PM; Maya: 'wow', 'ok'). Next morning Maya gave her spare prom ticket to TYLER (drawn as Noah's body + orange hoodie + yellow beanie, E.tyler); Tyler waved it at Noah: 'Thanks, Ticket Boy.'; the hallway laughed; Jake: 'bro. you fumbled.' 10 PM Maya: 'you had one chance' / 'unless you have something to say'. Prom in 3 days after Day 5. Day 6: 2-1 tell the truth: Noah texted Maya the truth; she replied Tyler has her ticket and dared him to ask her in person at lunch in front of everyone. Lunch (cafeteria), 200 people, Tyler filming and waving her ticket ('You won't do it, Ticket Boy.'). Prom in 2 days on Day 6. Day 7 = FINALE: resolve the A/B (big promposal vs steal the ticket back) AND show prom night; end card should tease the next D story (vote between two new 7-day premises). FINISHED on 10 Dec (d01p07): big promposal on the cafeteria table, Maya said yes, prom slow dance, Tyler's finale clip 2M views. Next D story = d02 per next_story_vote.",
-   "history": [
-    {
-     "part": 1,
-     "folder": "d02p01",
-     "date": "2026-12-11",
-     "summary": "Lily panicked when Grandma asked 'still single?' and invented a boyfriend, Ethan. Grandma told the family chat (31 hearts), Mom bought him a stocking, Aunt Linda wants a pic of them tonight. Ethan has 6 hours to exist.",
-     "choice": {
-      "A": "Fake the photo",
-      "B": "Ask a real guy"
-     },
-     "buffer_posts": {
-      "youtube": "6b1b7f8af8a960ad80ea0332",
-      "instagram": "6b1b7f99d26164b7b9e78f4e",
-      "tiktok": "6b1b7f9a661563a3c283c717",
-      "dueAt": "2026-12-11T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 2
-      },
-      "instagram": {
-       "A": 0,
-       "B": 1
-      },
-      "note": "TikTok 0 comments; 'Bi' not counted"
-     },
-     "result": "A 0 / B 3 -> B: ask a real guy"
-    },
-    {
-     "part": 2,
-     "folder": "d02p02",
-     "date": "2026-12-12",
-     "summary": "3-0 ask a real guy. Her contacts: ex, cousin, dentist. So she asked Sam, the barista who spells her name wrong every day ('LILLY'), to pretend for one photo. He stared 5 seconds: 'Smile.' Photo 'me + Ethan' in the family chat: 31 hearts, Grandma 'He's so handsome!!'. Aunt Linda: 'Why does his name tag say SAM?' Lily: 'It's his middle name.' Sam texts: 'I'll do your Christmas. But you have to be MY girlfriend at MY family's party. TOMORROW.' Xmas in 6 days, two fake relationships.",
-     "choice": {
-      "A": "Accept his deal",
-      "B": "Find another guy"
-     },
-     "buffer_posts": {
-      "youtube": "6b1cd260eb81417f37ed083b",
-      "instagram": "6b1cd261669944ad5fb449ce",
-      "tiktok": "6b1cd261669944ad5fb449dd",
-      "dueAt": "2026-12-12T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": "2 comments, unread",
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": "2 comments, unread",
-      "note": "vidIQ out of credits"
-     },
-     "result": "UNREAD (4 comments on YT/TikTok could not be read) -> A: accept his deal (no vote claim in the video)"
-    },
-    {
-     "part": 3,
-     "folder": "d02p03",
-     "date": "2026-12-13",
-     "summary": "Lily took Sam's deal (votes unreadable, no vote claim). Sam's family party: 30 people, matching sweaters. Sam: 'this is my girlfriend, Lilly, with two L's' / 'It's one L.' Grandpa: how did you meet? Sam 'the coffee shop' + Lily 'the gym' at the same time; Sam saves it: 'she comes in after the gym, every day'. His mom whispers: he's never brought anyone home, he's talked about the coffee shop girl for a WHOLE YEAR. Lily looks at Sam, Sam looks at the floor (blush). Little sister points up: mistletoe; 30 people chant KISS. Lily's phone: video call from THE FAMILY, Grandma wants to meet Ethan. Xmas in 5 days.",
-     "choice": {
-      "A": "Answer the call",
-      "B": "Kiss him first"
-     },
-     "buffer_posts": {
-      "youtube": "6b1e25224e5641fbcc9fd025",
-      "instagram": "6b1e252374fb13340930edd4",
-      "tiktok": "6b1e25244e5641fbcc9fd034",
-      "dueAt": "2026-12-13T19:00:00+01:00",
-      "youtube_note": "YouTube post 6b1e25224e5641fbcc9fd025 no longer exists in Buffer (deleted on 13 Dec, not by the 05:31 run; IG+TikTok published)"
-     },
-     "votes": {
-      "youtube": "post deleted, no Short",
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Buffer metrics 14 Dec: IG 0 comments, TikTok 0 comments"
-     },
-     "result": "NO VOTES -> B (more dramatic): kiss him first"
-    },
-    {
-     "part": 4,
-     "folder": "d02p04",
-     "date": "2026-12-14",
-     "summary": "Nobody voted, so Lily kissed Sam first under the mistletoe (30 people cheering)... but her thumb hit the green button: 32 relatives watched live. Grandma: 'Is that Ethan?!' Sam's mom: 'Who's Ethan?' Lily to both families: 'It's his middle name.' Grandma invites Ethan + his family to Christmas; Sam's mom grabs the phone: 'We'd love to!' Both families at the same Christmas dinner, each thinks the relationship is real. Sam whispers: 'That kiss. Was that fake too?' Xmas in 4 days.",
-     "choice": {
-      "A": "It was fake",
-      "B": "It was real"
-     },
-     "buffer_posts": {
-      "youtube": "6b1f74424e5641fbcc0390c9",
-      "instagram": "6b1f7451cc218f1d97e8894d",
-      "tiktok": "6b1f74515764005428bccb1b",
-      "dueAt": "2026-12-14T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": "unread (stale metrics)",
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Buffer comment counts; vidIQ 0 credits"
-     },
-     "result": "NO READABLE VOTES -> A (more dramatic): she said it was fake (no vote claim in the video)"
-    },
-    {
-     "part": 5,
-     "folder": "d02p05",
-     "date": "2026-12-15",
-     "summary": "Lily panicked: 'It was fake. Obviously.' Sam: 'Right. Obviously.' and walked away. Next morning her cup says LILY, spelled right for the first time in a year (bad sign); he won't look at her. Sam texts: 'I'm out. Tell your family Ethan is sick.' But THE FAMILY chat: Grandma 'Ethan's family said YES!! 9 people!!', Mom bought 9 more stockings; Sam's mom texts Lily: 'He won't tell me what happened. We're still coming!' Xmas in 3 days: 2 families, 0 boyfriends.",
-     "choice": {
-      "A": "Tell Sam truth",
-      "B": "Confess to all"
-     },
-     "buffer_posts": {
-      "youtube": "6b20c66f54d6a426ba9ca6aa",
-      "instagram": "6b20c68176fbc494e99f7650",
-      "tiktok": "6b20c68254d6a426ba9cac73",
-      "dueAt": "2026-12-15T19:00:00+01:00"
-     }
-    }
-   ],
-   "status": "STOPPED 15 Dec 2026 (Arnau asked for a new format). Last part d02p05. Do not continue."
   },
-  "S": {
-   "name": "MIRROR of series W (compat for the 05:10 vote task, whose prompt still says D and S)",
-   "family": "what-if survival / mystery, second person (YOU)",
-   "prefix": "w01",
-   "part_total": 5,
-   "last_part": 1,
-   "post_time": "23:00",
-   "last_choice": {
-    "A": "Tell her truth",
-    "B": "Close laptop"
-   },
-   "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
-   "next_story_vote": {
-    "folder": "s02p05",
-    "A": "Everyone's gone (you wake up and everyone has vanished)",
-    "B": "Your double (a stranger with your face knocks on your door)",
-    "start": "2026-12-14 as s03p01",
-    "result": "no votes (YT post failed; IG/TikTok 0 comments) -> B Your double (more dramatic)"
-   },
-   "history_s01": [
-    {
-     "part": 1,
-     "folder": "s01p01",
-     "date": "2026-12-02",
-     "summary": "Midnight alert, lights out, neighbor turns toward your window.",
-     "choice": {
-      "A": "Close the curtains and hide",
-      "B": "Wave at him"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "NO VOTES -> B (more dramatic): you waved"
-    },
-    {
-     "part": 2,
-     "folder": "s01p02",
-     "date": "2026-12-03",
-     "summary": "Nobody voted so you waved. He waved back too slowly; you blink and he's gone, his door wide open: it saw you. Dog shaking. Three knocks downstairs, Mom's voice: 'Honey, it's Mom. Open the door.' Mom never says honey. Real Mom texts: stuck at work until 6, whatever is at the door is NOT me.",
-     "buffer_posts": {
-      "youtube": "6b10f393d3dcc50e9515b8bf",
-      "instagram": "6b10f3935b599d9ceaaa9dc3",
-      "tiktok": "6b10f3945b599d9ceaaa9e1d",
-      "dueAt": "2026-12-03T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 8
-      },
-      "instagram": {
-       "A": 0,
-       "B": 1
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "B 9 / A 0 -> B: hide in the closet"
-    },
-    {
-     "part": 3,
-     "folder": "s01p03",
-     "date": "2026-12-04",
-     "summary": "9-0 so you hid in the closet with your dog. The knocking stops; the front door creaks open by itself; slow footsteps on the stairs. Phone lights up: ALERT 3 OF 3 'It is inside a home on your street. Turn off every screen.' Light attracts it and your screen is the only light. Footsteps stop outside your door; a whisper through the slats in YOUR own voice: 'I know you're in there.'",
-     "choice": {
-      "A": "Throw the phone out",
-      "B": "Stay silent"
-     },
-     "buffer_posts": {
-      "youtube": "6b124718a18c5738a015dcae",
-      "instagram": "6b124719a18c5738a015dceb",
-      "tiktok": "6b124719a18c5738a015dd1a",
-      "dueAt": "2026-12-04T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 8
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "B 8 / A 1 -> B: stay silent"
-    },
-    {
-     "part": 4,
-     "folder": "s01p04",
-     "date": "2026-12-07",
-     "summary": "8-1 so you stayed silent, phone pressed to your chest. It whispered in your voice, then Mom's, then left the slats. Silent for hours. 5:58 AM: Mom's car headlights; Mom texts 'i'm home. so tired / coming in'. Through the slats you see it standing at the front door, waiting. Her keys are in the lock.",
-     "choice": {
-      "A": "Scream a warning",
-      "B": "Text her"
-     },
-     "buffer_posts": {
-      "youtube": "6b163b36214dac02093e3c7c",
-      "instagram": "6b163b37c54b0ff2c9868686",
-      "tiktok": "6b163b381a952c2c384f8b1e",
-      "dueAt": "2026-12-07T19:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 6
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "B 6 / A 1 -> B: text her"
-    },
-    {
-     "part": 5,
-     "folder": "s01p05",
-     "date": "2026-12-08",
-     "summary": "FINAL. 6-1 so you texted Mom 'don't come in, it's at the door'. The keys stopped, but it turned toward your phone light, rushed upstairs and opened your bedroom door. Mom's high beams and horn drew it outside; the sunrise melted it. ALL CLEAR. You open the closet: 'Honey, it's over.' Mom never says honey.",
-     "choice": {
-      "A": "Total blackout",
-      "B": "Everyone's gone"
-     },
-     "choice_note": "vote picks the next S story (s02)",
-     "buffer_posts": {
-      "youtube": "6b178bcdb0e92e6cb1c353da",
-      "instagram": "6b178bcd8f7a00e624f57d2c",
-      "tiktok": "6b178bcefefd84487b426ba0",
-      "dueAt": "2026-12-08T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 3,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 3 / B 0 -> next story: Total blackout (s02)"
-    }
-   ],
-   "completed_stories": [
-    {
-     "prefix": "s01",
-     "name": "Don't Look Outside",
-     "parts": 5,
-     "ended": "2026-12-08"
-    },
-    {
-     "prefix": "s02",
-     "name": "Total Blackout",
-     "parts": 5,
-     "ended": "2026-12-13"
-    }
-   ],
-   "history": [
-    {
-     "part": 1,
-     "folder": "s03p01",
-     "date": "2026-12-14",
-     "summary": "New story (no votes, so the creepier one): 3:12 AM the doorbell rings; the doorbell camera shows someone with your face, hair and pajamas. It waves exactly like you, eyes start to glow. Through the door in your voice: 'Hey. It's me. I forgot my key.' Mom texts: 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks open.",
-     "choice": {
-      "A": "Open the door",
-      "B": "Check your bed"
-     },
-     "buffer_posts": {
-      "youtube": "6b1f7452cc218f1d97e88a6e",
-      "instagram": "6b1f7453bee0e9daae211b2e",
-      "tiktok": "6b1f7454bee0e9daae211b48",
-      "dueAt": "2026-12-14T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": "unread (stale metrics)",
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Buffer comment counts; vidIQ 0 credits"
-     },
-     "result": "NO READABLE VOTES -> B (creepier): check your bed (no vote claim in the video)"
-    },
-    {
-     "part": 2,
-     "folder": "s03p02",
-     "date": "2026-12-15",
-     "summary": "You ignored the door and checked your bed: under the blanket, YOU, asleep. Its eyes open (glowing) and it smiles your smile; it whispers in your voice: 'At sunrise, only one of us stays.' Downstairs the front door clicks open: Mom let the door double in ('Why are your hands so cold?'). You: 'Mom. That's not me.' Mom: 'It says the same thing about you.' You look back: the bed is empty. Footsteps on the stairs; Mom at your door: 'Prove you're the real one.'",
-     "choice": {
-      "A": "Hide in closet",
-      "B": "Prove it to Mom"
-     },
-     "buffer_posts": {
-      "youtube": "NOT SCHEDULED: Buffer refused ('maximum number of posts YouTube allows in a day (1)')",
-      "instagram": "6b20c683116c75075ce23ec9",
-      "tiktok": "6b20c684116c75075ce23ed2",
-      "dueAt": "2026-12-15T23:00:00+01:00"
-     }
-    }
-   ],
-   "history_s02": [
-    {
-     "part": 1,
-     "folder": "s02p01",
-     "date": "2026-12-09",
-     "summary": "You chose Total Blackout (3-0). Winter storm, 11:59 PM: every light on Earth goes out. Phone: no signal, 9%. The whole city is dark except one house across the street. Neighbors walk out barefoot into the snow, eyes closed, toward it. Your little brother walks past you, eyes closed: 'it's calling us.'",
-     "choice": {
-      "A": "Grab him",
-      "B": "Follow him"
-     },
-     "buffer_posts": {
-      "youtube": "6b18dca6ee4647a4ea5a8f42",
-      "instagram": "6b18dca703621d50716a5984",
-      "tiktok": "6b18dca76c8b830c75fc1e36",
-      "dueAt": "2026-12-09T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Instagram not counted (consent wall); TikTok not counted"
-     },
-     "result": "A 1 / B 0 -> A: grab him"
-    },
-    {
-     "part": 2,
-     "folder": "s02p02",
-     "date": "2026-12-10",
-     "summary": "You chose grab him (1-0). Your brother is ice cold and drags you toward the door (he's 9, shouldn't be this strong). You wrap your arms around him and pull: his eyes open, crying, 'where am I?'. RULE: touching a sleepwalker wakes them up. Outside every sleepwalker stops, turns toward your house and opens their eyes (glowing, red pupils). Knock knock knock; feet shadows under the front door; neighbor: 'You woke him up. Give him back.'",
-     "choice": {
-      "A": "Block the door",
-      "B": "Run out the back"
-     },
-     "buffer_posts": {
-      "youtube": "6b1a2dfbeaf8fcd7aca51901",
-      "instagram": "6b1a2dfcdaef79825d7b304b",
-      "tiktok": "6b1a2dfddaef79825d7b3053",
-      "dueAt": "2026-12-10T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 1,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "TikTok not counted"
-     },
-     "result": "A 1 / B 0 -> A: block the door"
-    },
-    {
-     "part": 3,
-     "folder": "s02p03",
-     "date": "2026-12-11",
-     "summary": "You chose block the door (1-0). Couch against the door, knocking stops, silence. A tap on the window: every neighbor pressed against the glass, staring. Brother: 'They're not trying to get in. They're waiting for us to fall asleep.' 5% battery, 2:14 AM, sunrise in 5 hours. Your brother just yawned.",
-     "choice": {
-      "A": "Wait for dawn",
-      "B": "Go to the house"
-     },
-     "buffer_posts": {
-      "youtube": "6b1b7f9b623bb2854048f6bc",
-      "instagram": "6b1b7f9b623bb2854048f6bd",
-      "tiktok": "6b1b7f9c8bef3245b357a9aa",
-      "dueAt": "2026-12-11T23:00:00+01:00",
-      "youtube_error": "The daily posting limit for this channel has been reached (never published on YouTube)"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "YouTube post failed (daily posting limit); TikTok 0 comments"
-     },
-     "result": "NO VOTES -> B (more dramatic): go to the lit house"
-    },
-    {
-     "part": 4,
-     "folder": "s02p04",
-     "date": "2026-12-12",
-     "summary": "Nobody voted, so you went to the lit house. Couch moved, brother's hand, door open. You walk through a corridor of staring neighbors: they don't touch you, heads turning. Keep your eyes open. The lit house: door already open, empty for years. Inside every lamp on, every clock stopped at 11:59. In the middle: a little girl in a white nightgown, asleep, floating, glowing. Brother: 'She's the one calling us.' Door slams; all neighbors inside: 'Don't. Wake. Her.' Phone 3%.",
-     "choice": {
-      "A": "Wake her up",
-      "B": "Smash the lights"
-     },
-     "buffer_posts": {
-      "youtube": "6b1cd26ef30f22d706a7d729",
-      "instagram": "6b1cd26f6424bceeb2f988ca",
-      "tiktok": "6b1cd26fbc9ba00e324895d1",
-      "dueAt": "2026-12-12T23:00:00+01:00"
-     },
-     "votes": {
-      "youtube": {
-       "A": 0,
-       "B": 0
-      },
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "0 comments on all 3"
-     },
-     "result": "NO VOTES -> B (more dramatic): smash the lights"
-    },
-    {
-     "part": 5,
-     "folder": "s02p05",
-     "date": "2026-12-13",
-     "summary": "FINAL. Nobody voted, so you smashed the lights. First lamp: crash, a neighbor falls, blinks, 'where am I?'. RULE: every light you break wakes someone up. Crash x3, one by one they wake. Phone 1%: only one light left, HER. Brother: 'you have to wake her up.' You touch her hand (touch wakes sleepers), her glow goes out: total darkness. A tiny voice: 'Is it morning?' The clock ticks to 12:00, every light in the city comes back on. Everyone goes home, brother asleep in your room, safe. Then across the street another house turns its lights on. THE END? + vote for the next S story.",
-     "choice": {
-      "A": "Everyone's gone",
-      "B": "Your double"
-     },
-     "choice_note": "vote picks the next S story (s03)",
-     "buffer_posts": {
-      "youtube": "6b1e2524cc218f1d97847ba0",
-      "instagram": "6b1e25254e5641fbcc9fd037",
-      "tiktok": "6b1e25262efac0defcf7f8c1",
-      "dueAt": "2026-12-13T23:00:00+01:00",
-      "youtube_error": "The daily posting limit for this channel has been reached (S02 finale never published on YouTube; 3rd YouTube upload of 13 Dec after d02p03? and pilot t01p01 at 21:00)"
-     },
-     "votes": {
-      "youtube": "not published",
-      "instagram": {
-       "A": 0,
-       "B": 0
-      },
-      "tiktok": {
-       "A": 0,
-       "B": 0
-      },
-      "note": "Buffer metrics 14 Dec: IG 0 comments, TikTok 0 comments"
-     },
-     "result": "NO VOTES -> B (more dramatic): next story = Your Double (s03)"
-    }
-   ],
-   "bible_s02": "s02 'Total Blackout' (chat chose it 3-0 on s01p05). Second person (YOU). Winter storm, 11:59 PM: every light on Earth goes out at the same second; your phone: no service, 9% battery. From your window the whole city is dark EXCEPT one house across the street with every light on (E.litHouse on streetNight, house index 2). Neighbors open their doors one by one and walk out into the snow in pajamas, barefoot, eyes closed (E.sleepwalker), all toward that one lit house. Your little brother (blue striped pajamas, brown hair) walks past you in the hallway (hallNight), eyes closed, whispers 'it's calling us', heads for the front door (light under it). RULES so far: people who were asleep when the lights died sleepwalk toward the light; you were awake. Keep for later parts: who/what is in the lit house; the light is 'calling'; battery % as a clock (9% now); dawn/power-restore as possible ending. Assets: E.globeLights, E.snow, E.snowGround, E.litHouse, E.sleepwalker(back/arms/talk), E.phoneStatus. Part 5 = ending + vote for next S story. Part 2 (s02p02): grabbing/hugging a sleepwalker WAKES them (brother is awake now, scared, crying). After that, all sleepwalkers on the street stopped, turned to YOUR house and opened their eyes (E.sleepwalker stare:true = glowing eyes, red pupils: they are no longer 'asleep', something controls them). The neighbor knocks: 'You woke him up. Give him back.' Battery still ~7-9% (not shown in part 2). New assets: E.povGrab (your arms, red sleeves), E.feetUnderDoor, sleepwalker open/tears/stare. Part 3 (s02p03): you and your brother pushed the couch (E.couch) against the front door; the knocking stopped. Then every neighbor pressed hands and staring faces against your windows (E.palms + sleepwalker stare behind E.windowPOV). NEW RULE: they're not trying to get in, they're waiting for you to fall asleep (falling asleep = they take you). Phone 5%, 2:14 AM, sunrise in 5 hours. Your brother just yawned. Choice: A wait for dawn / B go to the lit house. Part 4 (s02p04): nobody voted -> you went to the lit house through a corridor of staring neighbors (they don't touch you). Inside (E.extraBG.litRoom: lamps E.lamp, wall clock frozen at 11:59 E.stoppedClock): a little girl, white nightgown, long brown hair, asleep, floating and glowing (E.glowGirl) = the one 'calling'. All neighbors followed you in, door slammed, they whisper 'Don't. Wake. Her.' Phone 3%, 2:31 AM. Part 5 = ending (wake her vs smash the lights; remember: touching a sleeper wakes them) + vote for the next S story. Part 5 (s02p05, FINAL): smashing a lamp wakes one neighbor (E.lampX breaks, E.extraBG.litRoomBare); the girl was the last light; touching her woke her ('Is it morning?'); clock to 12:00 (E.wallClock), city lights back (E.globeOn); twist: another house on the street lights up (E.houseLights).",
-   "status": "COMPAT MIRROR: keep prefix/last_part/last_choice equal to series.W after every run. Never build S episodes.",
-   "archived_s03": {
-    "name": "Your Double",
-    "prefix": "s03",
-    "last_part": 2,
-    "last_choice": {
-     "A": "Hide in closet",
-     "B": "Prove it to Mom"
-    },
-    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?)."
-   }
-  },
-  "R": {
-   "name": "Rules of the Town",
-   "prefix": "r",
-   "last_rule": 1,
-   "post_times": [
-    "19:00",
-    "23:00"
-   ],
-   "youtube": "only the 19:00 episode (Buffer: 1 YouTube post per day)",
-   "rules_used": [
-    "Your height depends on how confident you are (r001)"
-   ],
-   "rules_vetoed": [],
-   "rule_ideas": [],
-   "history": [
-    {
-     "rule": 1,
-     "folder": "r001",
-     "date": "2026-12-15",
-     "summary": "Rule #1: your height depends on how confident you are. Brad at the gym 11 ft, Mom asking for the manager 9 ft, me asking for extra ketchup knee height; I said hi to Emma and grew to 8 ft; she said 'Sorry... who are you?' and I shrank to 2 inches; now I live in a shoe. Loops into the hook.",
-     "buffer_posts": {
-      "instagram": "6b2188e3775bf43bef02c703",
-      "tiktok": "6b2188e4f3e0f254b8fa7fb6",
-      "youtube": "none (daily YouTube slot used by d02p05)",
-      "dueAt": "2026-12-15T21:00:00+01:00"
-     }
-    }
-   ],
-   "town_cast": {
-    "Brad": "blocky orange tank top, blond, smug",
-    "Mom": "blocky purple cardigan, long brown hair",
-    "Emma": "blocky pink shirt, long auburn hair",
-    "me": "blocky green shirt, brown hair"
-   },
-   "status": "REJECTED by Arnau 15 Dec 2026 (r001 deleted from Buffer before publishing). Do not continue."
-  },
-  "W": {
-   "name": "The Toast",
-   "family": "drama / betrayal, characters speak (no narrator)",
-   "prefix": "w01",
-   "part_total": 7,
-   "last_part": 1,
-   "post_time": "19:00",
-   "last_choice": {
-    "A": "Tell her truth",
-    "B": "Close laptop"
-   },
-   "cast": {
-    "jess": "af_bella",
-    "emily": "af_heart",
-    "ryan": "am_fenrir",
-    "chloe": "af_sarah",
-    "mom": "af_kore",
-    "guest": "af_nicole",
-    "guest2": "am_echo"
-   },
-   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'",
-   "history": [
-    {
-     "part": 1,
-     "folder": "w01p01",
-     "date": "2026-12-16",
-     "summary": "Jess's toast at her sister Emily's wedding: Chloe's text pops on the big screen from Ryan's laptop ('last night can never happen again. delete my number.'); 200 guests see it; Chloe texts again live from table 1 ('and stop saying you'll tell her'); Chloe: 'Emily... I'm so sorry.'; Ryan to Jess: 'Close it. You promised.'; Emily: 'Jess... you knew?'",
-     "choice": {
-      "A": "Tell her truth",
-      "B": "Close laptop"
-     },
-     "buffer_posts": {
-      "youtube": "6b21c312fd8f7c921cd3c24b",
-      "instagram": "6b21c3127c4af8f7e6aab3d2",
-      "tiktok": "6b21c313807eb274112ce528",
-      "dueAt": "2026-12-16T19:00:00+01:00"
-     }
-    }
-   ]
-  }
- },
- "last_episode": 3,
- "day": 3,
- "days_left": 27,
- "last_choice": {
-  "A": "Open the door",
-  "B": "Wake the raccoon first"
- },
- "publish_time_local": "19:00 Europe/Madrid",
- "buffer": {
-  "organizationId": "6b09c7a9b321ca00430542ea",
-  "channels": {
-   "tiktok": "6b09d0ab8541f09ecbc5f47f",
-   "instagram": "6b09c8748541f09ecbc554cf",
-   "youtube": "6b09c8338541f09ecbc55128"
-  }
- },
- "history": [
-  {
-   "episode": 0,
-   "day": 0,
-   "file": "episodes/ep000_v4.mp4",
-   "summary": "Chad must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 1,067 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Chad's wallet; the chat decides how he spends it and what he does. Wallet $0, greasy hair, 3h sleep, smells like a biohazard.",
-   "choice": {
-    "A": "Take a shower",
-    "B": "Find a job"
-   },
-   "result": "A: Take a shower",
-   "votes": {
-    "A": 7,
-    "B": 2,
-    "source": "YouTube 6/2 + Instagram 1/0 (05:10 count; TikTok not counted)"
-   }
-  },
-  {
-   "episode": 1,
-   "day": 1,
-   "file": "episodes/ep001.mp4",
-   "summary": "Chad finds out he's an NPC inside a game; goal 1,000,000 aura by Day 30. The chat chose the shower (A 7 / B 2), but NPCs can't take clothes off, so he showered in his hoodie: -500 aura. Chaos Wheel: a raccoon boss steals his phone.",
-   "choice": {
-    "A": "Fight the raccoon",
-    "B": "Make a deal"
-   },
-   "votes": {
-    "A": 2,
-    "B": 0,
-    "source": "YouTube 2/0 + Instagram 0/0 (05:13 count; TikTok not counted)"
-   },
-   "result": "A: Fight the raccoon",
-   "built_from": "episodes/ep001_A (prebuilt)",
-   "buffer_posts": {
-    "tiktok": "6b0bac165d4376bde303afc4",
-    "instagram": "6b0bac175e276ead9ffd7ede",
-    "youtube": "6b0bac176deb644351053e5f",
-    "dueAt": "2026-11-29T19:00:00+01:00"
-   }
-  },
-  {
-   "episode": 2,
-   "day": 2,
-   "file": "episodes/ep002.mp4",
-   "summary": "The chat voted A 2/0: fight the raccoon. NPCs only have one attack ('Nice weather today'): 0 damage. The raccoon hit back: -1 heart (HP 2), -300 aura. Chaos Wheel: FREE PIZZA. The raccoon dropped the phone for it (+200 aura), now won't leave and is camera shy. Unlock teaser: 67 followers = Chad gets a pet.",
-   "choice": {
-    "A": "Share the pizza",
-    "B": "Eat it all"
-   },
-   "votes": {
-    "A": 2,
-    "B": 0,
-    "source": "YouTube 2/0 + Instagram 0/0 (05:14 count, episode + booster, one per user; TikTok not counted)"
-   },
-   "result": "A: Share the pizza",
-   "buffer_posts": {
-    "tiktok": "6b0cfe833e3c740122180ac6",
-    "instagram": "6b0cfe83ccd88670285e70c3",
-    "youtube": "6b0cfe84fdca5b489433116d",
-    "dueAt": "2026-11-30T19:00:00+01:00"
-   }
-  },
-  {
-   "episode": 3,
-   "day": 3,
-   "file": "episodes/ep003.mp4",
-   "summary": "The chat voted A 2/0: share the pizza. NPCs repeat every action, so Chad gave the raccoon all 8 slices (+400 aura, food for Chad: 0); the raccoon fell into a food-coma 'loaf'. Chaos Wheel: GLITCH -> a secret DEV ONLY door appeared in the basement, it smells like pizza. Mystery clue 1: DEV_NOTE 'KEEP NPC #0042 (CHAD) OUT.' Unlock teaser: 67 followers = pet raccoon.",
-   "choice": {
+  "last_episode": 3,
+  "day": 3,
+  "days_left": 27,
+  "last_choice": {
     "A": "Open the door",
     "B": "Wake the raccoon first"
-   },
-   "votes": null,
-   "result": null,
-   "buffer_posts": {
-    "tiktok": "6b0e513ecf30ce2bf03e9dd0",
-    "instagram": "6b0e513fea667602cb89902e",
-    "youtube": "6b0e513fd9c179bf35532e01",
-    "dueAt": "2026-12-01T19:00:00+01:00"
-   },
-   "booster": {
-    "file": "episodes/vb003.mp4",
-    "buffer_posts": {
-     "tiktok": "6b0e514b48bc0a8b6ede86f2",
-     "instagram": "6b0e514cea667602cb89939c",
-     "youtube": "6b0e514c10c83b182a9039b9",
-     "dueAt": "2026-12-01T23:00:00+01:00"
+  },
+  "publish_time_local": "19:00 Europe/Madrid",
+  "buffer": {
+    "organizationId": "6b09c7a9b321ca00430542ea",
+    "channels": {
+      "tiktok": "6b09d0ab8541f09ecbc5f47f",
+      "instagram": "6b09c8748541f09ecbc554cf",
+      "youtube": "6b09c8338541f09ecbc55128"
     }
-   }
-  }
- ],
- "trends_used": [
-  {
-   "date": "2026-11-30",
-   "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
-   "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
   },
-  {
-   "date": "2026-12-01",
-   "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
-   "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
-  },
-  {
-   "date": "2026-12-03",
-   "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
-   "how": "no specific trend"
-  },
-  {
-   "date": "2026-12-04",
-   "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
-   "how": "Tyler posts the clip with a POV caption + view counter"
-  },
-  {
-   "date": "2026-12-07",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
-   "how": "no specific trend"
-  },
-  {
-   "date": "2026-12-08",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news) gave nothing specific; US winter-storm coverage noted as hook for the 'Total blackout' next-story option. D used evergreen 'left on read' / 'you fumbled' slang.",
-   "how": "blackout option on S finale end card; 'bro. you fumbled.' line in D"
-  },
-  {
-   "date": "2026-12-09",
-   "trend": "Trend scan gave nothing specific/usable this week (December TikTok trend pages generic); used the evergreen US winter-storm blackout hook (big storm outages in the news earlier in 2026) for S s02 and the 'tell the truth by text / ask me in person' dilemma for D.",
-   "how": "S: 'A winter storm. 11:59 PM' + snow; D: no specific trend"
-  },
-  {
-   "date": "2026-12-10",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages, US winter-storm news) gave nothing new/specific; noted 'In this town everyone gets a sweater on December 3rd' format (not used). D finale used the evergreen promposal-sign trope + 'the clip went viral' ending; next-story options use Christmas-season hooks (fake boyfriend for the family Christmas, reply-all before the holiday party). S kept the winter-storm blackout.",
-   "how": "D next-story vote options are holiday-themed"
-  },
-  {
-   "date": "2026-12-11",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026, US news) gave nothing new/specific; used Christmas-season hooks: family group chat + 'still single?' holiday question (D d02), winter-storm blackout continues (S).",
-   "how": "D: Grandma's family-chat post + Christmas stocking; S: no specific trend"
-  },
-  {
-   "date": "2026-12-12",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen 'barista spells your name wrong' + fake-dating 'you be my date at my family's party too' trope (Christmas season). S continued the winter-storm blackout.",
-   "how": "D: coffee-cup name gag + Christmas; S: no specific trend"
-  },
-  {
-   "date": "2026-12-13",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen holiday tropes: meeting the partner's family in matching Christmas sweaters, 'how did you meet' mismatch, mistletoe + family video call. S ended the winter-storm blackout.",
-   "how": "D: Christmas party + mistletoe; S: no specific trend"
-  },
-  {
-   "date": "2026-12-14",
-   "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news search) gave nothing new/specific. D: evergreen 'accidentally answered the video call' + two families at one Christmas dinner. S: evergreen doorbell-camera (Ring-cam style) creepy clip format.",
-   "how": "D: kiss broadcast on the family video call; S: doorbell cam UI with LIVE + timestamp"
-  },
-  {
-   "date": "2026-12-15",
-   "trend": "Trend scan (virlo Dec 2026 pages) gave nothing new/specific. D: evergreen 'barista finally spelled my name right' + family group chat RSVP gag (Christmas season). S: evergreen doppelganger / 'which one is real' format.",
-   "how": "D: correct-spelling cup as a breakup signal; S: Mom can't tell you apart"
-  }
- ],
- "goal_day30": {
-  "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
-  "fail": "stays a background NPC forever",
-  "aura_rule": "aura = aura_story + 100 per real follower (3 platforms)"
- },
- "bank_followers": 0,
- "character": "Chad",
- "unlocks": [
-  {
-   "followers": 67,
-   "unlock": "Chad gets a pet (the chat names it)",
-   "done": false
-  },
-  {
-   "followers": 250,
-   "unlock": "Haircut episode: the chat picks Chad's new look",
-   "done": false
-  },
-  {
-   "followers": 670,
-   "unlock": "Mystery text: a new character enters Chad's life",
-   "done": false
-  },
-  {
-   "followers": 1000,
-   "unlock": "Road trip: the chat picks a big city to visit",
-   "done": false
-  },
-  {
-   "followers": 2500,
-   "unlock": "Mom comes back with a secret",
-   "done": false
-  },
-  {
-   "followers": 6700,
-   "unlock": "Aunt Linda visits (11 cats invade the basement)",
-   "done": false
-  },
-  {
-   "followers": 10000,
-   "unlock": "Chad's first date (the chat writes the texts)",
-   "done": false
-  },
-  {
-   "followers": 25000,
-   "unlock": "Apartment hunt in a big city (city vs city votes)",
-   "done": false
-  },
-  {
-   "followers": 67000,
-   "unlock": "FINALE: Chad moves into his dream apartment",
-   "done": false
-  }
- ],
- "vote_counts": {
-  "0": {
-   "youtube": {
-    "A": 6,
-    "B": 2
-   },
-   "instagram": {
-    "A": 1,
-    "B": 0
-   },
-   "counted_at": "2026-11-29T05:14:42+01:00",
-   "detail": "YouTube: typed A 2, typed B 1, old seed-comment likes A 4 / B 1. Instagram: no typed votes, seed-comment likes A 1 / B 0. TikTok not counted.",
-   "top_comments": [
-    "Take a shower before getting a job",
-    "Capital a",
-    "67 is not funny"
-   ]
-  },
-  "1": {
-   "youtube": {
-    "A": 2,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-11-30T05:13:13+01:00",
-   "detail": "YouTube short yvKFNffrtq4: 3 comments, typed A 2, B 0 (one comment said 'C', not counted); no seed comments. Instagram reel DgVbQV3hIJO: no comments. TikTok not counted.",
-   "top_comments": [
-    "A we need to see him throw hands",
-    "C"
-   ]
-  },
-  "2": {
-   "youtube": {
-    "A": 2,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-01T05:14:21+01:00",
-   "detail": "Day 2 vote (Share the pizza / Eat it all), counted on the episode + its 23:00 vote booster (same vote), one per user. YouTube Day 2 short UIKUTsK5rtk: @MasaLavender A, @aarnauett A; booster 97E1nqvU-gE: @MasaLavender A again (not double counted). No pending/held comments. @aarnauett may be Arnau's personal account (counted, not the channel account). Instagram reels DgYAVoIBTel + booster DgYbkh1RpS9: no comments. TikTok not counted.",
-   "top_comments": []
-  },
-  "d01p01": {
-   "youtube": {
-    "A": 1,
-    "B": 1
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-03T05:14:26+01:00",
-   "detail": "D Day 1/7 (A Say he got hacked / B Own it and ask her to prom). YouTube short qxV6pifkYUE: 3 comments: typed A 1, typed B 1, one sticker-only comment (no vote). No pending/held comments. Instagram reel DgdKIavSAwn: no comments. TikTok not counted. Result: TIE 1-1.",
-   "top_comments": []
-  },
-  "s01p01": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-03T05:14:26+01:00",
-   "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
-   "top_comments": []
-  },
-  "d01p02": {
-   "youtube": {
-    "A": 0,
-    "B": 1
-   },
-   "instagram": {
-    "A": 7,
-    "B": 0
-   },
-   "counted_at": "2026-12-04T05:45:00+01:00",
-   "detail": "Counted by the 05:31 production run (05:10 task had not written d01p02/s01p02) via vidIQ. YouTube short m7zcA0EvqvU: @MasaLavender B (twice, counted once). Instagram reel DgfuoC3StUi (1.4K plays, 8 comments): 'A' x5, 'meet maya', 'yeah meet maya it cant be any harm' = A 7 (usernames not visible, cannot dedupe); 1 off-topic comment not counted. TikTok not counted. Result A 7 / B 1.",
-   "top_comments": [
-    "yeah meet maya it cant be any harm",
-    "meet maya"
-   ]
-  },
-  "s01p02": {
-   "youtube": {
-    "A": 0,
-    "B": 8
-   },
-   "instagram": {
-    "A": 0,
-    "B": 1
-   },
-   "counted_at": "2026-12-04T05:45:00+01:00",
-   "detail": "Counted by the 05:31 production run via vidIQ. YouTube short k8B17aijxv8: B from 8 unique users (@DorannyVentura-p8u posted b 8 times, counted once; @vortremmein 'B don't listen to strangers'). Instagram reel DggJ_M9tL1v: 1 comment 'B'. TikTok not counted. Late Part 1 comments (A x3) not relevant. Result B 9 / A 0.",
-   "top_comments": [
-    "B don't listen to strangers"
-   ]
-  },
-  "d01p03": {
-   "youtube": {
-    "A": 4,
-    "B": 1
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-07T05:40:00+01:00",
-   "detail": "Counted by the 07 Dec production run via vidIQ (05:10 task had not written it). YouTube short upPyNU67suE: A @vortremmein, @MakenizeVedia-y1x, @stone1085, @AmyahJade-o8b; B @MasaLavender; 1 empty comment not counted. Instagram reel DgiTeU-hC-X: 0 comments. TikTok not counted. Result A 4 / B 1.",
-   "top_comments": []
-  },
-  "s01p03": {
-   "youtube": {
-    "A": 1,
-    "B": 8
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-07T05:40:00+01:00",
-   "detail": "Counted by the 07 Dec production run via vidIQ. YouTube short hElGrZ9IUBM: B from 8 unique users (@BAKUGOThegreat, @TylerRidley-c5k, @Rosalita-s8i6m, @Zugmss, @CashousTrejo-t9c, @PatrickKnox-ey7xz 'B HURRY UP MAKE MORE POSTS', @Renren123-i2s, @stephanieellis1532); A @MakenizeVedia-y1x. Instagram reel Dgiuz5gR6G3: 0 comments. TikTok not counted. Result B 8 / A 1.",
-   "top_comments": [
-    "B HURRY UP MAKE MORE POSTS",
-    "B CLEARLY?!?!?!"
-   ]
-  },
-  "d01p04": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-08T05:13:02+01:00",
-   "detail": "YouTube short jmY_JrSOT1c: 0 comments (22 views). Instagram reel DgqdL-NNqdZ: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. NO VOTES.",
-   "top_comments": []
-  },
-  "s01p04": {
-   "youtube": {
-    "A": 1,
-    "B": 6
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-08T05:13:02+01:00",
-   "detail": "YouTube short yuz4PFQ82z4: 7 comments from 7 unique users, all bare letters: B x6, A x1. Instagram reel DgqB6j3hyCd: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. Result B 6 / A 1.",
-   "top_comments": []
-  },
-  "d01p05": {
-   "youtube": {
-    "A": 2,
-    "B": 1
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-09T05:35:00+01:00",
-   "detail": "Counted by the 9 Dec production run via vidIQ (05:10 task had not written it). YouTube short t0ePS_TQ2-k: A @Ben-f7k, @Darcy-q5u; B @KevinLeonard-g6s. Instagram reel DgsmtMmhZXi: 0 comments. TikTok not counted. Result A 2 / B 1.",
-   "top_comments": []
-  },
-  "s01p05": {
-   "youtube": {
-    "A": 3,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-09T05:35:00+01:00",
-   "detail": "Counted by the 9 Dec production run via vidIQ. Next-story vote (A Total blackout / B Everyone's gone). YouTube short OiuT4SAbk5I: A @Toninovr-c3r, @Austin-p1d1m, @Toby360-r6j. Instagram reel DgtB8uCqBQW: 0 comments. TikTok not counted. Result A 3 / B 0.",
-   "top_comments": []
-  },
-  "d01p06": {
-   "youtube": {
-    "A": 3,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram_counted": false,
-   "counted_at": "2026-12-10T05:15:00+01:00",
-   "top_comments": [],
-   "detail": "YouTube short a8YvJojicAU (Day 6/7, 4 comments): A x3 (@liyahA13, @patriciobamaca8749, @juliegarrick7481); 1 comment 'S' ignored (not A/B). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
-  },
-  "s02p01": {
-   "youtube": {
-    "A": 1,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram_counted": false,
-   "counted_at": "2026-12-10T05:15:00+01:00",
-   "top_comments": [],
-   "detail": "YouTube short 6gshbEKNf1k (Part 1, 1 comment): A x1 (@AmongUs-sm3lr). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
-  },
-  "d01p07": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 1,
-    "B": 0
-   },
-   "instagram_counted": true,
-   "counted_at": "2026-12-11T05:35:00+01:00",
-   "top_comments": [
-    "Fake boyfriend"
-   ],
-   "detail": "Counted by the 05:31 production run via vidIQ (05:10 task had not written it). YouTube short wU0n1Lqq15s: 0 comments. Instagram reel DgxwMr3KWqc: 1 comment 'Fake boyfriend' = A (username not visible). TikTok not counted. Result A 1 / B 0 -> next D story: Fake boyfriend for Christmas."
-  },
-  "s02p02": {
-   "youtube": {
-    "A": 1,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram_counted": true,
-   "counted_at": "2026-12-11T05:35:00+01:00",
-   "top_comments": [],
-   "detail": "Counted by the 05:31 production run via vidIQ. YouTube short LVo-5X1vgho: 1 comment 'A' (@patriciobamaca8749). Instagram reel DgyLni-hqLI: no comments. TikTok not counted. Result A 1 / B 0 -> block the door."
-  },
-  "d02p01": {
-   "youtube": {
-    "A": 0,
-    "B": 2
-   },
-   "instagram": {
-    "A": 0,
-    "B": 1
-   },
-   "instagram_counted": true,
-   "counted_at": "2026-12-12T05:40:00+01:00",
-   "top_comments": [
-    "B🙌"
-   ],
-   "detail": "Counted by the 05:31 production run via vidIQ (05:10 task had not written it). YouTube short u4XpRcNUJc8: 4 comments: 'B' (@linacaldera_), 'B' (@moka2-i4m), 'Bi' (@Larry-y4f, ambiguous, not counted), 1 empty. Instagram reel Dg0VHivB_-K: 1 comment 'B🙌' = B. TikTok 7718108579747613991: 0 comments. Result A 0 / B 3 -> ask a real guy."
-  },
-  "s02p03": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram_counted": true,
-   "counted_at": "2026-12-12T05:40:00+01:00",
-   "top_comments": [],
-   "detail": "YouTube post of s02p03 FAILED in Buffer (error: 'The daily posting limit for this channel has been reached'), so it never reached YouTube. Instagram reel Dg0wWyBIfs7: 0 comments. TikTok 7718170006285995297: 0 comments. ZERO votes -> B (more dramatic): go to the lit house."
-  },
-  "d02p02": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": null,
-   "instagram_counted": true,
-   "counted_at": "2026-12-13T18:58:00+01:00",
-   "top_comments": [],
-   "detail": "NOT READABLE: vidIQ ran out of credits (every paid vidIQ tool refused), YouTube/TikTok not reachable from the cloud sandbox. Public counts only: YouTube short sn9OoKmAb2w has 2 comments, TikTok 7718479405747555623 has 2 comments (content unknown), Instagram reel Dg25r2_BlH2 0 comments. No vote numbers used; story continued with A (accept the deal, the option that keeps the story going) without claiming a vote result. | Recount 13 Dec 18:58 (vote-count run, fired late) via built-in browser / YouTube Studio: only 1 published comment, image-only (no typed vote); 2nd counted comment not visible. YouTube A0/B0. Instagram blocked by Meta consent wall (ad-free subscription choice), kept 0/0 from earlier public count. TikTok skipped."
-  },
-  "s02p04": {
-   "youtube": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": {
-    "A": 0,
-    "B": 0
-   },
-   "instagram_counted": true,
-   "counted_at": "2026-12-13T18:58:00+01:00",
-   "top_comments": [],
-   "detail": "Comment counts from public data (vidIQ channel/profile lists, before credits ran out): YouTube short -btNdjkj22U 0 comments, Instagram reel Dg3VFX9z-wq 0 comments, TikTok 7718541103410056481 0 comments. ZERO votes -> B (more dramatic): smash the lights. | Recheck 13 Dec 18:58 via YouTube Studio: still 0 comments. Instagram blocked by consent wall."
-  },
-  "d02p03": {
-   "youtube": null,
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-14T05:46:00+01:00",
-   "top_comments": [],
-   "detail": "05:10 vote-count had not written it. vidIQ has 0 credits (resets 27 Dec). Buffer post metrics (updated ~02:00Z): IG reel 0 comments, TikTok 0 comments. YouTube post was deleted from Buffer (no Short). ZERO votes -> B (more dramatic): kiss him first."
-  },
-  "s02p05": {
-   "youtube": null,
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-14T05:46:00+01:00",
-   "top_comments": [],
-   "detail": "Next-story vote. YouTube post FAILED (daily posting limit). Buffer metrics: IG 0 comments, TikTok 0 comments. ZERO votes -> B (more dramatic): Your double."
-  },
-  "d02p04": {
-   "youtube": {
-    "A": 0,
-    "B": 3
-   },
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-15T16:40:00+01:00",
-   "top_comments": [
-    "B they look cute",
-    "beebee bee bee"
-   ],
-   "detail": "05:10 vote-count had not written it. Buffer metrics 15 Dec ~01:00Z: IG 0 comments, TikTok 0 comments; YouTube 0 comments at 19:14 (stale). No readable votes -> A (more dramatic: she says it was fake, Sam is hurt). Video makes no vote claim.",
-   "late_count": "05:10 vote-count fired late (15:29Z, after production). YouTube Studio: 3 comments, all B (1 per user). IG reel: 0 comments. Production had already picked A ('it was fake') for d02p05 without these votes: the real chat vote was B 3-0."
-  },
-  "s03p01": {
-   "youtube": "unread: Studio list shows 1 comment but none visible in Studio comments (even without the unanswered filter); possibly held for review",
-   "instagram": {
-    "A": 0,
-    "B": 0
-   },
-   "tiktok": {
-    "A": 0,
-    "B": 0
-   },
-   "counted_at": "2026-12-15T16:40:00+01:00",
-   "top_comments": [],
-   "detail": "05:10 vote-count had not written it. Buffer metrics: IG 0 comments, TikTok 0 comments; YouTube 0 at 22:04 (stale). No readable votes -> B (creepier: check your bed). Video makes no vote claim.",
-   "late_count": "05:10 vote-count fired late (15:29Z). IG reel: 0 comments. YouTube: 1 comment counted but not readable."
-  }
- },
- "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",
- "aura_story": -200,
- "level": 1,
- "hp": 2,
- "events_used": [
-  {
-   "day": 1,
-   "event": "raccoon boss (steals Chad's phone)"
-  },
-  {
-   "day": 2,
-   "event": "free pizza (raccoon drops the phone for it)"
-  },
-  {
-   "day": 3,
-   "event": "glitch: secret DEV ONLY door appears (smells like pizza)"
-  }
- ],
- "metrics_notes": [
-  {
-   "date": "2026-11-30",
-   "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
-  },
-  {
-   "date": "2026-12-04",
-   "note": "Instagram D Day 2 reel 1.4K plays / 18 likes / 8 comments (best IG so far); S Part 2 reel 219 plays. YouTube S Part 2 got 8 unique B voters overnight vs 1 on D Day 2: S drives YT comments, D drives IG."
-  }
- ],
- "mystery_clues": [
-  {
-   "day": 3,
-   "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
-  }
- ],
- "chad_archived": {
-  "last_episode": 3,
-  "note": "Chad the NPC series stopped; do not continue"
- },
- "ab_test": {
-  "start": "2026-12-02",
-  "end": "2026-12-08",
-  "swap_times_on": [
-   "2026-12-05",
-   "2026-12-06",
-   "2026-12-07"
+  "history": [
+    {
+      "episode": 0,
+      "day": 0,
+      "file": "episodes/ep000_v4.mp4",
+      "summary": "Chad must reach 67,000 followers in 30 days or move in with Aunt Linda (11 cats, no Wi-Fi). 1,067 days in Mom's basement in Ohio, Mom sold the house. Every follower = $10 in Chad's wallet; the chat decides how he spends it and what he does. Wallet $0, greasy hair, 3h sleep, smells like a biohazard.",
+      "choice": {
+        "A": "Take a shower",
+        "B": "Find a job"
+      },
+      "result": "A: Take a shower",
+      "votes": {
+        "A": 7,
+        "B": 2,
+        "source": "YouTube 6/2 + Instagram 1/0 (05:10 count; TikTok not counted)"
+      }
+    },
+    {
+      "episode": 1,
+      "day": 1,
+      "file": "episodes/ep001.mp4",
+      "summary": "Chad finds out he's an NPC inside a game; goal 1,000,000 aura by Day 30. The chat chose the shower (A 7 / B 2), but NPCs can't take clothes off, so he showered in his hoodie: -500 aura. Chaos Wheel: a raccoon boss steals his phone.",
+      "choice": {
+        "A": "Fight the raccoon",
+        "B": "Make a deal"
+      },
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:13 count; TikTok not counted)"
+      },
+      "result": "A: Fight the raccoon",
+      "built_from": "episodes/ep001_A (prebuilt)",
+      "buffer_posts": {
+        "tiktok": "6b0bac165d4376bde303afc4",
+        "instagram": "6b0bac175e276ead9ffd7ede",
+        "youtube": "6b0bac176deb644351053e5f",
+        "dueAt": "2026-11-29T19:00:00+01:00"
+      }
+    },
+    {
+      "episode": 2,
+      "day": 2,
+      "file": "episodes/ep002.mp4",
+      "summary": "The chat voted A 2/0: fight the raccoon. NPCs only have one attack ('Nice weather today'): 0 damage. The raccoon hit back: -1 heart (HP 2), -300 aura. Chaos Wheel: FREE PIZZA. The raccoon dropped the phone for it (+200 aura), now won't leave and is camera shy. Unlock teaser: 67 followers = Chad gets a pet.",
+      "choice": {
+        "A": "Share the pizza",
+        "B": "Eat it all"
+      },
+      "votes": {
+        "A": 2,
+        "B": 0,
+        "source": "YouTube 2/0 + Instagram 0/0 (05:14 count, episode + booster, one per user; TikTok not counted)"
+      },
+      "result": "A: Share the pizza",
+      "buffer_posts": {
+        "tiktok": "6b0cfe833e3c740122180ac6",
+        "instagram": "6b0cfe83ccd88670285e70c3",
+        "youtube": "6b0cfe84fdca5b489433116d",
+        "dueAt": "2026-11-30T19:00:00+01:00"
+      }
+    },
+    {
+      "episode": 3,
+      "day": 3,
+      "file": "episodes/ep003.mp4",
+      "summary": "The chat voted A 2/0: share the pizza. NPCs repeat every action, so Chad gave the raccoon all 8 slices (+400 aura, food for Chad: 0); the raccoon fell into a food-coma 'loaf'. Chaos Wheel: GLITCH -> a secret DEV ONLY door appeared in the basement, it smells like pizza. Mystery clue 1: DEV_NOTE 'KEEP NPC #0042 (CHAD) OUT.' Unlock teaser: 67 followers = pet raccoon.",
+      "choice": {
+        "A": "Open the door",
+        "B": "Wake the raccoon first"
+      },
+      "votes": null,
+      "result": null,
+      "buffer_posts": {
+        "tiktok": "6b0e513ecf30ce2bf03e9dd0",
+        "instagram": "6b0e513fea667602cb89902e",
+        "youtube": "6b0e513fd9c179bf35532e01",
+        "dueAt": "2026-12-01T19:00:00+01:00"
+      },
+      "booster": {
+        "file": "episodes/vb003.mp4",
+        "buffer_posts": {
+          "tiktok": "6b0e514b48bc0a8b6ede86f2",
+          "instagram": "6b0e514cea667602cb89939c",
+          "youtube": "6b0e514c10c83b182a9039b9",
+          "dueAt": "2026-12-01T23:00:00+01:00"
+        }
+      }
+    }
   ],
-  "decide_on": "2026-12-09",
-  "result": {
-   "date": "2026-12-09",
-   "youtube_avg_views": {
-    "S": 994,
-    "D": 619
-   },
-   "youtube_comments": {
-    "S": 42,
-    "D": 17
-   },
-   "instagram_avg_plays": {
-    "S": 144,
-    "D": 400
-   },
-   "instagram_median_plays": {
-    "S": 143,
-    "D": 156
-   },
-   "note": "Views via vidIQ public data on 9 Dec ~05:35 (parts 5 only ~7-11 h old). In the swapped slot (7 Dec) S at 19:00 got 985 YT views vs D at 23:00 65, so S wins on YT regardless of time. IG D average is inflated by one outlier (Day 2, 1.4K); otherwise even.",
-   "verdict": "S wins on YouTube (views x1.6, comments x2.5); IG is even. Proposed: keep both series (D finishes d01 tomorrow), S stays the priority; Arnau to decide whether to start d02."
-  }
- },
- "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
- "run_notes": [
-  {
-   "date": "2026-12-07",
-   "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
+  "trends_used": [
+    {
+      "date": "2026-11-30",
+      "trend": "Camera Shy (tsundere pet acts shy then dances, original sound)",
+      "how": "raccoon covers his eyes, 'CAMERA SHY' sticker, then dances; #camerashy"
+    },
+    {
+      "date": "2026-12-01",
+      "trend": "Tiger Loaf (big cats in 'loaf' pose, image meme, first seen Nov 29) + Giving Tuesday (Dec 1)",
+      "how": "after eating all 8 slices the raccoon becomes a sleepy 'food coma loaf' (sticker FOOD COMA LOAF); Giving Tuesday only as context for sharing (cut from narration for length)"
+    },
+    {
+      "date": "2026-12-03",
+      "trend": "Trend scan returned nothing usable this week (search only gave stale/generic pages); used evergreen hooks instead: Instagram-style 'guess who' prom-ticket story (D) and 'voice imitating a family member at the door' (S)",
+      "how": "no specific trend"
+    },
+    {
+      "date": "2026-12-04",
+      "trend": "Trend scan (virlo Dec 2026): 'My moon my man' couple montages, 'In this town everybody goes out partying except me', shoulder-carry mirror selfie; none fit cleanly. Used the evergreen 'POV: he thought it was for him' caption meme (D) and 'turn off every screen' alert (S).",
+      "how": "Tyler posts the clip with a POV caption + view counter"
+    },
+    {
+      "date": "2026-12-07",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing specific/usable; used evergreen 'leave her on read' texting dilemma (D) and 'Mom texting I'm home' (S).",
+      "how": "no specific trend"
+    },
+    {
+      "date": "2026-12-08",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news) gave nothing specific; US winter-storm coverage noted as hook for the 'Total blackout' next-story option. D used evergreen 'left on read' / 'you fumbled' slang.",
+      "how": "blackout option on S finale end card; 'bro. you fumbled.' line in D"
+    },
+    {
+      "date": "2026-12-09",
+      "trend": "Trend scan gave nothing specific/usable this week (December TikTok trend pages generic); used the evergreen US winter-storm blackout hook (big storm outages in the news earlier in 2026) for S s02 and the 'tell the truth by text / ask me in person' dilemma for D.",
+      "how": "S: 'A winter storm. 11:59 PM' + snow; D: no specific trend"
+    },
+    {
+      "date": "2026-12-10",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages, US winter-storm news) gave nothing new/specific; noted 'In this town everyone gets a sweater on December 3rd' format (not used). D finale used the evergreen promposal-sign trope + 'the clip went viral' ending; next-story options use Christmas-season hooks (fake boyfriend for the family Christmas, reply-all before the holiday party). S kept the winter-storm blackout.",
+      "how": "D next-story vote options are holiday-themed"
+    },
+    {
+      "date": "2026-12-11",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026, US news) gave nothing new/specific; used Christmas-season hooks: family group chat + 'still single?' holiday question (D d02), winter-storm blackout continues (S).",
+      "how": "D: Grandma's family-chat post + Christmas stocking; S: no specific trend"
+    },
+    {
+      "date": "2026-12-12",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen 'barista spells your name wrong' + fake-dating 'you be my date at my family's party too' trope (Christmas season). S continued the winter-storm blackout.",
+      "how": "D: coffee-cup name gag + Christmas; S: no specific trend"
+    },
+    {
+      "date": "2026-12-13",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 pages) gave nothing new/specific. D used evergreen holiday tropes: meeting the partner's family in matching Christmas sweaters, 'how did you meet' mismatch, mistletoe + family video call. S ended the winter-storm blackout.",
+      "how": "D: Christmas party + mistletoe; S: no specific trend"
+    },
+    {
+      "date": "2026-12-14",
+      "trend": "Trend scan (virlo/socialpilot Dec 2026 + US news search) gave nothing new/specific. D: evergreen 'accidentally answered the video call' + two families at one Christmas dinner. S: evergreen doorbell-camera (Ring-cam style) creepy clip format.",
+      "how": "D: kiss broadcast on the family video call; S: doorbell cam UI with LIVE + timestamp"
+    },
+    {
+      "date": "2026-12-15",
+      "trend": "Trend scan (virlo Dec 2026 pages) gave nothing new/specific. D: evergreen 'barista finally spelled my name right' + family group chat RSVP gag (Christmas season). S: evergreen doppelganger / 'which one is real' format.",
+      "how": "D: correct-spelling cup as a breakup signal; S: Mom can't tell you apart"
+    }
+  ],
+  "goal_day30": {
+    "main": "1,000,000 AURA by Day 30 -> Chad becomes the MAIN CHARACTER",
+    "fail": "stays a background NPC forever",
+    "aura_rule": "aura = aura_story + 100 per real follower (3 platforms)"
   },
-  {
-   "date": "2026-12-08",
-   "note": "Back to normal slots: D 19:00, S 23:00. S01 finished (part 5). d01p04 had 0 votes -> B (more dramatic)."
+  "bank_followers": 0,
+  "character": "Chad",
+  "unlocks": [
+    {
+      "followers": 67,
+      "unlock": "Chad gets a pet (the chat names it)",
+      "done": false
+    },
+    {
+      "followers": 250,
+      "unlock": "Haircut episode: the chat picks Chad's new look",
+      "done": false
+    },
+    {
+      "followers": 670,
+      "unlock": "Mystery text: a new character enters Chad's life",
+      "done": false
+    },
+    {
+      "followers": 1000,
+      "unlock": "Road trip: the chat picks a big city to visit",
+      "done": false
+    },
+    {
+      "followers": 2500,
+      "unlock": "Mom comes back with a secret",
+      "done": false
+    },
+    {
+      "followers": 6700,
+      "unlock": "Aunt Linda visits (11 cats invade the basement)",
+      "done": false
+    },
+    {
+      "followers": 10000,
+      "unlock": "Chad's first date (the chat writes the texts)",
+      "done": false
+    },
+    {
+      "followers": 25000,
+      "unlock": "Apartment hunt in a big city (city vs city votes)",
+      "done": false
+    },
+    {
+      "followers": 67000,
+      "unlock": "FINALE: Chad moves into his dream apartment",
+      "done": false
+    }
+  ],
+  "vote_counts": {
+    "0": {
+      "youtube": {
+        "A": 6,
+        "B": 2
+      },
+      "instagram": {
+        "A": 1,
+        "B": 0
+      },
+      "counted_at": "2026-11-29T05:14:42+01:00",
+      "detail": "YouTube: typed A 2, typed B 1, old seed-comment likes A 4 / B 1. Instagram: no typed votes, seed-comment likes A 1 / B 0. TikTok not counted.",
+      "top_comments": [
+        "Take a shower before getting a job",
+        "Capital a",
+        "67 is not funny"
+      ]
+    },
+    "1": {
+      "youtube": {
+        "A": 2,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-11-30T05:13:13+01:00",
+      "detail": "YouTube short yvKFNffrtq4: 3 comments, typed A 2, B 0 (one comment said 'C', not counted); no seed comments. Instagram reel DgVbQV3hIJO: no comments. TikTok not counted.",
+      "top_comments": [
+        "A we need to see him throw hands",
+        "C"
+      ]
+    },
+    "2": {
+      "youtube": {
+        "A": 2,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-01T05:14:21+01:00",
+      "detail": "Day 2 vote (Share the pizza / Eat it all), counted on the episode + its 23:00 vote booster (same vote), one per user. YouTube Day 2 short UIKUTsK5rtk: @MasaLavender A, @aarnauett A; booster 97E1nqvU-gE: @MasaLavender A again (not double counted). No pending/held comments. @aarnauett may be Arnau's personal account (counted, not the channel account). Instagram reels DgYAVoIBTel + booster DgYbkh1RpS9: no comments. TikTok not counted.",
+      "top_comments": []
+    },
+    "d01p01": {
+      "youtube": {
+        "A": 1,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "D Day 1/7 (A Say he got hacked / B Own it and ask her to prom). YouTube short qxV6pifkYUE: 3 comments: typed A 1, typed B 1, one sticker-only comment (no vote). No pending/held comments. Instagram reel DgdKIavSAwn: no comments. TikTok not counted. Result: TIE 1-1.",
+      "top_comments": []
+    },
+    "s01p01": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-03T05:14:26+01:00",
+      "detail": "S Part 1 (A Close the curtains and hide / B Wave at him). YouTube short 3Iw4DdAAH5w: no comments; no pending/held. Instagram reel DgdlRGKsg7-: no comments. TikTok not counted. No votes.",
+      "top_comments": []
+    },
+    "d01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 1
+      },
+      "instagram": {
+        "A": 7,
+        "B": 0
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run (05:10 task had not written d01p02/s01p02) via vidIQ. YouTube short m7zcA0EvqvU: @MasaLavender B (twice, counted once). Instagram reel DgfuoC3StUi (1.4K plays, 8 comments): 'A' x5, 'meet maya', 'yeah meet maya it cant be any harm' = A 7 (usernames not visible, cannot dedupe); 1 off-topic comment not counted. TikTok not counted. Result A 7 / B 1.",
+      "top_comments": [
+        "yeah meet maya it cant be any harm",
+        "meet maya"
+      ]
+    },
+    "s01p02": {
+      "youtube": {
+        "A": 0,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 1
+      },
+      "counted_at": "2026-12-04T05:45:00+01:00",
+      "detail": "Counted by the 05:31 production run via vidIQ. YouTube short k8B17aijxv8: B from 8 unique users (@DorannyVentura-p8u posted b 8 times, counted once; @vortremmein 'B don't listen to strangers'). Instagram reel DggJ_M9tL1v: 1 comment 'B'. TikTok not counted. Late Part 1 comments (A x3) not relevant. Result B 9 / A 0.",
+      "top_comments": [
+        "B don't listen to strangers"
+      ]
+    },
+    "d01p03": {
+      "youtube": {
+        "A": 4,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ (05:10 task had not written it). YouTube short upPyNU67suE: A @vortremmein, @MakenizeVedia-y1x, @stone1085, @AmyahJade-o8b; B @MasaLavender; 1 empty comment not counted. Instagram reel DgiTeU-hC-X: 0 comments. TikTok not counted. Result A 4 / B 1.",
+      "top_comments": []
+    },
+    "s01p03": {
+      "youtube": {
+        "A": 1,
+        "B": 8
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-07T05:40:00+01:00",
+      "detail": "Counted by the 07 Dec production run via vidIQ. YouTube short hElGrZ9IUBM: B from 8 unique users (@BAKUGOThegreat, @TylerRidley-c5k, @Rosalita-s8i6m, @Zugmss, @CashousTrejo-t9c, @PatrickKnox-ey7xz 'B HURRY UP MAKE MORE POSTS', @Renren123-i2s, @stephanieellis1532); A @MakenizeVedia-y1x. Instagram reel Dgiuz5gR6G3: 0 comments. TikTok not counted. Result B 8 / A 1.",
+      "top_comments": [
+        "B HURRY UP MAKE MORE POSTS",
+        "B CLEARLY?!?!?!"
+      ]
+    },
+    "d01p04": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-08T05:13:02+01:00",
+      "detail": "YouTube short jmY_JrSOT1c: 0 comments (22 views). Instagram reel DgqdL-NNqdZ: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. NO VOTES.",
+      "top_comments": []
+    },
+    "s01p04": {
+      "youtube": {
+        "A": 1,
+        "B": 6
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-08T05:13:02+01:00",
+      "detail": "YouTube short yuz4PFQ82z4: 7 comments from 7 unique users, all bare letters: B x6, A x1. Instagram reel DgqB6j3hyCd: 0 comments (IG web blocked by Meta ad-consent screen; counted via vidIQ public data). TikTok not counted. Result B 6 / A 1.",
+      "top_comments": []
+    },
+    "d01p05": {
+      "youtube": {
+        "A": 2,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-09T05:35:00+01:00",
+      "detail": "Counted by the 9 Dec production run via vidIQ (05:10 task had not written it). YouTube short t0ePS_TQ2-k: A @Ben-f7k, @Darcy-q5u; B @KevinLeonard-g6s. Instagram reel DgsmtMmhZXi: 0 comments. TikTok not counted. Result A 2 / B 1.",
+      "top_comments": []
+    },
+    "s01p05": {
+      "youtube": {
+        "A": 3,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-09T05:35:00+01:00",
+      "detail": "Counted by the 9 Dec production run via vidIQ. Next-story vote (A Total blackout / B Everyone's gone). YouTube short OiuT4SAbk5I: A @Toninovr-c3r, @Austin-p1d1m, @Toby360-r6j. Instagram reel DgtB8uCqBQW: 0 comments. TikTok not counted. Result A 3 / B 0.",
+      "top_comments": []
+    },
+    "d01p06": {
+      "youtube": {
+        "A": 3,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": false,
+      "counted_at": "2026-12-10T05:15:00+01:00",
+      "top_comments": [],
+      "detail": "YouTube short a8YvJojicAU (Day 6/7, 4 comments): A x3 (@liyahA13, @patriciobamaca8749, @juliegarrick7481); 1 comment 'S' ignored (not A/B). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
+    },
+    "s02p01": {
+      "youtube": {
+        "A": 1,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": false,
+      "counted_at": "2026-12-10T05:15:00+01:00",
+      "top_comments": [],
+      "detail": "YouTube short 6gshbEKNf1k (Part 1, 1 comment): A x1 (@AmongUs-sm3lr). Instagram NOT counted: instagram.com in the built-in browser redirects every page to Meta's 'Choose if we process your data for ads' consent wall (ad_free_subscription flow), which needs Arnau's choice. Production may read IG comments via vidIQ if wanted. TikTok not counted."
+    },
+    "d01p07": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 1,
+        "B": 0
+      },
+      "instagram_counted": true,
+      "counted_at": "2026-12-11T05:35:00+01:00",
+      "top_comments": [
+        "Fake boyfriend"
+      ],
+      "detail": "Counted by the 05:31 production run via vidIQ (05:10 task had not written it). YouTube short wU0n1Lqq15s: 0 comments. Instagram reel DgxwMr3KWqc: 1 comment 'Fake boyfriend' = A (username not visible). TikTok not counted. Result A 1 / B 0 -> next D story: Fake boyfriend for Christmas."
+    },
+    "s02p02": {
+      "youtube": {
+        "A": 1,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": true,
+      "counted_at": "2026-12-11T05:35:00+01:00",
+      "top_comments": [],
+      "detail": "Counted by the 05:31 production run via vidIQ. YouTube short LVo-5X1vgho: 1 comment 'A' (@patriciobamaca8749). Instagram reel DgyLni-hqLI: no comments. TikTok not counted. Result A 1 / B 0 -> block the door."
+    },
+    "d02p01": {
+      "youtube": {
+        "A": 0,
+        "B": 2
+      },
+      "instagram": {
+        "A": 0,
+        "B": 1
+      },
+      "instagram_counted": true,
+      "counted_at": "2026-12-12T05:40:00+01:00",
+      "top_comments": [
+        "B🙌"
+      ],
+      "detail": "Counted by the 05:31 production run via vidIQ (05:10 task had not written it). YouTube short u4XpRcNUJc8: 4 comments: 'B' (@linacaldera_), 'B' (@moka2-i4m), 'Bi' (@Larry-y4f, ambiguous, not counted), 1 empty. Instagram reel Dg0VHivB_-K: 1 comment 'B🙌' = B. TikTok 7718108579747613991: 0 comments. Result A 0 / B 3 -> ask a real guy."
+    },
+    "s02p03": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": true,
+      "counted_at": "2026-12-12T05:40:00+01:00",
+      "top_comments": [],
+      "detail": "YouTube post of s02p03 FAILED in Buffer (error: 'The daily posting limit for this channel has been reached'), so it never reached YouTube. Instagram reel Dg0wWyBIfs7: 0 comments. TikTok 7718170006285995297: 0 comments. ZERO votes -> B (more dramatic): go to the lit house."
+    },
+    "d02p02": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": null,
+      "instagram_counted": true,
+      "counted_at": "2026-12-13T18:58:00+01:00",
+      "top_comments": [],
+      "detail": "NOT READABLE: vidIQ ran out of credits (every paid vidIQ tool refused), YouTube/TikTok not reachable from the cloud sandbox. Public counts only: YouTube short sn9OoKmAb2w has 2 comments, TikTok 7718479405747555623 has 2 comments (content unknown), Instagram reel Dg25r2_BlH2 0 comments. No vote numbers used; story continued with A (accept the deal, the option that keeps the story going) without claiming a vote result. | Recount 13 Dec 18:58 (vote-count run, fired late) via built-in browser / YouTube Studio: only 1 published comment, image-only (no typed vote); 2nd counted comment not visible. YouTube A0/B0. Instagram blocked by Meta consent wall (ad-free subscription choice), kept 0/0 from earlier public count. TikTok skipped."
+    },
+    "s02p04": {
+      "youtube": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": {
+        "A": 0,
+        "B": 0
+      },
+      "instagram_counted": true,
+      "counted_at": "2026-12-13T18:58:00+01:00",
+      "top_comments": [],
+      "detail": "Comment counts from public data (vidIQ channel/profile lists, before credits ran out): YouTube short -btNdjkj22U 0 comments, Instagram reel Dg3VFX9z-wq 0 comments, TikTok 7718541103410056481 0 comments. ZERO votes -> B (more dramatic): smash the lights. | Recheck 13 Dec 18:58 via YouTube Studio: still 0 comments. Instagram blocked by consent wall."
+    },
+    "d02p03": {
+      "youtube": null,
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-14T05:46:00+01:00",
+      "top_comments": [],
+      "detail": "05:10 vote-count had not written it. vidIQ has 0 credits (resets 27 Dec). Buffer post metrics (updated ~02:00Z): IG reel 0 comments, TikTok 0 comments. YouTube post was deleted from Buffer (no Short). ZERO votes -> B (more dramatic): kiss him first."
+    },
+    "s02p05": {
+      "youtube": null,
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-14T05:46:00+01:00",
+      "top_comments": [],
+      "detail": "Next-story vote. YouTube post FAILED (daily posting limit). Buffer metrics: IG 0 comments, TikTok 0 comments. ZERO votes -> B (more dramatic): Your double."
+    },
+    "d02p04": {
+      "youtube": {
+        "A": 0,
+        "B": 3
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-15T16:40:00+01:00",
+      "top_comments": [
+        "B they look cute",
+        "beebee bee bee"
+      ],
+      "detail": "05:10 vote-count had not written it. Buffer metrics 15 Dec ~01:00Z: IG 0 comments, TikTok 0 comments; YouTube 0 comments at 19:14 (stale). No readable votes -> A (more dramatic: she says it was fake, Sam is hurt). Video makes no vote claim.",
+      "late_count": "05:10 vote-count fired late (15:29Z, after production). YouTube Studio: 3 comments, all B (1 per user). IG reel: 0 comments. Production had already picked A ('it was fake') for d02p05 without these votes: the real chat vote was B 3-0."
+    },
+    "s03p01": {
+      "youtube": {
+        "A": 0,
+        "B": 1
+      },
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "tiktok": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-15T16:40:00+01:00",
+      "top_comments": [],
+      "detail": "05:10 vote-count had not written it. Buffer metrics: IG 0 comments, TikTok 0 comments; YouTube 0 at 22:04 (stale). No readable votes -> B (creepier: check your bed). Video makes no vote claim.",
+      "late_count": "05:10 vote-count fired late (15:29Z). IG reel: 0 comments. YouTube: 1 comment counted but not readable.",
+      "late_count_2": "16 Dec 17:55Z: YouTube Studio comment now visible: 1 vote B."
+    },
+    "d02p05": {
+      "youtube": null,
+      "instagram": {
+        "A": 0,
+        "B": 0
+      },
+      "counted_at": "2026-12-16T18:58:00+01:00",
+      "top_comments": [],
+      "detail": "05:10 vote task fired late (17:49Z). d02p05 is NOT on YouTube (Studio's newest Short is Day 4/7 of 14 Dec; nothing published on YouTube since 14 Dec). IG reel Day 5: 0 comments. TikTok not readable. D stopped (concept v7)."
+    },
+    "s03p02": {
+      "youtube": null,
+      "instagram": {
+        "A": 0,
+        "B": 1
+      },
+      "counted_at": "2026-12-16T18:58:00+01:00",
+      "top_comments": [
+        "Prove it to mum"
+      ],
+      "detail": "05:10 vote task fired late (17:49Z). s03p02 was IG+TikTok only (no YouTube slot). IG: 1 vote B ('Prove it to mum'). S stopped (concept v7). series.S mirror points at w01p01, which goes live 16 Dec 19:00, after this run: counted next run."
+    }
   },
-  {
-   "date": "2026-12-09",
-   "note": "Buffer upload_asset needs extra connector permissions; attached videos by URL in create_post assets ({video:{url}}) instead, works. Votes counted via vidIQ (05:10 task had not written d01p05/s01p05)."
+  "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",
+  "aura_story": -200,
+  "level": 1,
+  "hp": 2,
+  "events_used": [
+    {
+      "day": 1,
+      "event": "raccoon boss (steals Chad's phone)"
+    },
+    {
+      "day": 2,
+      "event": "free pizza (raccoon drops the phone for it)"
+    },
+    {
+      "day": 3,
+      "event": "glitch: secret DEV ONLY door appears (smells like pizza)"
+    }
+  ],
+  "metrics_notes": [
+    {
+      "date": "2026-11-30",
+      "note": "YouTube: Day 0 1,161 views / 10 comments; Day 1 285 views at +1h45 (stale). Instagram Day 0 144 views, avg watch 9.9 s of 35 s; Day 1 no data yet. TikTok Day 0 only 2 views, Day 1 0: TikTok reach is near zero."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Instagram D Day 2 reel 1.4K plays / 18 likes / 8 comments (best IG so far); S Part 2 reel 219 plays. YouTube S Part 2 got 8 unique B voters overnight vs 1 on D Day 2: S drives YT comments, D drives IG."
+    }
+  ],
+  "mystery_clues": [
+    {
+      "day": 3,
+      "clue": "DEV ONLY door; DEV_NOTE: 'KEEP NPC #0042 (CHAD) OUT.'"
+    }
+  ],
+  "chad_archived": {
+    "last_episode": 3,
+    "note": "Chad the NPC series stopped; do not continue"
   },
-  {
-   "date": "2026-12-10",
-   "note": "Built d01p07 (D finale, 46.2 s) + s02p02 (41.7 s); scheduled 19:00/23:00. Votes from 05:15 vote-count (YouTube only; Instagram still blocked by the Meta consent wall). No add_repo tool in this session: repo was already attached/cloned and pushing worked."
+  "ab_test": {
+    "start": "2026-12-02",
+    "end": "2026-12-08",
+    "swap_times_on": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "decide_on": "2026-12-09",
+    "result": {
+      "date": "2026-12-09",
+      "youtube_avg_views": {
+        "S": 994,
+        "D": 619
+      },
+      "youtube_comments": {
+        "S": 42,
+        "D": 17
+      },
+      "instagram_avg_plays": {
+        "S": 144,
+        "D": 400
+      },
+      "instagram_median_plays": {
+        "S": 143,
+        "D": 156
+      },
+      "note": "Views via vidIQ public data on 9 Dec ~05:35 (parts 5 only ~7-11 h old). In the swapped slot (7 Dec) S at 19:00 got 985 YT views vs D at 23:00 65, so S wins on YT regardless of time. IG D average is inflated by one outlier (Day 2, 1.4K); otherwise even.",
+      "verdict": "S wins on YouTube (views x1.6, comments x2.5); IG is even. Proposed: keep both series (D finishes d01 tomorrow), S stays the priority; Arnau to decide whether to start d02."
+    }
   },
-  {
-   "date": "2026-12-11",
-   "note": "Built d02p01 (new D story, 42.8 s) + s02p03 (41.4 s); scheduled 19:00/23:00. 05:10 vote task had not written d01p07/s02p02: counted via vidIQ (IG comments readable via vidiq_instagram_comment_list). No add_repo tool in this session; repo was already cloned and push worked."
-  },
-  {
-   "date": "2026-12-12",
-   "note": "Built d02p02 (52.8 s) + s02p04 (51.5 s); scheduled 19:00/23:00. s02p03 YouTube post FAILED in Buffer on 11 Dec ('daily posting limit for this channel has been reached') -> first YouTube failure ever; left as is (not retried, to avoid a 3rd YouTube upload today); told Arnau. Votes counted via vidIQ. No add_repo tool in this session; repo already cloned."
-  },
-  {
-   "date": "2026-12-13",
-   "note": "Built d02p03 (52.0 s) + s02p05 (S02 finale, 52.9 s); scheduled 19:00/23:00 (6 posts). vidIQ OUT OF CREDITS: could not read the 4 comments on d02p02 (2 YT, 2 TikTok); s02p04 had 0 comments everywhere (public counts). D continued with A without claiming votes. Sunday compilation skipped: it would be a 3rd YouTube upload today (11 Dec hit YouTube's daily posting limit) and could block the S finale. No add_repo tool; repo already cloned, push worked."
-  },
-  {
-   "date": "2026-12-14",
-   "note": "Built d02p04 (47.6 s) + s03p01 (new S story 'Your Double', 44.1 s); scheduled 19:00/23:00 (6 posts). Found on 13 Dec: a pilot series T (t01p01) was posted at 21:00 on all 3 channels from another session; d02p03 YouTube post was deleted from Buffer before publishing; s02p05 YouTube FAILED (daily posting limit) -> S02 finale never reached YouTube. Not retried (would be a 3rd YouTube upload today). Votes from Buffer comment counts (0 everywhere); vidIQ 0 credits. No add_repo tool; repo already cloned, push worked."
-  },
-  {
-   "date": "2026-12-15",
-   "note": "Built d02p05 + s03p02. 05:10 vote task had not written d02p04/s03p01; vidIQ 0 credits (reset 27 Dec); Buffer metrics: IG/TikTok 0 comments, YouTube metrics stale -> no readable votes, videos make no vote claim. All 6 posts of 14 Dec were sent (no veto). No add_repo tool; repo already cloned. NEW LIMIT: Buffer now refuses a 2nd YouTube post per day ('maximum number of posts YouTube allows in a day (1)'). D got the YouTube slot (scheduled first); s03p02 is IG + TikTok only. Not scheduled for tomorrow (runbook: never schedule days ahead). Future runs: only 1 YouTube Short per day unless Arnau decides otherwise."
-  },
-  {
-   "date": "2026-12-15",
-   "note": "Arnau (live): dislikes the v5 format, asked for an original viral one and let Claude decide. Chose v6 'Rules of the Town' (bible Concept v6, RUNBOOK rewritten). D and S stopped after d02p05/s03p02 (still published 15 Dec). Pilot r001 built. From 16 Dec: 2 rules/day, 19:00 (YT+IG+TikTok) and 23:00 (IG+TikTok)."
-  },
-  {
-   "date": "2026-12-15",
-   "note": "Arnau rejected Rules of the Town and a ball-battle prototype; wants hooking stories, no narrator, drama/betrayal, keep A/B votes, no repeated background music. Built w01p01 'The Toast' part 1 (dialogue, 6 voices, sfx-only soundtrack: new build.py sfx sting/pad/murmur/gasp/clink/hush). Scheduled for 16 Dec 19:00 on all 3 channels; the 05:31 run on 16 Dec must NOT build (gate: today's post exists)."
-  },
-  {
-   "date": "2026-12-15",
-   "note": "The 05:10 vote task's prompt could not be changed from the cloud (needs approval on Arnau's computer). Workaround: series.S mirrors series.W (prefix/last_part/last_choice) so the old task counts 'Part N' of the current W story into vote_counts['w01pNN']. Arnau (15 Dec): 'hazlo todo tú automáticamente... si no funciona lo cambias' = Claude may iterate the format on its own based on metrics, telling him in one line."
-  }
- ]
+  "vote_counts_note_2026-12-04": "05:10 vote-count task had not written d01p02/s01p02 by 05:40; production run counted via vidIQ (YouTube channel comments + Instagram reel comments).",
+  "run_notes": [
+    {
+      "date": "2026-12-07",
+      "note": "No production runs on 5 and 6 Dec (state last updated 4 Dec, no Buffer posts 5-6 Dec). 7 Dec run built D day 4 + S part 4. A/B swap applied on 7 Dec only: S at 19:00, D at 23:00."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Back to normal slots: D 19:00, S 23:00. S01 finished (part 5). d01p04 had 0 votes -> B (more dramatic)."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Buffer upload_asset needs extra connector permissions; attached videos by URL in create_post assets ({video:{url}}) instead, works. Votes counted via vidIQ (05:10 task had not written d01p05/s01p05)."
+    },
+    {
+      "date": "2026-12-10",
+      "note": "Built d01p07 (D finale, 46.2 s) + s02p02 (41.7 s); scheduled 19:00/23:00. Votes from 05:15 vote-count (YouTube only; Instagram still blocked by the Meta consent wall). No add_repo tool in this session: repo was already attached/cloned and pushing worked."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Built d02p01 (new D story, 42.8 s) + s02p03 (41.4 s); scheduled 19:00/23:00. 05:10 vote task had not written d01p07/s02p02: counted via vidIQ (IG comments readable via vidiq_instagram_comment_list). No add_repo tool in this session; repo was already cloned and push worked."
+    },
+    {
+      "date": "2026-12-12",
+      "note": "Built d02p02 (52.8 s) + s02p04 (51.5 s); scheduled 19:00/23:00. s02p03 YouTube post FAILED in Buffer on 11 Dec ('daily posting limit for this channel has been reached') -> first YouTube failure ever; left as is (not retried, to avoid a 3rd YouTube upload today); told Arnau. Votes counted via vidIQ. No add_repo tool in this session; repo already cloned."
+    },
+    {
+      "date": "2026-12-13",
+      "note": "Built d02p03 (52.0 s) + s02p05 (S02 finale, 52.9 s); scheduled 19:00/23:00 (6 posts). vidIQ OUT OF CREDITS: could not read the 4 comments on d02p02 (2 YT, 2 TikTok); s02p04 had 0 comments everywhere (public counts). D continued with A without claiming votes. Sunday compilation skipped: it would be a 3rd YouTube upload today (11 Dec hit YouTube's daily posting limit) and could block the S finale. No add_repo tool; repo already cloned, push worked."
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Built d02p04 (47.6 s) + s03p01 (new S story 'Your Double', 44.1 s); scheduled 19:00/23:00 (6 posts). Found on 13 Dec: a pilot series T (t01p01) was posted at 21:00 on all 3 channels from another session; d02p03 YouTube post was deleted from Buffer before publishing; s02p05 YouTube FAILED (daily posting limit) -> S02 finale never reached YouTube. Not retried (would be a 3rd YouTube upload today). Votes from Buffer comment counts (0 everywhere); vidIQ 0 credits. No add_repo tool; repo already cloned, push worked."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Built d02p05 + s03p02. 05:10 vote task had not written d02p04/s03p01; vidIQ 0 credits (reset 27 Dec); Buffer metrics: IG/TikTok 0 comments, YouTube metrics stale -> no readable votes, videos make no vote claim. All 6 posts of 14 Dec were sent (no veto). No add_repo tool; repo already cloned. NEW LIMIT: Buffer now refuses a 2nd YouTube post per day ('maximum number of posts YouTube allows in a day (1)'). D got the YouTube slot (scheduled first); s03p02 is IG + TikTok only. Not scheduled for tomorrow (runbook: never schedule days ahead). Future runs: only 1 YouTube Short per day unless Arnau decides otherwise."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Arnau (live): dislikes the v5 format, asked for an original viral one and let Claude decide. Chose v6 'Rules of the Town' (bible Concept v6, RUNBOOK rewritten). D and S stopped after d02p05/s03p02 (still published 15 Dec). Pilot r001 built. From 16 Dec: 2 rules/day, 19:00 (YT+IG+TikTok) and 23:00 (IG+TikTok)."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Arnau rejected Rules of the Town and a ball-battle prototype; wants hooking stories, no narrator, drama/betrayal, keep A/B votes, no repeated background music. Built w01p01 'The Toast' part 1 (dialogue, 6 voices, sfx-only soundtrack: new build.py sfx sting/pad/murmur/gasp/clink/hush). Scheduled for 16 Dec 19:00 on all 3 channels; the 05:31 run on 16 Dec must NOT build (gate: today's post exists)."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "The 05:10 vote task's prompt could not be changed from the cloud (needs approval on Arnau's computer). Workaround: series.S mirrors series.W (prefix/last_part/last_choice) so the old task counts 'Part N' of the current W story into vote_counts['w01pNN']. Arnau (15 Dec): 'hazlo todo tú automáticamente... si no funciona lo cambias' = Claude may iterate the format on its own based on metrics, telling him in one line."
+    }
+  ]
 }
