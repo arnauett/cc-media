@@ -354,11 +354,11 @@
    "family": "what-if survival / mystery, second person (YOU)",
    "prefix": "w01",
    "part_total": 5,
-   "last_part": 1,
+   "last_part": 2,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Tell her truth",
-    "B": "Close laptop"
+    "A": "Rip it up",
+    "B": "Let Ryan explain"
    },
    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
    "next_story_vote": {
@@ -766,11 +766,11 @@
    "family": "drama / betrayal, characters speak (no narrator)",
    "prefix": "w01",
    "part_total": 7,
-   "last_part": 1,
+   "last_part": 2,
    "post_time": "19:00",
    "last_choice": {
-    "A": "Tell her truth",
-    "B": "Close laptop"
+    "A": "Rip it up",
+    "B": "Let Ryan explain"
    },
    "cast": {
     "jess": "af_bella",
@@ -781,7 +781,7 @@
     "guest": "af_nicole",
     "guest2": "am_echo"
    },
-   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'",
+   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'. Part 2 (no votes -> A, more dramatic): Jess tells all 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Jess: 'He swore he'd tell you himself!'; Ryan: 'Nothing happened! I swear, Em.'; Chloe: 'That's not what you said last night.' (Chloe's version differs); Emily holds the UNSIGNED marriage license (E.license prop in lib/stories.js): 'Good thing we haven't signed this yet. Jess... do I sign it?' Next: A Rip it up (Emily tears the license, Ryan's last card / best man) or B Let Ryan explain (Ryan's version vs Chloe's; Mom knows something about Ryan).",
    "history": [
     {
      "part": 1,
@@ -798,8 +798,31 @@
       "tiktok": "6b21c313807eb274112ce528",
       "dueAt": "2026-12-16T19:00:00+01:00"
      }
+    },
+    {
+     "part": 2,
+     "folder": "w01p02",
+     "date": "2026-12-17",
+     "summary": "Jess tells 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Ryan: 'Nothing happened!'; Chloe: 'That's not what you said last night.'; Emily holds the unsigned license: 'Jess... do I sign it?'",
+     "choice": {
+      "A": "Rip it up",
+      "B": "Let Ryan explain"
+     },
+     "votes": {
+      "w01p01": "0 readable votes: Buffer comments YT 0 / IG 0 / TikTok 0 (metrics 16 Dec 22:17-00:42 UTC); 05:10 vote task had not written vote_counts[w01p01] at 05:40"
+     },
+     "result": "A Tell her truth (no votes -> more dramatic option); on-screen card NO VOTES · JESS DECIDED",
+     "buffer_posts": {
+      "youtube": "6b23679a4de1011d29f8be6b",
+      "instagram": "6b2367a47f34d5a51fd688f2",
+      "tiktok": "6b2367a5f2e4ce8c6e5e060d",
+      "dueAt": "2026-12-17T19:00:00+01:00"
+     },
+     "video": "https://raw.githubusercontent.com/arnauett/cc-media/87eed51acc4881e08afd9ab349c2a9f676ebae5a/episodes/w01p02.mp4",
+     "duration_s": 20.6
     }
-   ]
+   ],
+   "run_notes": "17 Dec 05:31 run: w01p02 built (20.6 s) and scheduled 19:00 on YT+IG+TikTok. w01p01 metrics (Buffer): YT 345 views, 6 likes, 0 comments; IG 267 views, 13.3 s avg watch on 24.8 s (54%), 171 reach, 0 comments; TikTok 74 views, 8.1 s avg, 0 comments."
   }
  },
  "last_episode": 3,
