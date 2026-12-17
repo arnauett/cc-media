@@ -1447,6 +1447,19 @@
     "Prove it to mum"
    ],
    "detail": "05:10 vote task fired late (17:49Z). s03p02 was IG+TikTok only (no YouTube slot). IG: 1 vote B ('Prove it to mum'). S stopped (concept v7). series.S mirror points at w01p01, which goes live 16 Dec 19:00, after this run: counted next run."
+  },
+  "w01p01": {
+   "youtube": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "counted_at": "2026-12-17T15:58:00+01:00",
+   "top_comments": [],
+   "detail": "05:10 vote task fired late (14:51Z, 17 Dec). Latest published W part = w01p01 (Part 1, 16 Dec); w01p02 goes live 17 Dec 19:00. YouTube Studio: 0 comments (379 views). IG reel: 'No comments yet'. TikTok not readable. D stopped; d02p05/s03p02 unchanged since last count (s03p02 IG still 1 B)."
   }
  },
  "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",
