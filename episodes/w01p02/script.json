@@ -1,0 +1,35 @@
+{
+ "episode": "w01p02",
+ "series": "W",
+ "voices": {"emily": "af_heart", "ryan": "am_fenrir", "jess": "af_bella", "chloe": "af_sarah", "mom": "af_kore", "guest": "af_nicole", "guest2": "am_echo"},
+ "speeds": {"emily": 1.05, "ryan": 1.12, "jess": 1.08, "chloe": 1.08, "mom": 1.1, "guest": 1.15, "guest2": 1.12},
+ "lines": [
+  {"key": "j0", "speaker": "jess", "text": "Last night, at two in the morning... I saw Ryan leave Chloe's room.", "gap": 0.4},
+  {"key": "g1", "speaker": "guest", "text": "The bridesmaid's room?!", "gap": 0.25},
+  {"key": "e1", "speaker": "emily", "text": "And you let me walk down the aisle?", "gap": 0.3},
+  {"key": "j1", "speaker": "jess", "text": "He swore he'd tell you himself!", "gap": 0.3},
+  {"key": "r1", "speaker": "ryan", "text": "Nothing happened! I swear, Em. Nothing!", "gap": 0.35},
+  {"key": "c1", "speaker": "chloe", "text": "That's not what you said last night.", "gap": 0.7},
+  {"key": "e2", "speaker": "emily", "text": "Good thing we haven't signed this yet.", "gap": 0.4},
+  {"key": "e3", "speaker": "emily", "text": "Jess... do I sign it?", "gap": 1.3}
+ ],
+ "music": {"style": "none"},
+ "sfx": [
+  {"type": "murmur", "at": 0.0, "dur": 1.6, "gain": 0.3},
+  {"type": "hush", "at": 0.2, "gain": 0.5},
+  {"type": "heartbeat", "line": "j0", "offset": 0.3, "dur": 2.4, "gain": 0.45},
+  {"type": "sting", "word": "ryan", "offset": -0.05, "dur": 2.0, "root": 55},
+  {"type": "gasp", "line": "j0", "frac": 1.0, "gain": 0.7},
+  {"type": "murmur", "line": "g1", "dur": 2.2, "gain": 0.35},
+  {"type": "pad", "line": "e1", "dur": 3.4, "root": 110, "gain": 0.4},
+  {"type": "whoosh", "line": "j1", "offset": -0.15},
+  {"type": "heartbeat", "line": "r1", "dur": 2.2, "gain": 0.55},
+  {"type": "sting", "line": "c1", "frac": 1.0, "offset": 0.05, "dur": 2.4, "root": 49},
+  {"type": "gasp", "line": "c1", "frac": 1.0, "offset": 0.1, "gain": 0.7},
+  {"type": "whoosh", "line": "e2", "offset": -0.2},
+  {"type": "pad", "line": "e2", "dur": 4.2, "root": 98, "gain": 0.45},
+  {"type": "sting", "line": "e3", "frac": 0.65, "dur": 2.6, "root": 46},
+  {"type": "hush", "line": "e3", "frac": 1.0, "gain": 0.6},
+  {"type": "whoosh", "line": "e3", "frac": 1.0, "offset": 0.25}
+ ]
+}
