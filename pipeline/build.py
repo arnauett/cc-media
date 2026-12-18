@@ -237,6 +237,10 @@ def make_audio(ep, script, tl):
         t = tt(1.2); return np.sin(2 * np.pi * (80 * np.exp(-t * 2) + 25) * t) * np.exp(-t * 2.5) * 0.9
     def shutter():
         n = rng.standard_normal(int(0.06 * SR)) * np.exp(-tt(0.06) * 60); return np.concatenate([n, np.zeros(int(0.05 * SR)), n * 0.8]) * 0.6
+    def rip(d=0.55):  # paper tearing: crackly band noise with fast grain bursts
+        t = tt(d); n = rng.standard_normal(len(t)); n = n - lp(n, 8)
+        grain = (rng.random(len(t)) < 0.004).astype(float); grain = np.convolve(grain, np.exp(-np.arange(int(0.01 * SR)) / (0.002 * SR)), "same")
+        return (n * 0.5 + grain * rng.standard_normal(len(t)) * 2.0) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.08) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) * 0.9
     def drone(d=3.0):
         t = tt(d); return (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 58 * t)) * 0.3 * np.minimum(1, t / 0.5) * np.minimum(1, (d - t) / 0.5)
     gen = {"alert": lambda e: alert(e.get("dur", 1.6)), "heartbeat": lambda e: heartbeat(e.get("dur", 2.0)), "notify": lambda e: notify(), "shutter": lambda e: shutter(), "drone": lambda e: drone(e.get("dur", 3.0)),
@@ -245,7 +249,7 @@ def make_audio(ep, script, tl):
            "thud": lambda e: thud(), "buzz": lambda e: buzz(), "cash": lambda e: cash(), "splash": lambda e: splash(e.get("dur", 1.2)),
            "boing": lambda e: scream(), "riser": lambda e: riser(e.get("dur", 1.0)), "scratch": lambda e: record(),
            "sting": lambda e: sting(e.get("dur", 2.2), e.get("root", 55.0), e.get("minor", True)), "pad": lambda e: pad(e.get("dur", 4.0), e.get("root", 110.0)),
-           "murmur": lambda e: murmur(e.get("dur", 3.0)), "gasp": lambda e: gasp(), "clink": lambda e: clink(), "hush": lambda e: hush()}
+           "murmur": lambda e: murmur(e.get("dur", 3.0)), "gasp": lambda e: gasp(), "clink": lambda e: clink(), "hush": lambda e: hush(), "rip": lambda e: rip(e.get("dur", 0.55))}
     for e in script.get("sfx", []):
         if "at" in e: t = e["at"]
         elif "word" in e:
