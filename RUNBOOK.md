@@ -48,6 +48,11 @@ Never shareNow. Everything free (no paid AI). Read story/bible.md "Concept v7" f
 
 ## 4. Buffer (create_post, schedulingType automatic, mode customScheduled, dueAt today 19:00 +01:00)
 - assets [{video:{url, metadata:{thumbnailOffset: ms of the frame-0 shock (~800)}}}]. 3 posts: YouTube, Instagram, TikTok.
+- YouTube 24 h gap (18 Dec): w01p02's YouTube post failed with "daily posting limit" although it was the only YouTube post that day; the
+  previous one had been sent 16 Dec 18:04Z and w01p02 was due 17 Dec 18:00Z (<24 h). Probable rolling 24 h window. Before scheduling, read the
+  last YouTube post's sentAt: if 19:00 today is less than 24 h 10 min after it, set the YouTube dueAt to sentAt + 24 h 10 min (rounded up
+  to 5 min) and keep IG/TikTok at 19:00. Check the previous day's YouTube post status every run and tell Arnau if it is 'error'.
+- Media: upload_asset may be refused (connector permissions); attaching assets [{video:{url, metadata}}] with the raw URL works.
 - YouTube: metadata.youtube {type "short", title (<100 chars, the shock + "(Part N) #shorts"), categoryId "1", madeForKids false}.
 - Instagram: metadata.instagram {type "reel", shouldShareToFeed true}. TikTok: short text.
 - Caption: 1-2 lines of the shock + "A) ... or B) ...? Comment A or B 👇" + #storytime #drama #animation #youdecide (+#shorts on YT).

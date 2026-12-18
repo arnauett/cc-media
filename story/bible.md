@@ -25,6 +25,10 @@ Part 1 (w01p01): Jess's toast, the slideshow runs from Ryan's laptop and Chloe's
 ("last night can never happen again. delete my number."), 200 guests see it; Chloe texts again live from table 1
 ("and stop saying you'll tell her"); Chloe says sorry; Ryan whispers "Jess. Close it. You promised."; Emily: "Jess... you knew?"
 Choice: A Tell her truth / B Close laptop.
+Part 2 (w01p02): Jess tells the 200 guests what she saw at 2 AM; Ryan: 'Nothing happened!'; Chloe: 'That's not what you said last night.';
+Emily holds the unsigned license: 'Jess... do I sign it?' Choice: A Rip it up / B Let Ryan explain.
+Part 3 (w01p03): Emily rips the license; Ryan: 'one mistake, one night'; Chloe: 'it's been six months... he promised he'd leave you after the
+honeymoon'; Jess didn't know that part; Ryan: 'You want the truth? Ask your mother.' Choice: A Ask Mom / B Kick Ryan out.
 
 ## Concept v6 = OLD (rejected 15 Dec 2026) (from 16 Dec 2026): "RULES OF THE TOWN". OVERRIDES everything below (v5 D/S series are stopped).
 Arnau (15 Dec): "no me acaba de gustar el formato... quiero que tengamos nuestro propio formato original". He let Claude decide.

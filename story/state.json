@@ -354,11 +354,11 @@
    "family": "what-if survival / mystery, second person (YOU)",
    "prefix": "w01",
    "part_total": 5,
-   "last_part": 2,
+   "last_part": 3,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Rip it up",
-    "B": "Let Ryan explain"
+    "A": "Ask Mom",
+    "B": "Kick Ryan out"
    },
    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
    "next_story_vote": {
@@ -766,11 +766,11 @@
    "family": "drama / betrayal, characters speak (no narrator)",
    "prefix": "w01",
    "part_total": 7,
-   "last_part": 2,
+   "last_part": 3,
    "post_time": "19:00",
    "last_choice": {
-    "A": "Rip it up",
-    "B": "Let Ryan explain"
+    "A": "Ask Mom",
+    "B": "Kick Ryan out"
    },
    "cast": {
     "jess": "af_bella",
@@ -781,7 +781,7 @@
     "guest": "af_nicole",
     "guest2": "am_echo"
    },
-   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'. Part 2 (no votes -> A, more dramatic): Jess tells all 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Jess: 'He swore he'd tell you himself!'; Ryan: 'Nothing happened! I swear, Em.'; Chloe: 'That's not what you said last night.' (Chloe's version differs); Emily holds the UNSIGNED marriage license (E.license prop in lib/stories.js): 'Good thing we haven't signed this yet. Jess... do I sign it?' Next: A Rip it up (Emily tears the license, Ryan's last card / best man) or B Let Ryan explain (Ryan's version vs Chloe's; Mom knows something about Ryan).",
+   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'. Part 2 (no votes -> A, more dramatic): Jess tells all 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Jess: 'He swore he'd tell you himself!'; Ryan: 'Nothing happened! I swear, Em.'; Chloe: 'That's not what you said last night.' (Chloe's version differs); Emily holds the UNSIGNED marriage license (E.license prop in lib/stories.js): 'Good thing we haven't signed this yet. Jess... do I sign it?' Next: A Rip it up (Emily tears the license, Ryan's last card / best man) or B Let Ryan explain (Ryan's version vs Chloe's; Mom knows something about Ryan). Part 3 (w01p03, no votes on part 2 -> A Rip it up, more dramatic): Jess: 'Rip it up, Em.'; Emily tears the license ('There. No license. No husband.'); Ryan: 'It was one mistake! One night!'; Emily: 'You said nothing happened!'; Chloe: 'One night? Ryan... it's been six months.'; Chloe: 'He promised he'd leave you after the honeymoon.'; Jess: 'I swear I didn't know that part.'; Ryan (cold, smug): 'Fine. You want the truth? Ask your mother.' Mom frozen. Next: A Ask Mom (Mom's secret about Ryan: she knew him before / paid / covered for him) or B Kick Ryan out (Emily throws him out; on his way he reveals Mom's secret himself).",
    "history": [
     {
      "part": 1,
@@ -816,13 +816,36 @@
       "youtube": "6b23679a4de1011d29f8be6b",
       "instagram": "6b2367a47f34d5a51fd688f2",
       "tiktok": "6b2367a5f2e4ce8c6e5e060d",
-      "dueAt": "2026-12-17T19:00:00+01:00"
+      "dueAt": "2026-12-17T19:00:00+01:00",
+      "youtube_error": "The daily posting limit for this channel has been reached (w01p02 never published on YouTube). Probable cause (deduction): rolling 24 h window, w01p01 YouTube was sent 16 Dec 18:04Z and w01p02 was due 17 Dec 18:00Z."
      },
      "video": "https://raw.githubusercontent.com/arnauett/cc-media/87eed51acc4881e08afd9ab349c2a9f676ebae5a/episodes/w01p02.mp4",
      "duration_s": 20.6
+    },
+    {
+     "part": 3,
+     "folder": "w01p03",
+     "date": "2026-12-18",
+     "summary": "Emily tears up the unsigned marriage license in front of 200 guests; Ryan: 'one mistake, one night'; Chloe: 'it's been six months... he promised he'd leave you after the honeymoon'; Jess didn't know that part; Ryan: 'You want the truth? Ask your mother.'",
+     "choice": {
+      "A": "Ask Mom",
+      "B": "Kick Ryan out"
+     },
+     "votes": {
+      "w01p02": "0 readable votes: Buffer comments IG 0 / TikTok 0 (metrics 17 Dec 21:17-22:10 UTC); YouTube post failed (not published); 05:10 vote task had not written vote_counts[w01p02] at 05:40"
+     },
+     "result": "A Rip it up (no votes -> more dramatic option); on-screen card NO VOTES · JESS DECIDED",
+     "buffer_posts": {
+      "youtube": "6b24b9a04487d8c96920f4fd",
+      "instagram": "6b24b9a71944729d88ac42d6",
+      "tiktok": "6b24b9a89ad967ec1ef046ad",
+      "dueAt": "2026-12-18T19:00:00+01:00"
+     },
+     "video": "https://raw.githubusercontent.com/arnauett/cc-media/bb274752a968965c0a014451125ce9d8bc1be7f0/episodes/w01p03.mp4",
+     "duration_s": 23.2
     }
    ],
-   "run_notes": "17 Dec 05:31 run: w01p02 built (20.6 s) and scheduled 19:00 on YT+IG+TikTok. w01p01 metrics (Buffer): YT 345 views, 6 likes, 0 comments; IG 267 views, 13.3 s avg watch on 24.8 s (54%), 171 reach, 0 comments; TikTok 74 views, 8.1 s avg, 0 comments."
+   "run_notes": "18 Dec 05:31 run: w01p03 built (23.2 s) and scheduled 19:00 on YT+IG+TikTok (video attached by URL; Buffer upload_asset refused: connector needs reconnect with more permissions). w01p02 YouTube post FAILED (daily posting limit), so YouTube viewers jump from part 1 to part 3. Metrics (Buffer): w01p02 IG 182 views, 8.4 s avg on 20.6 s (41%), TikTok 154 views, 5.2 s avg (25%), 0 comments. w01p01 now: IG 1351 views, 13.5 s avg on 24.8 s (54%), 1003 reach; YT 577 views, 15 likes; TikTok 74 views. Zero comments on any W post so far. Added 'rip' sfx to pipeline/build.py."
   }
  },
  "last_episode": 3,
@@ -1460,6 +1483,20 @@
    "counted_at": "2026-12-17T15:58:00+01:00",
    "top_comments": [],
    "detail": "05:10 vote task fired late (14:51Z, 17 Dec). Latest published W part = w01p01 (Part 1, 16 Dec); w01p02 goes live 17 Dec 19:00. YouTube Studio: 0 comments (379 views). IG reel: 'No comments yet'. TikTok not readable. D stopped; d02p05/s03p02 unchanged since last count (s03p02 IG still 1 B)."
+  },
+  "w01p02": {
+   "youtube": null,
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "tiktok": {
+    "A": 0,
+    "B": 0
+   },
+   "counted_at": "2026-12-18T05:40:00+01:00",
+   "top_comments": [],
+   "detail": "Counted by the 05:31 production run from Buffer metrics (IG 0 comments 21:17Z, TikTok 0 comments 22:10Z, 17 Dec). w01p02 was NOT published on YouTube (Buffer error: daily posting limit). 05:10 vote task had not written it. No votes -> A Rip it up."
   }
  },
  "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",
