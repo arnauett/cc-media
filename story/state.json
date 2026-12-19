@@ -354,11 +354,11 @@
    "family": "what-if survival / mystery, second person (YOU)",
    "prefix": "w01",
    "part_total": 5,
-   "last_part": 3,
+   "last_part": 4,
    "post_time": "23:00",
    "last_choice": {
-    "A": "Ask Mom",
-    "B": "Kick Ryan out"
+    "A": "Hear Mom out",
+    "B": "Chase Ryan"
    },
    "bible": "s03 'Your Double' (no votes on s02p05 -> B, the more dramatic option). Second person (YOU). 3:12 AM, everyone asleep, the doorbell rings. Doorbell camera (E.doorCam: phone, FRONT DOOR LIVE, timestamp, 'Motion detected') shows someone with YOUR face, hair and red striped pajamas (the same ones you are wearing; YOU = red '#c0394f', like E.povGrab sleeves). Drawn with E.sleepwalker pj '#c0394f' (open eyes = neutral; grin:true = creepy smile with closed eyes; stare:true = glowing eyes, red pupils). It waves into the camera exactly like you; then its eyes glow. Through the door, in YOUR voice: 'Hey. It's me. I forgot my key.' (feet shadow under the door, hallNight). Mom texts (bigPhone chat 'Mom'): 'Who's at the door?' You: 'Me. Don't come down.' Mom: 'Then who is sleeping in your bed?' Upstairs your bedroom door creaks: someone under your blanket (E.bedLump dx:380, eye:true = one glowing eye). Two copies of you. Keep for later: which one is the original (maybe YOU?), what the doubles want, Mom can't tell them apart, dawn as deadline. Part 5 = ending + vote for the next S story. Part 2 (s03p02): no readable votes -> you checked your bed: your double asleep under your blanket (E.bedTop = bed seen from above, o.who sleepwalker opts, pull 0..1); eyes open (stare) + grin; RULE: 'At sunrise, only one of us stays.' Mom let the door double in (cold hands); Mom can't tell you apart ('It says the same thing about you'); the bed double vanished (bed empty). Two pairs of feet under your bedroom door (Mom + a double): 'Prove you're the real one.' Part 3 = A hide in the closet (E.closetPOV exists) / B prove it to Mom (a memory only the real you knows?).",
    "next_story_vote": {
@@ -766,11 +766,11 @@
    "family": "drama / betrayal, characters speak (no narrator)",
    "prefix": "w01",
    "part_total": 7,
-   "last_part": 3,
+   "last_part": 4,
    "post_time": "19:00",
    "last_choice": {
-    "A": "Ask Mom",
-    "B": "Kick Ryan out"
+    "A": "Hear Mom out",
+    "B": "Chase Ryan"
    },
    "cast": {
     "jess": "af_bella",
@@ -781,7 +781,7 @@
     "guest": "af_nicole",
     "guest2": "am_echo"
    },
-   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'. Part 2 (no votes -> A, more dramatic): Jess tells all 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Jess: 'He swore he'd tell you himself!'; Ryan: 'Nothing happened! I swear, Em.'; Chloe: 'That's not what you said last night.' (Chloe's version differs); Emily holds the UNSIGNED marriage license (E.license prop in lib/stories.js): 'Good thing we haven't signed this yet. Jess... do I sign it?' Next: A Rip it up (Emily tears the license, Ryan's last card / best man) or B Let Ryan explain (Ryan's version vs Chloe's; Mom knows something about Ryan). Part 3 (w01p03, no votes on part 2 -> A Rip it up, more dramatic): Jess: 'Rip it up, Em.'; Emily tears the license ('There. No license. No husband.'); Ryan: 'It was one mistake! One night!'; Emily: 'You said nothing happened!'; Chloe: 'One night? Ryan... it's been six months.'; Chloe: 'He promised he'd leave you after the honeymoon.'; Jess: 'I swear I didn't know that part.'; Ryan (cold, smug): 'Fine. You want the truth? Ask your mother.' Mom frozen. Next: A Ask Mom (Mom's secret about Ryan: she knew him before / paid / covered for him) or B Kick Ryan out (Emily throws him out; on his way he reveals Mom's secret himself).",
+   "bible": "See story/bible.md 'Story w01 THE TOAST'. Part 1 ends with Emily: 'Jess... you knew?'. Part 2 (no votes -> A, more dramatic): Jess tells all 200 guests at the mic she saw Ryan leave Chloe's room at 2 AM; Emily: 'And you let me walk down the aisle?'; Jess: 'He swore he'd tell you himself!'; Ryan: 'Nothing happened! I swear, Em.'; Chloe: 'That's not what you said last night.' (Chloe's version differs); Emily holds the UNSIGNED marriage license (E.license prop in lib/stories.js): 'Good thing we haven't signed this yet. Jess... do I sign it?' Next: A Rip it up (Emily tears the license, Ryan's last card / best man) or B Let Ryan explain (Ryan's version vs Chloe's; Mom knows something about Ryan). Part 3 (w01p03, no votes on part 2 -> A Rip it up, more dramatic): Jess: 'Rip it up, Em.'; Emily tears the license ('There. No license. No husband.'); Ryan: 'It was one mistake! One night!'; Emily: 'You said nothing happened!'; Chloe: 'One night? Ryan... it's been six months.'; Chloe: 'He promised he'd leave you after the honeymoon.'; Jess: 'I swear I didn't know that part.'; Ryan (cold, smug): 'Fine. You want the truth? Ask your mother.' Mom frozen. Next: A Ask Mom (Mom's secret about Ryan: she knew him before / paid / covered for him) or B Kick Ryan out (Emily throws him out; on his way he reveals Mom's secret himself). Part 4 (w01p04, no votes on part 3 -> B Kick Ryan out, more dramatic): Emily: 'Get out of my wedding, Ryan. Now.'; guest: 'You heard her! Out!'; Ryan at the EXIT doors: 'Gladly. But one last thing, Em. Your mother paid me to marry you.' (holds a check: PAY TO Ryan Cole $50,000, memo 'marry her', signed Diane Miller = Mom); Emily: 'She... what?!'; Mom: 'Ryan! You swore you'd never tell!' (admits); Jess: 'Mom?! You paid him?!'; Ryan: 'Fifty thousand dollars. Ask her why.' drops the check, leaves, doors slam; Mom (tears): 'Emily... I did it because of your father.' Next: A Hear Mom out (the father secret: e.g. Emily's real father / a will or debt that needed Emily married) or B Chase Ryan (Jess/Emily catch him in the parking lot; he knows the father secret too, and Chloe may have been paid as well).",
    "history": [
     {
      "part": 1,
@@ -843,9 +843,32 @@
      },
      "video": "https://raw.githubusercontent.com/arnauett/cc-media/bb274752a968965c0a014451125ce9d8bc1be7f0/episodes/w01p03.mp4",
      "duration_s": 23.2
+    },
+    {
+     "part": 4,
+     "folder": "w01p04",
+     "date": "2026-12-19",
+     "summary": "Emily throws Ryan out; at the exit he reveals Mom paid him $50,000 to marry Emily (check on screen); Mom admits it ('you swore you'd never tell'); Ryan: 'Ask her why', leaves; Mom: 'I did it because of your father.'",
+     "choice": {
+      "A": "Hear Mom out",
+      "B": "Chase Ryan"
+     },
+     "votes": {
+      "w01p03": "0 readable votes: Buffer comments IG 0 / TikTok 0 (metrics 18 Dec 20:17-21:11 UTC); YouTube Short cC8ricOCArg 0 comments (vidIQ channel comments + channel_videos, 19 Dec 04:35Z); 05:10 vote task had not written vote_counts[w01p03] at 05:35"
+     },
+     "result": "B Kick Ryan out (no votes -> more dramatic option); on-screen card NO VOTES · JESS DECIDED",
+     "buffer_posts": {
+      "youtube": "6b260a944d1fecd24a870d7d",
+      "instagram": "6b260a94b69b913abba05e8f",
+      "tiktok": "6b260a9426775268ff286e5f",
+      "dueAt": "2026-12-19T19:00:00+01:00",
+      "youtube_dueAt": "2026-12-19T19:15:00+01:00 (24 h 10 min after w01p03 YouTube sentAt 18 Dec 18:03Z)"
+     },
+     "video": "https://raw.githubusercontent.com/arnauett/cc-media/1abc869336e17772cb02f7738d13ed87e9c93da0/episodes/w01p04.mp4",
+     "duration_s": 20.97
     }
    ],
-   "run_notes": "18 Dec 05:31 run: w01p03 built (23.2 s) and scheduled 19:00 on YT+IG+TikTok (video attached by URL; Buffer upload_asset refused: connector needs reconnect with more permissions). w01p02 YouTube post FAILED (daily posting limit), so YouTube viewers jump from part 1 to part 3. Metrics (Buffer): w01p02 IG 182 views, 8.4 s avg on 20.6 s (41%), TikTok 154 views, 5.2 s avg (25%), 0 comments. w01p01 now: IG 1351 views, 13.5 s avg on 24.8 s (54%), 1003 reach; YT 577 views, 15 likes; TikTok 74 views. Zero comments on any W post so far. Added 'rip' sfx to pipeline/build.py."
+   "run_notes": "19 Dec 05:31 run: w01p04 built (21.0 s) and scheduled IG+TikTok 19:00, YouTube 19:15 (24 h gap rule). w01p03 published OK on all 3 (YouTube included). Metrics w01p03: YouTube 616 views / 9 likes / 0 comments at ~10 h (vidIQ public data; Buffer YT metrics stale); IG 193 views, 9.1 s avg on 23.2 s (39%), reach 161; TikTok 218 views, 3.7 s avg (16%). w01p02 now: IG 189 views 8.6 s (42%); TikTok 250 views 4.7 s (23%). Zero comments on any W post on any platform (4 days). TikTok has been <300 views and <35% avg watch for 3 parts in a row: review at Monday's format check (21 Dec). vidIQ: claimed daily 20 credits, used 10 (channel comments + channel shorts). New props in lib/stories.js: E.exitDoors, E.check."
   }
  },
  "last_episode": 3,
@@ -1497,6 +1520,23 @@
    "counted_at": "2026-12-18T05:40:00+01:00",
    "top_comments": [],
    "detail": "Counted by the 05:31 production run from Buffer metrics (IG 0 comments 21:17Z, TikTok 0 comments 22:10Z, 17 Dec). w01p02 was NOT published on YouTube (Buffer error: daily posting limit). 05:10 vote task had not written it. No votes -> A Rip it up."
+  },
+  "w01p03": {
+   "youtube": {
+    "A": 0,
+    "B": 0
+   },
+   "instagram": {
+    "A": 0,
+    "B": 0
+   },
+   "tiktok": {
+    "A": 0,
+    "B": 0
+   },
+   "counted_at": "2026-12-19T05:35:00+01:00",
+   "top_comments": [],
+   "detail": "Counted by the 05:31 production run: Buffer metrics IG 0 comments (20:17Z) / TikTok 0 (21:11Z); YouTube Short cC8ricOCArg 0 comments (vidIQ, 04:35Z). 05:10 vote task had not written it. No votes -> B Kick Ryan out."
   }
  },
  "concept": "v7 Dialogue Drama (from 16 Dec 2026): one story, characters speak, 1 part/day 19:00; v6 R and v5 D/S stopped",

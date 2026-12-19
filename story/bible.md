@@ -29,6 +29,8 @@ Part 2 (w01p02): Jess tells the 200 guests what she saw at 2 AM; Ryan: 'Nothing 
 Emily holds the unsigned license: 'Jess... do I sign it?' Choice: A Rip it up / B Let Ryan explain.
 Part 3 (w01p03): Emily rips the license; Ryan: 'one mistake, one night'; Chloe: 'it's been six months... he promised he'd leave you after the
 honeymoon'; Jess didn't know that part; Ryan: 'You want the truth? Ask your mother.' Choice: A Ask Mom / B Kick Ryan out.
+Part 4 (w01p04): Emily throws Ryan out; at the exit he says Mom paid him $50,000 to marry Emily (check signed Diane Miller); Mom admits it;
+Ryan: 'Ask her why', leaves; Mom: 'I did it because of your father.' Choice: A Hear Mom out / B Chase Ryan.
 
 ## Concept v6 = OLD (rejected 15 Dec 2026) (from 16 Dec 2026): "RULES OF THE TOWN". OVERRIDES everything below (v5 D/S series are stopped).
 Arnau (15 Dec): "no me acaba de gustar el formato... quiero que tengamos nuestro propio formato original". He let Claude decide.
