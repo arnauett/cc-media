@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000}</style>
+</head><body><div id="stage"></div>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/game.js"></script>
+<script src="../../lib/stories.js"></script>
+<script>
+// THE TOAST · Part 4. No narrator. No votes on part 3 -> more dramatic option: Emily kicks Ryan out; he reveals Mom paid him.
+const E = ENGINE, S = E.lineStart, LE = E.lineEnd;
+const T = TL.total;
+const WL = (key, prefix, nth = 0) => { const m = TL.words.filter(w => w.line === key && w.w.toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(prefix)); return m[nth] ? m[nth].t0 : S(key); };
+const tE1 = S('e1'), tG1 = S('g1'), tR1 = S('r1'), tR2 = S('r2'), tE2 = S('e2'), tM1 = S('m1'), tJ1 = S('j1'), tR3 = S('r3'), tR3e = LE('r3'), tM2 = S('m2'), tEnd = LE('m2');
+const tPaid = WL('r2', 'paid'), tMarry = WL('r2', 'marry'), tNever = WL('m1', 'never'), tFifty = WL('r3', 'fifty'), tWhy = WL('r3', 'why'), tFather = WL('m2', 'father'), tNow = WL('e1', 'now');
+const cl = (v) => Math.max(0, Math.min(1, v));
+const M = (spk, t) => E.mouth(spk, t);
+const emily = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#6b3e22', top: '#ffffff', dress: '#ffffff', veil: true, mouth: M('emily', t) }, o));
+const jess = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#2a1a12', top: '#7fb08a', dress: '#7fb08a', mouth: M('jess', t) }, o));
+const mom = (x, y, s, t, o = {}) => E.girl(x, y, s, t, Object.assign({ hair: '#8a6a5a', top: '#2f5fa0', dress: '#2f5fa0', short: true, mouth: M('mom', t) }, o));
+const ryan = (t, o = {}) => E.suit(Object.assign({ expr: 'smug', x: 720, y: 1860, s: 0.62, flip: true, flower: true, mouth: M('ryan', t) }, o), t);
+const MSG1 = { from: 'Chloe', text: 'last night can never happen again. delete my number.', at: -1 };
+const MSG2 = { from: 'Chloe', text: "and stop saying you'll tell her.", at: -1 };
+const screen = (t) => E.screenMsgs(t, [MSG1, MSG2]);
+const names = { emily: ['EMILY (BRIDE)', '#c2185b'], ryan: ['RYAN (GROOM)', '#23263a'], jess: ['JESS (ME)', '#2e7d4f'], chloe: ['CHLOE (BRIDESMAID)', '#7b5bb0'], mom: ['MOM', '#2f5fa0'], guest: ['GUEST', '#555'], guest2: ['GUEST', '#555'] };
+const mic = (x, y) => `<g transform="translate(${x} ${y}) rotate(-20)"><rect x="-12" y="0" width="24" height="110" rx="10" fill="#222"/><circle cx="0" cy="-10" r="30" fill="#555"/></g>`;
+const jessMic = (x, y, s, t, o = {}) => jess(x, y, s, t, Object.assign({ hold: true }, o)) + mic(x + 205 * s / 0.85, y - 450 * s / 0.85);
+const CHK = { to: 'Ryan Cole', amount: '$50,000', memo: 'marry her', from: 'Diane Miller' };
+const check = (x, y, s, t, k, o = {}) => E.check(x, y, s, t, Object.assign({}, CHK, { k }, o));
+const doors = (x, y, s, t, open) => E.exitDoors(x, y, s, t, { open });
+// Ryan walks toward the exit during g1/r1
+const rx = (t) => 560 + 260 * cl((t - tG1 + 0.2) / (tR1 - tG1 + 0.4));
+window.EP = {
+  day: 0, dynamic: true, punchEvery: 3,
+  glitches: [tPaid, tFather],
+  shots: [
+    // 0 frame 0 = flash-forward: Ryan at the exit holding Mom's check
+    { from: 0, to: 0.9, bg: 'weddingHall', cam: { zoom: [1.25, 1.3], cy: 1250, cx: 560 }, dim: 0.15,
+      extra: (t) => screen(t) + doors(780, 1500, 1.1, t, 0.6) + ryan(t, { x: 400, y: 1990, s: 0.9, expr: 'smug', hold: true }) + check(705, 1250, 0.72, t, 1, { rot: 6 }) },
+    // 0b Emily throws him out
+    { from: 0.9, to: tG1, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 },
+      extra: (t) => screen(t) + doors(880, 1480, 0.75, t, 0) + ryan(t, { x: 640, y: 1880, s: 0.58, expr: 'shock' }) + emily(250, 2010, 1.0, t, { look: 'neutral', tears: true, hold: t > tNow - 0.2 }) },
+    // 1 200 guests turn on him
+    { from: tG1, to: tR1, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.05, 1.1], cy: 1150 }, dim: 0.25,
+      extra: (t) => screen(t) + `<g transform="translate(0 260)">${E.crowdStare(t, tG1)}</g>` },
+    // 2 Ryan at the doors, turns back
+    { from: tR1, to: tR2, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.2, 1.26], cy: 1250, cx: 620 },
+      extra: (t) => screen(t) + doors(760, 1560, 1.15, t, 0.15 + 0.4 * cl((t - tR1) / 0.6)) + ryan(t, { x: rx(t), y: 1990, s: 0.85, expr: 'smug' }) },
+    // 3 the check
+    { from: tR2, to: tE2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.3, 1.38], cy: 1250, cx: 560 },
+      extra: (t) => screen(t) + doors(760, 1560, 1.15, t, 0.55) + ryan(t, { x: 400, y: 2000, s: 0.95, expr: 'smug', hold: true }) + (t > tPaid - 0.1 ? check(705, 1250, 0.72, t, (t - tPaid + 0.1) / 0.3, { rot: 6 }) : '') },
+    // 4 Emily: she... what?!
+    { from: tE2, to: tM1, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.35, 1.45], cy: 1300, cx: 500 },
+      extra: (t) => screen(t) + emily(460, 2050, 1.3, t, { look: 'shock', tears: true }) },
+    // 5 Mom cracks
+    { from: tM1, to: tJ1, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.3, 1.4], cy: 1290, cx: 540 },
+      extra: (t) => screen(t) + mom(540, 2060, 1.3, t, { look: t > tNever ? 'awkward' : 'shock', sweat: true, hold: true }) },
+    // 6 Jess at the mic
+    { from: tJ1, to: tR3, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.3, 1.38], cy: 1300, cx: 480 },
+      extra: (t) => screen(t) + jessMic(440, 2050, 1.3, t, { look: 'shock' }) },
+    // 7 Ryan drops the check and leaves; doors slam
+    { from: tR3, to: tM2, bg: 'weddingHall', trans: 'whip', cam: { zoom: [1.15, 1.22], cy: 1250, cx: 600 },
+      extra: (t) => { const go = cl((t - tWhy) / 0.5), drop = cl((t - tFifty - 0.4) / 0.6), shut = t > tR3e + 0.15 ? 0 : 0.7;
+        return screen(t) + doors(760, 1560, 1.15, t, shut) + `<g opacity="${1 - go}">${ryan(t, { x: 640 + 140 * go, y: 1990 - 60 * go, s: 0.85 - 0.15 * go, expr: 'smug', hold: drop < 0.05 })}</g>`
+          + check(330 - 30 * drop, 1260 + 480 * drop, 0.62, t, 1, { rot: -6 + 30 * drop }); } },
+    // 8 Mom: because of your father
+    { from: tM2, to: tEnd + 0.2, bg: 'weddingHall', trans: 'zoom', cam: { zoom: [1.35, 1.5], cy: 1280, cx: 540 },
+      extra: (t) => screen(t) + mom(540, 2060, 1.3, t, { look: t > tFather ? 'shock' : 'neutral', tears: true }) },
+    // 9 choice: Mom, Emily, the closed exit + check on the floor
+    { from: tEnd + 0.2, to: T + 1, bg: 'weddingHall', cam: { zoom: [1.1, 1.12], cy: 1250 }, dim: 0.35,
+      extra: (t) => screen(t) + doors(880, 1480, 0.75, t, 0) + check(820, 1760, 0.45, t, 1, { rot: 24 }) + mom(560, 1950, 0.78, t, { look: 'awkward', tears: true }) + emily(220, 1950, 0.8, t, { look: 'shock', tears: true }) },
+  ],
+  overlays: [
+    { type: 'dayBadge', from: 0, to: T + 5, label: 'PART 4' },
+    { type: 'chip', from: 0.0, to: 1.5, x: 540, y: 740, text: 'NO VOTES · JESS DECIDED', bg: '#111', color: '#ffd23f', size: 58 },
+    { type: 'bigTitle', from: 0.02, to: tG1 - 0.05, y: 470, size: 88, lines: ['MOM PAID THE GROOM', 'TO MARRY MY SISTER'], colors: ['#fff', '#ff2d55'], rot: -2 },
+    { type: 'bigTitle', from: tNow, to: tG1 + 0.6, y: 880, size: 110, lines: ['GET OUT.'], colors: ['#ffd23f'], rot: 2 },
+    { type: 'bigTitle', from: tMarry + 0.1, to: tM1 - 0.05, y: 470, size: 104, lines: ['PAID HIM?!'], colors: ['#ff2d55'], rot: -3, glitch: true },
+    { type: 'bigTitle', from: tNever + 0.2, to: tJ1 - 0.05, y: 330, size: 92, lines: ['SHE ADMITTED IT'], colors: ['#fff'], rot: -2 },
+    { type: 'bigTitle', from: tFifty + 0.1, to: tR3e + 0.3, y: 330, size: 110, lines: ['$50,000'], colors: ['#3ee07a'], rot: 2 },
+    { type: 'bigTitle', from: tFather + 0.2, to: tEnd + 0.15, y: 900, size: 100, lines: ['HER FATHER?!'], colors: ['#ffd23f'], rot: 2 },
+    { type: 'custom', from: 0, to: tEnd + 0.15, draw: (t) => E.speaker(t, names, 1560) },
+    { type: 'choice', from: tEnd + 0.25, to: T + 5, a: 'Hear Mom out', b: 'Chase Ryan', hiA: tEnd + 0.4, hiB: tEnd + 0.9, cta: tEnd + 1.2, feature: false, follow: 'PART 5', followAt: tEnd + 1.6 },
+  ],
+  punches: [tNow, tPaid, tFifty, tFather],
+  shakes: [{ t: tPaid, d: 0.4, a: 12 }, { t: tR3e + 0.2, d: 0.3, a: 10 }, { t: tFather, d: 0.35, a: 10 }],
+  fx: [ (t) => E.flash(t, tPaid, '#fff'), (t) => E.flash(t, tFather, '#fff') ],
+  captions: { y: 1700, maxWords: 3, hideAfter: tEnd + 0.2 },
+};
+window.render(0);
+</script>
+</body></html>
